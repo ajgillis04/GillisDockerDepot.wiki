@@ -7,8 +7,15 @@ Tdarr is a powerful, distributed transcoding system that allows you to automate 
 - Docker installed
 - Tdarr container running
 
-## Tdarr
+## Accessing the Tdarr Relay
+1. Open your web browser.
+2. Navigate to the Tdarr Relay website (e.g., `http://<your-ip-address>:8265`).
+
+## Settings
+
+## Tdarr Relay
 You should see your server under the Tdarr Relay. Please note my `tdarr.yaml` is set up to act as both a server and client. As such, do not enable `tdarr_node.yaml` on the same host as the Tdarr server. If you have any nodes running, they will also show up here.
+
 ![Tdarr Relay](https://gillisonline.com/wiki/tdarr_relay.png)
 
 ## Classic Plugins
@@ -19,8 +26,11 @@ You should see your server under the Tdarr Relay. Please note my `tdarr.yaml` is
 2. You should now see the searched plugin beneath the property box. Click "Copy to local".
 3. Select "Local" across the top of the Classic Plugins blade to ensure the above plugins were downloaded.
 
+![Classic Plugins](https://example.com/classic_plugins.png)
+
 ## Libraries
 Add all media you wish for Tdarr to monitor and convert. Along the top, select "Libraries", and then "Library +".
+![Libraries](https://example.com/libraries.png)
 
 1. **Source:**
    - Enter the library name (example: TV)
@@ -29,14 +39,19 @@ Add all media you wish for Tdarr to monitor and convert. Along the top, select "
 
 2. **Transcode Cache:** `/transcode` (this will be set to RAM with `/dev/shm`)
 
-3. **Transcode Options:** Add Plugin ID as shown above and hit enter. Please do this in order as this is the order they are processed in:
+![Library Source](https://example.com/library_source.png
+
+3. **Transcode Options:**
+   Add Plugin ID as shown above and hit enter. Please do this in order as this is the order they are processed in:
    - `Tdarr_Plugin_lmg1_Reorder_Streams` - This plugin will move the video stream to the front so Tdarr will recognize the codec correctly.
    - `Tdarr_Plugin_b39x_the1poet_surround_sound_to_ac3` - If the file has surround sound tracks not in AC3, they will be converted to AC3.
    - `Tdarr_Plugin_x7ab_Remove_Subs` - This plugin removes subtitles if detected. The output container is the same as the original.
 
-4. Ensure each plugin is selected in the Plugin Stack and set the Inputs:
+   Ensure each plugin is selected in the Plugin Stack and set the Inputs:
 
-   - Inputs:
-     - `Tdarr_Plugin_lmg1_Reorder_Streams`: none
-     - `Tdarr_Plugin_b39x_the1poet_surround_sound_to_ac3`: `overwriteTracks, true`
-     - `Tdarr_Plugin_x7ab_Remove_Subs`: `clean_audio, false` `Clean_subtitles, true`
+   Inputs:
+   - `Tdarr_Plugin_lmg1_Reorder_Streams`: none
+   - `Tdarr_Plugin_b39x_the1poet_surround_sound_to_ac3`: `overwriteTracks, true`
+   - `Tdarr_Plugin_x7ab_Remove_Subs`: `clean_audio, false` `Clean_subtitles, true`
+
+![Transcode Options](https://example.com/transcode_options.png)
