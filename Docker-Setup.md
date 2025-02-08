@@ -13,7 +13,7 @@ This guide provides an overview of setting up Docker and managing containers. Fo
 - **Volumes and Networks**: Overview of managing volumes and networks in Docker.
 
 ## Service-Specific Setup
-- [TDarr Setup](TDarr-Setup)
-- [Heimdall Setup](Heimdall-Setup)
-- [Plex Setup](Plex-Setup)
+- [TDarr](TDarr)
+- [Heimdall](Heimdall)
+- [Plex](Plex)
 
