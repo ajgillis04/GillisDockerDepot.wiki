@@ -49,9 +49,3 @@ Bazarr is a companion application to Sonarr and Radarr. It manages and downloads
 - **Common Issues**: List common issues and solutions.
 - **Logs**: Check Bazarr logs for error messages.
 - **Support**: Link to the Bazarr community and support resources.
-
----
-
-When you're ready to move on to the next service, just say "next" and provide the service name! 😊
-
-Would you like to proceed with another service or make any adjustments to this guide?
