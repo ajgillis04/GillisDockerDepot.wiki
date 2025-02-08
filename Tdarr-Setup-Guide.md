@@ -9,6 +9,7 @@ Tdarr is a powerful, distributed transcoding system that allows you to automate 
 
 ## Tdarr
 You should see your server under the Tdarr Relay. Please note my `tdarr.yaml` is set up to act as both a server and client. As such, do not enable `tdarr_node.yaml` on the same host as the Tdarr server. If you have any nodes running, they will also show up here.
+![Tdarr Relay](https://gillisonline.com/wiki/tdarr_relay.png)
 
 ## Classic Plugins
 1. Add the following plugins by searching for them in the "Search for plugins" property box. Select the search button:
