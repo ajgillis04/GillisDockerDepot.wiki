@@ -1,13 +1,41 @@
 # Tdarr Setup Guide
 
 ## Introduction
-Tdarr is a powerful, distributed transcoding system that allows you to automate the process of transcoding media files. This guide will walk you through the configuration of Tdarr after the initial container is up and running.
+Tdarr is a powerful, distributed transcoding system that allows you to automate the process of transcoding media files. This guide will walk you through the configuration of Tdarr after the initial container is up and running. With download speeds being so fast, I do not use Tdarr to convert videos to a higher compression format like x265. Instead, I use it for reordering the audio and checking for problems in the videos.
 
 ## Prerequisites
 - Docker installed
-- TDarr container running
+- Tdarr container running
 
-## Initial Container Setup
-Ensure that the TDarr container is up and running with the following command:
-```bash
-docker-compose -f /path/to/tdarr.yaml up -d
+## Tdarr
+You should see your server under the Tdarr Relay. Please note my `tdarr.yaml` is set up to act as both a server and client. As such, do not enable `tdarr_node.yaml` on the same host as the Tdarr server. If you have any nodes running, they will also show up here.
+
+## Classic Plugins
+1. Add the following plugins by searching for them in the "Search for plugins" property box. Select the search button:
+   - `Tdarr_Plugin_lmg1_Reorder_Streams`
+   - `Tdarr_Plugin_b39x_the1poet_surround_sound_to_ac3`
+   - `Tdarr_Plugin_x7ab_Remove_Subs`
+2. You should now see the searched plugin beneath the property box. Click "Copy to local".
+3. Select "Local" across the top of the Classic Plugins blade to ensure the above plugins were downloaded.
+
+## Libraries
+Add all media you wish for Tdarr to monitor and convert. Along the top, select "Libraries", and then "Library +".
+
+1. **Source:**
+   - Enter the library name (example: TV)
+   - Set the source path (example: `/media/Videos/TV`)
+   - Enable: Folder Watch, Process Library, Transcodes, Health Checks, Scan on Start
+
+2. **Transcode Cache:** `/transcode` (this will be set to RAM with `/dev/shm`)
+
+3. **Transcode Options:** Add Plugin ID as shown above and hit enter. Please do this in order as this is the order they are processed in:
+   - `Tdarr_Plugin_lmg1_Reorder_Streams` - This plugin will move the video stream to the front so Tdarr will recognize the codec correctly.
+   - `Tdarr_Plugin_b39x_the1poet_surround_sound_to_ac3` - If the file has surround sound tracks not in AC3, they will be converted to AC3.
+   - `Tdarr_Plugin_x7ab_Remove_Subs` - This plugin removes subtitles if detected. The output container is the same as the original.
+
+4. Ensure each plugin is selected in the Plugin Stack and set the Inputs:
+
+   - Inputs:
+     - `Tdarr_Plugin_lmg1_Reorder_Streams`: none
+     - `Tdarr_Plugin_b39x_the1poet_surround_sound_to_ac3`: `overwriteTracks, true`
+     - `Tdarr_Plugin_x7ab_Remove_Subs`: `clean_audio, false` `Clean_subtitles, true`
