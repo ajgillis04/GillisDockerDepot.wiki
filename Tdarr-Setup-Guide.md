@@ -1,4 +1,4 @@
-# TDarr Setup Guide
+# Tdarr Setup Guide
 
 ## Introduction
 TDarr is a powerful, distributed transcoding system that allows you to automate the process of transcoding media files. This guide will walk you through the configuration of TDarr after the initial container is up and running.
