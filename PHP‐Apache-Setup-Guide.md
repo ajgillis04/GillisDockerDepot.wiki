@@ -10,7 +10,5 @@ This guide outlines the steps to set up a Docker container running an Apache ser
 ## Configuration Steps
 
 ### Step 1: Accessing the PHP-Apache Container
-1. Open your terminal.
-2. Use the following command to access the PHP-Apache container:
-   ```bash
-   docker exec -it <container_name> /bin/bash
+docker run --rm -v /share/Docker/GillisDockerDepot/appdata/php-apache/apache2:/apache2 httpd:2.4 bash -c 'cp -r /usr/local/apache2/conf/* /apache2/'
+
