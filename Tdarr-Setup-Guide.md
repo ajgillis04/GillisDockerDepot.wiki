@@ -26,20 +26,22 @@ You should see your server under the Tdarr Relay. Please note my `tdarr.yaml` is
 2. You should now see the searched plugin beneath the property box. Click "Copy to local".
 3. Select "Local" across the top of the Classic Plugins blade to ensure the above plugins were downloaded.
 
-![Classic Plugins](https://example.com/classic_plugins.png)
+![Classic Plugins](https://gillisonline.com/wiki/classic_plugins1.png)
+
 
 ## Libraries
 Add all media you wish for Tdarr to monitor and convert. Along the top, select "Libraries", and then "Library +".
-![Libraries](https://example.com/libraries.png)
 
 1. **Source:**
    - Enter the library name (example: TV)
    - Set the source path (example: `/media/Videos/TV`)
    - Enable: Folder Watch, Process Library, Transcodes, Health Checks, Scan on Start
 
+![Libraries](https://gillisonline.com/wiki/libraries.png)
+
 2. **Transcode Cache:** `/transcode` (this will be set to RAM with `/dev/shm`)
 
-![Library Source](https://example.com/library_source.png
+![Transcode Cache](https://gillisonline.com/wiki/transcodecache.png
 
 3. **Transcode Options:**
    Add Plugin ID as shown above and hit enter. Please do this in order as this is the order they are processed in:
@@ -54,4 +56,5 @@ Add all media you wish for Tdarr to monitor and convert. Along the top, select "
    - `Tdarr_Plugin_b39x_the1poet_surround_sound_to_ac3`: `overwriteTracks, true`
    - `Tdarr_Plugin_x7ab_Remove_Subs`: `clean_audio, false` `Clean_subtitles, true`
 
-![Transcode Options](https://example.com/transcode_options.png)
+![Transcode Options1](https://gillisonline.com/wiki/classic_plugins1.png)
+![Transcode Options2](https://gillisonline.com/wiki/classic_plugins2.png)
