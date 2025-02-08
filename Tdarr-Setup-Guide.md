@@ -41,7 +41,7 @@ Add all media you wish for Tdarr to monitor and convert. Along the top, select "
 
 2. **Transcode Cache:** `/transcode` (this will be set to RAM with `/dev/shm`)
 
-![Transcode Cache](https://gillisonline.com/wiki/transcodecache.png
+![Transcode Cache](https://gillisonline.com/wiki/transcodecache.png)
 
 3. **Transcode Options:**
    Add Plugin ID as shown above and hit enter. Please do this in order as this is the order they are processed in:
