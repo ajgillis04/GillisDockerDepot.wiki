@@ -1,19 +1,28 @@
 # Docker Setup Guide
 
 ## Introduction
-This guide provides an overview of setting up Docker and managing containers. Follow the steps below to get started.
+This guide provides an overview of setting up Docker and managing containers using the `docker-compose-server<num>.yaml` file. It includes instructions for configuring and deploying various services on your server.
 
-## Installation
-- **Docker**: Instructions for installing Docker on different platforms.
-- **Docker Compose**: Instructions for installing Docker Compose.
+## Prerequisites
+- Docker installed
+- Docker Compose installed
 
-## Basic Commands
-- **Starting Containers**: Basic commands to start, stop, and manage containers.
-- **Managing Images**: How to pull, build, and manage Docker images.
-- **Volumes and Networks**: Overview of managing volumes and networks in Docker.
+## Initial Docker Setup
+### Step 1: Install Docker
+- Instructions for installing Docker on different platforms (Windows, macOS, Linux).
 
-## Service-Specific Setup
-- [TDarr](TDarr)
-- [Heimdall](Heimdall)
-- [Plex](Plex)
+### Step 2: Install Docker Compose
+- Instructions for installing Docker Compose.
 
+## Server Configuration
+### Root Docker Compose File
+- File: `docker-compose-server<num>.yaml`
+- Overview of the root compose file and its structure.
+- Example content:
+  ```yaml
+  services:
+    include:
+      - ./compose/heimdall.yaml
+      - ./compose/tdarr.yaml
+      - ./compose/plex.yaml
+      # Add additional services here
