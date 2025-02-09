@@ -18,7 +18,7 @@ Tdarr Node is a component of the Tdarr application, which is a distributed trans
 1. Client logs: 
 ```bash
 docker logs tdarr_node.${HOSTNAME}  
-2. Server Logs:
+2. Server Logs:  
 ```bash
 docker logs tdarr.${HOSTNAME}
 
