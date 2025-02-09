@@ -14,33 +14,42 @@ Tdarr Node is a component of the Tdarr application, which is a distributed trans
 1. Verify TDARR_SERVERIP=yourtdarrserverip is set in the .env example TDARR_SERVERIP=192.168.1.10
 2. If changes were made please restart docker compose -p mediaserver -f docker-compose-server<NUM>.yaml up --detach tdarr_node.${HOSTNAME}
 
-### Step 2: check logs for errors
-1. Client logs: 
+### Step 2: check node and server logs for errors
 ```bash
 docker logs tdarr_node.${HOSTNAME}  
-2. Server Logs:  
-```bash
 docker logs tdarr.${HOSTNAME}
 
-
-### Step 4: Monitoring Node Status
+### Step 3: Monitoring Node Status
 1. Navigate to the `Dashboard` tab.
 2. Monitor the status of your node, including active transcodes and resource usage.
-
-### Step 5: Customizing Transcode Settings
-1. Navigate to the `Transcode` tab.
-2. Customize transcode settings according to your preferences (e.g., video and audio codecs, bitrate).
-3. Click `Save`.
-
-### Step 6: Reviewing Logs
-1. Go to the `Logs` tab.
-2. Review logs for any errors or issues during transcoding.
 
 ### Notes
 - Ensure all paths and environment variables are updated in the `tdarr_node.yaml` file.
 - Regularly backup your `config` directory to save your settings.
 
 ### Troubleshooting
-- **Common Issues**: List common issues and solutions.
-- **Logs**: Check Tdarr Node logs for error messages.
-- **Support**: Link to the Tdarr community and support resources.
+#### Common Issues
+
+- **Tdarr_Node - Server not alive IP:xxx PORT:xxx**
+  This is typically a firewall or networking issue.
+
+  **Solution**:
+  1. **Check Tdarr Server Status**:
+     Navigate to the Tdarr Server IP:PORT/api/v2/status address in the browser and verify it's running. For example, `http://localhost:8266/api/v2/status`. You should see status details like:
+     ```json
+     {
+         "status":"good",
+         "isProduction":true,
+         "os":"win32",
+         "version":"2.00.18",
+         "uptime":346
+     }
+     ```
+  2. **Verify Network Connectivity**:
+     Ensure that the Tdarr server and node can communicate. Check firewall rules and network settings.
+
+#### Logs
+
+- **Client Logs**:
+  ```bash
+  docker logs tdarr_node.${HOSTNAME}
