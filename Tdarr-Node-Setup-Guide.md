@@ -6,23 +6,22 @@ Tdarr Node is a component of the Tdarr application, which is a distributed trans
 ## Prerequisites
 - Docker installed
 - Tdarr Node container running in your Docker stack
-- Tdarr Server configured and running
+- Tdarr Server configured and running on another host
 
 ## Configuration Steps
 
-### Step 1: Accessing the Tdarr Node UI
-1. Open your browser and navigate to `http://<your-ip-address>:8266`.
-2. Log in with your Tdarr Node credentials if prompted.
+### Step 1: Set the Tdarr server IP
+1. Verify TDARR_SERVERIP=yourtdarrserverip is set in the .env example TDARR_SERVERIP=192.168.1.10
+2. If changes were made please restart docker compose -p mediaserver -f docker-compose-server<NUM>.yaml up --detach tdarr_node.${HOSTNAME}
 
-### Step 2: Connecting to Tdarr Server
-1. Navigate to the `Settings` tab.
-2. Enter the IP address and port of your Tdarr Server.
-3. Click `Connect`.
+### Step 2: check logs for errors
+1. Client logs: 
+```bash
+docker logs tdarr_node.${HOSTNAME}
+2. Server Logs:
+```bash
+docker logs tdarr.${HOSTNAME}
 
-### Step 3: Configuring Node Settings
-1. Go to the `Settings` tab.
-2. Configure settings such as CPU/GPU usage, transcode directory, and worker limits.
-3. Click `Save`.
 
 ### Step 4: Monitoring Node Status
 1. Navigate to the `Dashboard` tab.
