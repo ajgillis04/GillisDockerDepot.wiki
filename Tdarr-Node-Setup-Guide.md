@@ -14,11 +14,11 @@ Tdarr Node is a component of the Tdarr application, which is a distributed trans
 1. Verify TDARR_SERVERIP=yourtdarrserverip is set in the .env example TDARR_SERVERIP=192.168.1.10
 2. If changes were made please restart docker compose -p mediaserver -f docker-compose-server<NUM>.yaml up --detach tdarr_node.${HOSTNAME}
 
-### Step 2: check node and server logs for errors
+### Step 2: Check Node and Server Logs for Errors
 ```bash
-docker logs tdarr_node.${HOSTNAME}  
+docker logs tdarr_node.${HOSTNAME}
 docker logs tdarr.${HOSTNAME}
-
+```  
 ### Step 3: Monitoring Node Status
 1. Navigate to the `Dashboard` tab.
 2. Monitor the status of your node, including active transcodes and resource usage.
