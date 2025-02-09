@@ -17,7 +17,7 @@ Tdarr Node is a component of the Tdarr application, which is a distributed trans
 ### Step 2: check logs for errors
 1. Client logs: 
 ```bash
-docker logs tdarr_node.${HOSTNAME}
+docker logs tdarr_node.${HOSTNAME}  
 2. Server Logs:
 ```bash
 docker logs tdarr.${HOSTNAME}
