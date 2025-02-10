@@ -1,7 +1,7 @@
 # Docker Setup Guide
 
 ## Introduction
-This guide provides an overview of setting up Docker and managing containers using the `docker-compose-server<num>.yaml` file. It includes instructions for configuring and deploying various services on your server.
+***This is a work in progress i have just started documenting everything. This guide provides an overview of setting up Docker and managing containers using the `docker-compose-server<num>.yaml` file. It includes instructions for configuring and deploying various services on your server.
 
 ## Prerequisites
 - Docker installed
@@ -28,5 +28,7 @@ This guide provides an overview of setting up Docker and managing containers usi
       # Add additional services here
 
 ## Useful Commands
+- Check the configs / environment variables for you docker-compose-server<num>.yaml. 
   ```bash 
 docker-compose -p mediaserver -f docker-compose-server2.yaml config
+
