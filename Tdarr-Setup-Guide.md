@@ -66,7 +66,7 @@ Add all media you wish for Tdarr to monitor and convert. Along the top, select "
   - click integrations, webhooks, new webhook
   - name the new webhook and Copy Webhook URL
 
-![Notifications](https://gillisonline.com/wiki/GillisDockerDepot/discord_webhook.png)
+![Notifications](https://gillisonline.com/wiki/GillisDockerDepot/discord_webhooks.png)
 
   Tdarr:
   - Navigate to the Tdarr website (e.g., `http://<your-ip-address>:8265`).
