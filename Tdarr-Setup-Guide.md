@@ -9,7 +9,7 @@ Tdarr is a powerful, distributed transcoding system that allows you to automate 
 
 ## Accessing the Tdarr Relay
 1. Open your web browser.
-2. Navigate to the Tdarr Relay website (e.g., `http://<your-ip-address>:8265`).
+2. Navigate to the Tdarr website (e.g., `http://<your-ip-address>:8265`).
 
 ## Settings
 
@@ -58,3 +58,19 @@ Add all media you wish for Tdarr to monitor and convert. Along the top, select "
 
 ![Transcode Options1](https://gillisonline.com/wiki/GillisDockerDepot/classic_plugins1.png)
 ![Transcode Options2](https://gillisonline.com/wiki/GillisDockerDepot/classic_plugins2.png)
+
+4. **Notifications: (Optional)**
+  I like to add discord as a notification method to alert me if a node goes offline or unhealthy files. 
+  Discord:
+  - Open your discord server channel and go to edit channel.
+  - click integrations, webhooks, new webhook
+  - name the new webhook and Copy Webhook URL
+
+![Notifications](https://gillisonline.com/wiki/GillisDockerDepot/discord_webhook.png)
+
+  Tdarr:
+  - Navigate to the Tdarr website (e.g., `http://<your-ip-address>:8265`).
+  - go to tools and paste the Webhook URL into the discord text box. Try the test to check connection.
+  - Turn on the notifications you would like to see
+
+![Notifications](https://gillisonline.com/wiki/GillisDockerDepot/tdarr_tools_discord.png)
