@@ -26,6 +26,7 @@ Follow these steps to reset the private and public keys for a WireGuard peer:
    wg genkey | tee /path/to/new_private_key
 
 2. **Generate New Public Key from Private Key**:
+   - Note, if you get  Permission denied set the permissions to write for the file.
    ```bash
    wg pubkey < /path/to/new_private_key > /path/to/new_public_key
 
