@@ -29,6 +29,6 @@
 
 ## Useful Commands
 - Check the configs / environment variables for you docker-compose-server<num>.yaml. 
-  ```bash 
+  ```bash
 docker-compose -p mediaserver -f docker-compose-server2.yaml config
 
