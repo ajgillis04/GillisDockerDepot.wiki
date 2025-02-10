@@ -27,6 +27,20 @@
       - ./compose/plex.yaml
       # Add additional services here
 
+- Defining Environment Variables
+  - Ensure that any variable you define in the .env file is also referenced in your service YAML files to maintain consistency and avoid configuration 
+    issues.  
+
+Example:
+  ```yaml
+  services:
+    your-service:
+      environment:
+        TZ: ${TZ}
+        PUID: ${PUID}
+        PGID: ${PGID}
+        DOMAINNAME: ${DOMAINNAME}
+
 ## Useful Commands
 - Check the configs / environment variables for you docker-compose-server<num>.yaml. 
   ```bash
