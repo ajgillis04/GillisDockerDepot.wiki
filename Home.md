@@ -27,3 +27,6 @@ This guide provides an overview of setting up Docker and managing containers usi
       - ./compose/plex.yaml
       # Add additional services here
 
+## Useful Commands
+  ```bash 
+docker-compose -p mediaserver -f docker-compose-server2.yaml config
