@@ -12,10 +12,15 @@ Bazarr is a companion application to Sonarr and Radarr. It manages and downloads
 ### Step 1: Accessing the Bazarr UI
 1. Open your browser and navigate to `http://<your-ip-address>:6767`.
 2. Log in with your Bazarr credentials.
+   - **Default Username**: `admin`
+   - **Default Password**: `admin` (or the password you set during initial setup)
 
 ### Step 2: Initial Setup Wizard
 1. Follow the initial setup wizard to configure basic settings.
 2. Choose your preferred language for the Bazarr interface.
+3. Get the API Key and copy it into your .env file
+
+![Screenshot Description](https://gillisonline.com/wiki/GillisDockerDepot/bazarr_token.png)
 
 ### Step 3: Adding Indexers
 1. Go to the `Indexers` tab.
@@ -45,6 +50,22 @@ Bazarr is a companion application to Sonarr and Radarr. It manages and downloads
 - Ensure all paths and environment variables are updated in the `bazarr.yaml` file.
 - Regularly backup your `config` directory to save your settings.
 
+### Backup and Restore Procedures
+
+**Regular Backups:**
+- I perform weekly backups of my `config.yaml` and `bazarr.db` files. This ensures that I can easily recover from any disasters or transition smoothly to a new server.
+
+**Restoration Process:**
+1. **Start a New Container**:
+   - Create and start a new Bazarr container.
+   - Once started, stop the container to prepare for the restoration of configuration files.
+
+2. **Copy Configuration Files**:
+   - Use the following command to copy the configuration files from the old container to the new container folder:
+     ```sh
+     sudo cp /share/PathToOldContainer/bazarr/config/config.yaml /share/PathtoNewFolder/GillisDockerDepot/appdata/bazarr/config/config.yaml
+     sudo cp /share/PathToOldContainer/bazarr/config/bazarr.db /share/PathtoNewFolder/GillisDockerDepot/appdata/bazarr/config/bazarr.db
+     ```
 ### Troubleshooting
 - **Common Issues**: List common issues and solutions.
 - **Logs**: Check Bazarr logs for error messages.
