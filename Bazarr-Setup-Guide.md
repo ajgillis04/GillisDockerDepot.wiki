@@ -21,40 +21,41 @@ Bazarr is a companion application to Sonarr and Radarr. It manages and downloads
 3. Find the Languages Profile section and select Add New Profile
 4. Get the API Key and copy it into your .env file
 
-![Screenshot Description](https://gillisonline.com/wiki/GillisDockerDepot/bazarr_api_token.png)
+![Bazarr API Token](https://gillisonline.com/wiki/GillisDockerDepot/bazarr_api_token.png)
 
 ```plaintext
 .env
 BAZARR_API_KEY=TheKeyYouJustCopied
 ```
+
 ### Step 3: Set Languages
 1. Choose languages from the left side menu
 2. Set the language filter to English
-4. Under Default Language Profiles For Newly Added Shows section set both profiles to English
+3. Under Default Language Profiles Add New Profile.
+   - English
+   - English CC
+4. Default Language Profiles For Newly Added Shows
+   - Enable Series and Moves and set both to English
 
-### Step 3: Adding Indexers
-1. Go to the `Indexers` tab.
-2. Click `Add Indexer`.
-3. Select the indexers you want to use (e.g., OpenSubtitles).
-4. Enter your credentials or API keys for each indexer.
-5. Click `Save`.
+![Languages](https://gillisonline.com/wiki/GillisDockerDepot/bazarr_languages.png)
 
-### Step 4: Configuring Languages
-1. Navigate to the `Languages` tab.
-2. Select the languages you want Bazarr to search for.
-3. Click `Save`.
+5. Click Save
+
+### Step 4: Enable Providers
+1. Go to the `Providers` tab.
+2. I use OpenSubtitles, Supersubtitles, TVSubtitles, and YIFY Subtitles
+   - Note: for OpenSubtitles you need to create an account on their site
+
+![Providers](https://gillisonline.com/wiki/GillisDockerDepot/bazarr_providers.png)
 
 ### Step 5: Integrating with Sonarr and Radarr
-1. Go to the `Connections` tab.
-2. Click `Add Connection`.
-3. Select either `Sonarr` or `Radarr`.
-4. Enter the connection details, including the IP address, port, and API key.
+1. Go to the `Sonarr` or `Radarr` tabs.
+2. Click `Enabled`.
+3. Enter the connection details, including the IP address, Port, and API key.
+4. Select `Test`, to test your connection
 5. Click `Save`.
 
-### Step 6: Customizing Search Settings
-1. Navigate to the `Search` tab.
-2. Customize the search settings according to your preferences (e.g., search frequency, download options).
-3. Click `Save`.
+![Providers](https://gillisonline.com/wiki/GillisDockerDepot/bazarr_arrs.png)
 
 ### Notes
 - Ensure all paths and environment variables are updated in the `bazarr.yaml` file.
@@ -79,4 +80,4 @@ BAZARR_API_KEY=TheKeyYouJustCopied
 ### Troubleshooting
 - **Common Issues**: List common issues and solutions.
 - **Logs**: Check Bazarr logs for error messages.
-- **Support**: Link to the Bazarr community and support resources.
+- **Support**: [Link to the Bazarr community and support resources.](https://trash-guides.info/Bazarr/)
