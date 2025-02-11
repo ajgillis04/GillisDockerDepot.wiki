@@ -18,7 +18,8 @@ Bazarr is a companion application to Sonarr and Radarr. It manages and downloads
 ### Step 2: Initial Setup Wizard
 1. Follow the initial setup wizard to configure basic settings.
 2. Choose your preferred language for the Bazarr interface.
-3. Get the API Key and copy it into your .env file
+3. Find the Languages Profile section and select Add New Profile
+4. Get the API Key and copy it into your .env file
 
 ![Screenshot Description](https://gillisonline.com/wiki/GillisDockerDepot/bazarr_api_token.png)
 
@@ -26,6 +27,10 @@ Bazarr is a companion application to Sonarr and Radarr. It manages and downloads
 .env
 BAZARR_API_KEY=TheKeyYouJustCopied
 ```
+### Step 3: Set Languages
+1. Choose languages from the left side menu
+2. Set the language filter to English
+4. Under Default Language Profiles For Newly Added Shows section set both profiles to English
 
 ### Step 3: Adding Indexers
 1. Go to the `Indexers` tab.
