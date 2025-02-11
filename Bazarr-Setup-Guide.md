@@ -22,6 +22,11 @@ Bazarr is a companion application to Sonarr and Radarr. It manages and downloads
 
 ![Screenshot Description](https://gillisonline.com/wiki/GillisDockerDepot/bazarr_api_token.png)
 
+```plaintext
+.env
+BAZARR_API_KEY=TheKeyYouJustCopied
+```
+
 ### Step 3: Adding Indexers
 1. Go to the `Indexers` tab.
 2. Click `Add Indexer`.
