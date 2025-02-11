@@ -20,7 +20,7 @@ Bazarr is a companion application to Sonarr and Radarr. It manages and downloads
 2. Choose your preferred language for the Bazarr interface.
 3. Get the API Key and copy it into your .env file
 
-![Screenshot Description](https://gillisonline.com/wiki/GillisDockerDepot/bazarr_token.png)
+![Screenshot Description](https://gillisonline.com/wiki/GillisDockerDepot/bazarr_api_token.png)
 
 ### Step 3: Adding Indexers
 1. Go to the `Indexers` tab.
