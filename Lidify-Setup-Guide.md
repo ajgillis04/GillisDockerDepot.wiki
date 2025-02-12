@@ -29,11 +29,10 @@ Lidify is a self-hosted music management and recommendation application that hel
 ### Step 4: Retrieve Profile IDs from Lidarr
 1. **Retrieve Quality Profile ID**:
    ```sh
-   curl -X GET http://<lidarr-address>:8686/api/v1/qualityProfile -H "X-Api-Key: <api_key>" | jq '.[] | select(.name == "Your Quality Profile Name") | {id, name}'
+   curl -X GET "http://[IP_ADDRESS]:8686/api/v1/qualityProfile" -H "X-Api-Key: [YOUR_API_KEY]" | jq '.[] | select(.name == "HQ") | {id, name}'
 2. **Retrieve Metadata Profile ID**:
    ```sh
-   curl -X GET http://<lidarr-address>:8686/api/v1/metadataprofile -H "X-Api-Key: <api_key>" | jq '.[] | select(.name == "Your Metadata Profile Name") | {id, name}'
-
+   curl -X GET "http://[IP_ADDRESS]:8686/api/v1/metadata" -H "X-Api-Key: [YOUR_API_KEY]" | jq '.[] | select(.name == "Kodi (XBMC) / Emby") | {id, name}'
 ### Step 5: Update Docker Compose with Profile IDs
 1. **Copy the Retrieved IDs:**
    - Replace <quality_profile_id> and <metadata_profile_id> with the actual IDs retrieved in Step 4.
