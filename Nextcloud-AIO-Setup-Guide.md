@@ -10,7 +10,7 @@ Nextcloud AIO (All-In-One) provides a convenient way to deploy and maintain a fu
 ## Configuration Steps
 
 ### Step 1: Accessing the Nextcloud AIO UI
-1. Open your browser and navigate to `http://<your-ip-address>:8080`.
+1. Open your browser and navigate to `http://<your-ip-address>:8086/setup`.
 2. Follow the initial setup wizard to create an admin account.
 
 ### Step 2: Initial Setup Wizard
