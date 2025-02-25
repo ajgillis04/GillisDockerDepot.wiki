@@ -61,6 +61,6 @@ Nextcloud AIO (All-In-One) provides a convenient way to deploy and maintain a fu
 7. Last step I do is add my domain, local IP, and phone code to the config.php
   ```bash
   sudo docker run -it --rm --volume nextcloud_aio_nextcloud:/var/www/html:rw alpine sh -c "apk add --no-cache nano && nano /var/www/html/config/config.php" 
-
+```
    ![NextCloud Config9](https://gillisonline.com/wiki/GillisDockerDepot/nextcloud_config9.png)
    ![NextCloud Config10](https://gillisonline.com/wiki/GillisDockerDepot/nextcloud_config10.png)
