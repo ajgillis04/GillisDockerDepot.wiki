@@ -71,7 +71,7 @@ Nextcloud AIO (All-In-One) provides a convenient way to deploy and maintain a fu
 2. Navigate to **Documents**.
 3. Tap **+** and select **Create new Folder**.
 4. Name the new folder **Photos**.
-![NextCloud Phone1](https://gillisonline.com/wiki/GillisDockerDepot/nextcloud_phone.png)
+   ![NextCloud Phone1](https://gillisonline.com/wiki/GillisDockerDepot/nextcloud_phone.png)   
 5. Go back twice.
 6. Open the **Burger menu**.
 7. Go to **Settings**.
@@ -79,6 +79,6 @@ Nextcloud AIO (All-In-One) provides a convenient way to deploy and maintain a fu
 9. Tap **…** (ellipsis) and configure the folder you want to upload.
 10. Enable **Auto upload**.
 11. Change the **Remote folder** to the newly created **Photos** folder.  
-![NextCloud Phone2](https://gillisonline.com/wiki/GillisDockerDepot/nextcloud_phone2.png)  
-![NextCloud Phone3](https://gillisonline.com/wiki/GillisDockerDepot/nextcloud_phone3.png)  
+    ![NextCloud Phone2](https://gillisonline.com/wiki/GillisDockerDepot/nextcloud_phone2.png)  
+    ![NextCloud Phone3](https://gillisonline.com/wiki/GillisDockerDepot/nextcloud_phone3.png)  
 
