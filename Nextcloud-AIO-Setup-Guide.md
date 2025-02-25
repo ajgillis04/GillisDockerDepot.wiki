@@ -81,7 +81,19 @@ Nextcloud AIO (All-In-One) provides a convenient way to deploy and maintain a fu
 
 ## Setting Up Phone for Auto Backups
 
-1. Open the Nextcloud app.
+1. Open the Nextcloud app and enter the **Server address**
+
+  ![NextCloud Phone4](https://gillisonline.com/wiki/GillisDockerDepot/nextcloud_phone4.png)  
+  *Note: You will be redirected to your browser to enter your Nextcloud credentials.
+
+2. **Connect** to your account.
+
+  ![NextCloud Phone5](https://gillisonline.com/wiki/GillisDockerDepot/nextcloud_phone5.png)  
+
+3. **Grant Access**
+
+   ![NextCloud Phone6](https://gillisonline.com/wiki/GillisDockerDepot/nextcloud_phone6.png)  
+
 2. Navigate to **Documents**.
 3. Tap **+** and select **Create new Folder**.
 4. Name the new folder **Photos**.
