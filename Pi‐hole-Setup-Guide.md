@@ -63,11 +63,11 @@ Pi-hole is a network-wide ad blocker that acts as a DNS sinkhole, blocking ads a
    - **Choose Edit Settings**.
    - In the General blade, **select Enable SSH**.
 
-     ![Pi-hole Imager](https://www.gillisonline.com/wiki/GillisDockerDepot/pihole_services.png)
+     ![Pi-hole General](https://www.gillisonline.com/wiki/GillisDockerDepot/pihole_general.png)
 
    - In the Services blade, **select** the hostname, and **set** the username and password.
 
-     ![Pi-hole Imager](https://www.gillisonline.com/wiki/GillisDockerDepot/pihole_general.png)
+     ![Pi-hole Services](https://www.gillisonline.com/wiki/GillisDockerDepot/pihole_services.png)
 
    - **Insert** the microSD card into your Raspberry Pi and **boot it up**.
 
