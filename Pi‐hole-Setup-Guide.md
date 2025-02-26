@@ -10,7 +10,7 @@ Pi-hole is a network-wide ad blocker that acts as a DNS sinkhole, blocking ads a
 ## Configuration Steps
 
 ### Step 1: Accessing the Pi-hole UI
-1. Open your browser and navigate to `http://<your-ip-address>:<port>`.
+1. Open your browser and navigate to `http://<your-piholeip-address>'. This was set in .env.
 2. Log in with your Pi-hole credentials.
 
 ### Step 2: Initial Setup Wizard
@@ -42,11 +42,37 @@ Pi-hole is a network-wide ad blocker that acts as a DNS sinkhole, blocking ads a
 2. Monitor blocked queries, total queries, and top domains.
 3. Use the various tabs to view query logs, client activity, and block lists.
 
-### Notes
-- Ensure all paths and environment variables are updated in the `pihole.yaml` file.
-- Regularly backup your `config` directory to save your settings and block lists.
+## Setting Up Pi-hole on Raspberry Pi 
+> **⚠️ Hint: Redundancy is good practice. If your main Pi-hole goes offline, it will impact your network.**
 
-### Troubleshooting
-- **Common Issues**: List common issues and solutions.
-- **Logs**: Check Pi-hole logs for error messages.
-- **Support**: Link to the Pi-hole community and support resources.
+### Prerequisites
+- Raspberry Pi with Raspberry Pi OS
+- Docker installed
+
+### Step-by-Step Instructions
+
+#### Prepare Your Raspberry Pi
+1. **Download and Install Raspberry Pi OS**:
+   - **Download and install** the Raspberry Pi Imager from [Raspberry Pi Imager](https://www.raspberrypi.com/software/) to install Raspberry Pi OS on a 
+     microSD card.
+   - **Launch** Raspberry Pi Imager and **select** the device, operating system, and storage, then click **Next**.
+     **Note: Your selections may be different than mine depending on hardware**
+
+     ![Pi-hole Imager](https://www.gillisonline.com/wiki/GillisDockerDepot/pihole_imager.png)
+
+   - **Choose Edit Settings**.
+   - In the General blade, **select Enable SSH**.
+
+     ![Pi-hole Imager](https://www.gillisonline.com/wiki/GillisDockerDepot/pihole_services.png)
+
+   - In the Services blade, **select** the hostname, and **set** the username and password.
+
+     ![Pi-hole Imager](https://www.gillisonline.com/wiki/GillisDockerDepot/pihole_general.png)
+
+   - **Insert** the microSD card into your Raspberry Pi and **boot it up**.
+
+2. **Update Your Raspberry Pi**:
+   ```sh
+   sudo apt update
+   sudo apt upgrade -y
+
