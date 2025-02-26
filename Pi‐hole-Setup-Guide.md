@@ -63,7 +63,7 @@ Pi-hole is a network-wide ad blocker that acts as a DNS sinkhole, blocking ads a
    - **Choose Edit Settings**.
    - In the General blade, **select Enable SSH**.
 
-     ![Pi-hole General1](https://www.gillisonline.com/wiki/GillisDockerDepot/pihole_general.png)
+     ![Pi-hole General1](https://www.gillisonline.com/wiki/GillisDockerDepot/pihole_general1.png)
 
    - In the Services blade, **select** the hostname, and **set** the username and password.
 
