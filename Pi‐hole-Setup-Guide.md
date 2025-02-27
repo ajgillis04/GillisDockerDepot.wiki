@@ -10,7 +10,7 @@ Pi-hole is a network-wide ad blocker that acts as a DNS sinkhole, blocking ads a
 ## Configuration Steps
 
 ### Step 1: Accessing the Pi-hole UI
-1. Open your browser and navigate to `http://<your-piholeip-address>'. This was set in .env.
+1. Open your browser and navigate to `http://<your-piholeip-address>`. This was set in .env.
 2. Log in with your Pi-hole credentials.
 
 ### Step 2: Initial Setup Wizard
@@ -53,8 +53,7 @@ Pi-hole is a network-wide ad blocker that acts as a DNS sinkhole, blocking ads a
 
 #### Prepare Your Raspberry Pi
 1. **Download and Install Raspberry Pi OS**:
-   - **Download and install** the Raspberry Pi Imager from [Raspberry Pi Imager](https://www.raspberrypi.com/software/) to install Raspberry Pi OS on a 
-     microSD card.
+   - **Download and install** the Raspberry Pi Imager from [Raspberry Pi Imager](https://www.raspberrypi.com/software/) to install Raspberry Pi OS on a microSD card.
    - **Launch** Raspberry Pi Imager and **select** the device, operating system, and storage, then click **Next**.
      **Note: Your selections may be different than mine depending on hardware**
 
@@ -72,10 +71,11 @@ Pi-hole is a network-wide ad blocker that acts as a DNS sinkhole, blocking ads a
    - **Insert** the microSD card into your Raspberry Pi and **boot it up**.
 
 2. **Update Your Raspberry Pi**:
-   - Putty into the Raspberry Pi and run these commands
+   - Putty into the Raspberry Pi and run these commands:
    ```sh
    sudo apt update
    sudo apt upgrade -y
+   ```
 
 3. **Set Static IP**:
    - Open the dhcpcd.conf file:
@@ -83,75 +83,153 @@ Pi-hole is a network-wide ad blocker that acts as a DNS sinkhole, blocking ads a
    sudo nano /etc/dhcpcd.conf
    ```
    - Add the following lines to set a static IP (replace the values with your desired IP address and network settings):
-   > **⚠️ Note: There is a few ways to change the IP. This worked for raspberry pi version 12
    ```sh
-   sudo nmcli con modify "Wired connection 1" ipv4.addresses 192.168.1.11/24
-   sudo nmcli con modify "Wired connection 1" ipv4.gateway 192.168.1.1
-   sudo nmcli con modify "Wired connection 1" ipv4.dns 192.168.1.1
-   sudo nmcli con modify "Wired connection 1" ipv4.method manual
-   sudo nmcli con down "Wired connection 1"
-   sudo nmcli con up "Wired connection 1"
+   interface eth0
+   static ip_address=192.168.1.11/24
+   static routers=192.168.1.1
+   static domain_name_servers=192.168.1.1
    ```
-   - interface eth0: This specifies that the static IP is for the Ethernet interface. If you are using Wi-Fi, replace eth0 with wlan0.
-   - static ip_address: Set this to the desired static IP address for your Raspberry Pi.
-   - static routers: Set this to the IP address of your router.
-   - static domain_name_servers: Set this to the IP address of your router or another DNS server.
    - Save the file and exit: Press Ctrl + X, then Y, and Enter.
-     ```sh
-     sudo reboot
+   ```sh
+   sudo reboot
+   ```
 
-Press Ctrl + X, then Y, and Enter.
 ### Install Docker and set your GIT on Your Raspberry Pi
 
 1. **Install Docker**:
-  - Install Docker
-    ```sh
-    curl -sSL https://get.docker.com | sh
-    sudo usermod -aG docker $USER
-    sudo reboot
-    ```
+   - Install Docker:
+   ```sh
+   curl -sSL https://get.docker.com | sh
+   sudo usermod -aG docker $USER
+   sudo reboot
+   ```
 2. **Install Git on Your Raspberry Pi**:
    ```sh
    sudo apt install git -y
    ```
 3. **Clone Your Repository**:
-   - Clone
-   > **Note**: Replace `{yourusername}` with your actual username.
-     ```sh
-     cd /usr/local
-     sudo git clone https://<your-token>@github.com/yourusername/GillisDockerDepot.git
-     cd GillisDockerDepot
-     sudo chown -R {yourusername}:{yourusername} /usr/local/GillisDockerDepot     
-     sudo chmod -R 775 /usr/local/GillisDockerDepot
-     ```
+   - Clone:
+   ```sh
+   cd /usr/local
+   sudo git clone https://<your-token>@github.com/yourusername/GillisDockerDepot.git
+   cd GillisDockerDepot
+   sudo chown -R {yourusername}:{yourusername} /usr/local/GillisDockerDepot     
+   sudo chmod -R 775 /usr/local/GillisDockerDepot
+   ```
 4. **(Optional) Install & Update the Samba Configuration**:
-   > **Note**: This step is optional if you want to copy files from Windows.
-   - Run the following commands
-     ```sh
-     sudo apt install samba -y
-     sudo nano /etc/samba/smb.conf
-     ```
+   - Run the following commands:
+   ```sh
+   sudo apt install samba -y
+   sudo nano /etc/samba/smb.conf
+   ```
    - Add the Share Configuration: Add the following lines at the end of the file to define your share:
-     ```
-     [GillisDockerDepot]
-     path = /usr/local/GillisDockerDepot
-     browseable = yes
-     read only = no
-     valid users = Accountyoucreatedinstep1
-     ```
-   - Create a Samba Password for GilAdmin: Add the GilAdmin user to Samba and set a password:
-     ```sh   
-     sudo smbpasswd -a GilAdmin
-    ```
+   ```plaintext
+   [GillisDockerDepot]
+   path = /usr/local/GillisDockerDepot
+   browseable = yes
+   read only = no
+   valid users = <your-username>
+   ```
+   - Create a Samba Password for <your-username>: Add the <your-username> user to Samba and set a password:
+   ```sh   
+   sudo smbpasswd -a <your-username>
+   ```
    - Restart Samba Services: After saving your changes to the configuration file, restart the Samba services:
-     ```sh
-     sudo systemctl restart smbd
-     sudo systemctl restart nmbd
-     ```
+   ```sh
+   sudo systemctl restart smbd
+   sudo systemctl restart nmbd
+   ```
+
 5. **Access the Shared Directory:**
-   - Access the shared directory from your Windows machine by typing `\\your_pi_ip\GillisDockerDepot` in the File Explorer address bar.
-   - I copy over any files that are not part of the git repository like .env, traefik yamls etc.
+   - Access the shared directory from your Windows machine by typing `\\<RaspberryIP>\GillisDockerDepot` in the File Explorer address bar.
+   - I copy over any files that are not part of the git repository like .env, traefik yamls, and shared folder.
 6. **Update .env**
-   - Either create or modify the .env file to update paths and environment variables for this server
+   - Either create or modify the .env file to update paths and environment variables for this server.
 7. **Update docker-compose-server{num}.yaml**
-   - 
+8. **Start Containers**
+   ```sh
+   docker compose -p mediaserver -f docker-compose-server{num}.yaml up --detach
+   ```
+
+## Setting Up Pi-hole with Redundancy and Syncing Configuration
+
+### 1. Setting Up Multiple Pi-hole Instances
+
+#### Primary Pi-hole
+
+1. Access the Docker container:
+   ```sh
+   docker exec -it pihole /bin/bash
+   ```
+2. Navigate to the configuration directory:
+   ```sh
+   cd /etc/dnsmasq.d/
+   ```
+3. Create and edit the configuration file:
+   ```sh
+   vi 03-dhcp-option.conf
+   ```
+4. Enter insert mode and add the DNS server settings:
+   ```plaintext
+   dhcp-option=option:dns-server, <primary Pi-hole IP>, <secondary Pi-hole IP>
+   ```
+5. Save and exit:
+   Press `Esc`, then type `:wq` and press `Enter`.
+6. Restart the Pi-hole service:
+   ```sh
+   exit
+   docker restart pihole
+   ```
+
+### 2. Verifying DHCP Clients Receive Both DNS Servers
+
+#### Windows
+
+1. Open Command Prompt:
+   Press `Win + R`, type `cmd`, and press `Enter`.
+2. Check IP configuration:
+   ```sh
+   ipconfig /all
+   ```
+3. Look for DNS Servers:
+   Verify that `<primary Pi-hole IP>` and `<secondary Pi-hole IP>` are listed.
+
+#### macOS
+
+1. Open Terminal:
+   Press `Cmd + Space`, type `Terminal`, and press `Enter`.
+2. Check IP configuration:
+   ```sh
+   networksetup -getdnsservers <network_interface>
+   ```
+3. Look for DNS Servers:
+   Verify that `<primary Pi-hole IP>` and `<secondary Pi-hole IP>` are listed.
+
+#### Linux
+
+1. Open Terminal:
+   Open a terminal application.
+2. Check resolved configuration:
+   ```sh
+   nmcli device show <network_interface> | grep IP4.DNS
+   ```
+3. Look for DNS Servers:
+   Verify that `<primary Pi-hole IP>` and `<secondary Pi-hole IP>` are listed.
+
+### 3. Exporting and Importing Settings with Teleporter
+
+#### Exporting Settings
+
+1. Open the Pi-hole admin interface for the primary Pi-hole (`<primary Pi-hole IP>`).
+2. Navigate to **Settings** > **Teleporter**.
+3. Click **Backup** to export the settings.
+4. Download the backup file to your local machine.
+
+#### Importing Settings
+
+1. Open the Pi-hole admin interface for the secondary Pi-hole (`<secondary Pi-hole IP>`).
+2. Navigate to **Settings** > **Teleporter**.
+3. Click **Restore** and choose the backup file you exported.
+4. Click **Restore** to import the settings.
+
+By following these steps, you can set up multiple Pi-hole instances with redundancy, synchronize configuration, and ensure that DHCP clients receive both DNS servers. Additionally, you can use the Teleporter feature to export and import settings between Pi-hole instances.
