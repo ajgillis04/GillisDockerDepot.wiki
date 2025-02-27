@@ -77,21 +77,15 @@ Pi-hole is a network-wide ad blocker that acts as a DNS sinkhole, blocking ads a
    sudo apt upgrade -y
    ```
 
-3. **Set Static IP**:
-   - Open the dhcpcd.conf file:
+3. **Set Static IP for the Raspberry Host machine**:
+   - run the following commands
    ```sh
-   sudo nano /etc/dhcpcd.conf
-   ```
-   - Add the following lines to set a static IP (replace the values with your desired IP address and network settings):
-   ```sh
-   interface eth0
-   static ip_address=192.168.1.11/24
-   static routers=192.168.1.1
-   static domain_name_servers=192.168.1.1
-   ```
-   - Save the file and exit: Press Ctrl + X, then Y, and Enter.
-   ```sh
-   sudo reboot
+   sudo nmcli con modify "Wired connection 1" ipv4.addresses <YourChosenIP>/24
+   sudo nmcli con modify "Wired connection 1" ipv4.gateway <YourRouterIP>
+   sudo nmcli con modify "Wired connection 1" ipv4.dns <YourDNSServerIP>
+   sudo nmcli con modify "Wired connection 1" ipv4.method manual
+   sudo nmcli con down "Wired connection 1"
+   sudo nmcli con up "Wired connection 1"
    ```
 
 ### Install Docker and set your GIT on Your Raspberry Pi
