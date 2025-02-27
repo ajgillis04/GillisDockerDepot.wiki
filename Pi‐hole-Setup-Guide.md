@@ -72,7 +72,86 @@ Pi-hole is a network-wide ad blocker that acts as a DNS sinkhole, blocking ads a
    - **Insert** the microSD card into your Raspberry Pi and **boot it up**.
 
 2. **Update Your Raspberry Pi**:
+   - Putty into the Raspberry Pi and run these commands
    ```sh
    sudo apt update
    sudo apt upgrade -y
 
+3. **Set Static IP**:
+   - Open the dhcpcd.conf file:
+   ```sh
+   sudo nano /etc/dhcpcd.conf
+   ```
+   - Add the following lines to set a static IP (replace the values with your desired IP address and network settings):
+   > **⚠️ Note: There is a few ways to change the IP. This worked for raspberry pi version 12
+   ```sh
+   sudo nmcli con modify "Wired connection 1" ipv4.addresses 192.168.1.11/24
+   sudo nmcli con modify "Wired connection 1" ipv4.gateway 192.168.1.1
+   sudo nmcli con modify "Wired connection 1" ipv4.dns 192.168.1.1
+   sudo nmcli con modify "Wired connection 1" ipv4.method manual
+   sudo nmcli con down "Wired connection 1"
+   sudo nmcli con up "Wired connection 1"
+   ```
+   - interface eth0: This specifies that the static IP is for the Ethernet interface. If you are using Wi-Fi, replace eth0 with wlan0.
+   - static ip_address: Set this to the desired static IP address for your Raspberry Pi.
+   - static routers: Set this to the IP address of your router.
+   - static domain_name_servers: Set this to the IP address of your router or another DNS server.
+   - Save the file and exit: Press Ctrl + X, then Y, and Enter.
+     ```sh
+     sudo reboot
+
+Press Ctrl + X, then Y, and Enter.
+### Install Docker and set your GIT on Your Raspberry Pi
+
+1. **Install Docker**:
+  - Install Docker
+    ```sh
+    curl -sSL https://get.docker.com | sh
+    sudo usermod -aG docker $USER
+    sudo reboot
+    ```
+2. **Install Git on Your Raspberry Pi**:
+   ```sh
+   sudo apt install git -y
+   ```
+3. **Clone Your Repository**:
+   - Clone
+   > **Note**: Replace `{yourusername}` with your actual username.
+     ```sh
+     cd /usr/local
+     sudo git clone https://<your-token>@github.com/yourusername/GillisDockerDepot.git
+     cd GillisDockerDepot
+     sudo chown -R {yourusername}:{yourusername} /usr/local/GillisDockerDepot     
+     sudo chmod -R 775 /usr/local/GillisDockerDepot
+     ```
+4. **(Optional) Install & Update the Samba Configuration**:
+   > **Note**: This step is optional if you want to copy files from Windows.
+   - Run the following commands
+     ```sh
+     sudo apt install samba -y
+     sudo nano /etc/samba/smb.conf
+     ```
+   - Add the Share Configuration: Add the following lines at the end of the file to define your share:
+     ```
+     [GillisDockerDepot]
+     path = /usr/local/GillisDockerDepot
+     browseable = yes
+     read only = no
+     valid users = Accountyoucreatedinstep1
+     ```
+   - Create a Samba Password for GilAdmin: Add the GilAdmin user to Samba and set a password:
+     ```sh   
+     sudo smbpasswd -a GilAdmin
+    ```
+   - Restart Samba Services: After saving your changes to the configuration file, restart the Samba services:
+     ```sh
+     sudo systemctl restart smbd
+     sudo systemctl restart nmbd
+     ```
+5. **Access the Shared Directory:**
+   - Access the shared directory from your Windows machine by typing `\\your_pi_ip\GillisDockerDepot` in the File Explorer address bar.
+   - I copy over any files that are not part of the git repository like .env, traefik yamls etc.
+6. **Update .env**
+   - Either create or modify the .env file to update paths and environment variables for this server
+7. **Update docker-compose-server{num}.yaml**
+   - 
