@@ -16,7 +16,7 @@ docker run --rm -v /share/Docker/GillisDockerDepot/appdata/php-apache/apache2:/a
 ```
 ### Step 2: Copying your website files into the container
 copy your html files into /share/Docker/GillisDockerDepot/appdata/php-apache/var/www/html
-```
+
 ### Step 3: Create config files
 ```bash
 docker exec -it php-apache-<name> bash -c "cat > /etc/apache2/sites-available/000-default.conf <<- 'EOF'
