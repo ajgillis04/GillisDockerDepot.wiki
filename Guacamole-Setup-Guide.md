@@ -33,6 +33,8 @@ Apache Guacamole is a clientless remote desktop gateway. It supports standard pr
 1. Navigate to the `Users` tab.
 2. Select **New User**, and fill in all the required info. Ensure you select all permissions, **Save**
 
+   
+
 Click on `guacadmin`.
 3. Change the username and password to more secure values.
 4. Click `Save`.
