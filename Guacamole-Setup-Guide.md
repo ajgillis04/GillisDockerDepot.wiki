@@ -29,9 +29,11 @@ Apache Guacamole is a clientless remote desktop gateway. It supports standard pr
 1. Open your browser and navigate to `http://<your-ip-address>:8080/guacamole`.
 2. Log in with the default credentials (`guacadmin` / `guacadmin`).
 
-### Step 3: Changing Default Admin Credentials
+### Step 3: Create new Admin Account and disable guacadmin
 1. Navigate to the `Users` tab.
-2. Click on `guacadmin`.
+2. Select **New User**, and fill in all the required info. Ensure you select all permissions, **Save**
+
+Click on `guacadmin`.
 3. Change the username and password to more secure values.
 4. Click `Save`.
 
