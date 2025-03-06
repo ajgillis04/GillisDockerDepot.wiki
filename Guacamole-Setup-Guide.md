@@ -34,36 +34,39 @@ Apache Guacamole is a clientless remote desktop gateway. It supports standard pr
 2. Select **New User**, and fill in all the required info. Ensure you select all permissions, **Save**
    < * Note: ⚠️ Create all other users you require. Best practice is to give them minimal permissions.
 
-   ![guacamole newuser](https://github.com/ajgillis04/GillisDockerDepot/wiki/guacamole_newuser.png)
-
+   ![guacamole newuser](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/guacamole_newuser.png)
 
 3. **Logoff**, and **Login** as the new Admin user, **Settings, Users**, Select **guacadmin**, and enable **Login Disabled, Save**
 
-   ![guacamole Disableuser](https://github.com/ajgillis04/GillisDockerDepot/wiki/guacamole_disableuser.png)
+   ![guacamole disableuser](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/guacamole_disableuser.png)
 
-### Step 4: Adding Users
-1. Go to the `Users` tab.
-2. Click `New User`.
-3. Enter the user details (username, password, permissions).
-4. Click `Save`.
-
-### Step 5: Configuring Connections
+### Step 4: Configuring Connections
 1. Navigate to the `Connections` tab.
 2. Click `New Connection`.
 3. Configure the connection settings:
    - **Name**: Give your connection a meaningful name.
    - **Protocol**: Choose the protocol (VNC, RDP, SSH).
    - **Parameters**: Enter the necessary parameters (hostname, port, username, password).
+
+   Linux:
+
+   ![guacamole newconnectionlinux](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/guacamole_newconnectionlinux.png)  
+
+   Windows:
+
+   ![guacamole newconnectionwindows](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/guacamole_newconnectionwindows.png)
+
 4. Click `Save`.
 
-### Step 6: Assigning Connections to Users
+### Step 5: Assigning Connections to Users
 1. Go to the `Users` tab.
 2. Click on the user you want to assign connections to.
-3. Navigate to the `Connections` tab within the user settings.
-4. Add the desired connections.
-5. Click `Save`.
+3. At the bottom of the page choose **All Connections**, and enable which the clients you wish
+4. Click `Save`.
 
-### Step 7: Customizing Settings
+   ![guacamole assignconnections](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/guacamole_assignconnections.png)
+
+### Step 5: Customizing Settings
 1. Navigate to the `Settings` tab.
 2. Customize global settings according to your preferences (e.g., theme, language).
 3. Click `Save`.
