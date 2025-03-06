@@ -12,8 +12,18 @@ MariaDB is a popular open-source relational database management system. It is a 
 ### Step 1: Accessing the MariaDB Container
 1. Open your terminal.
 2. Use the following command to access the MariaDB container:
-! Note: Bug #127 - Initial pass not working; performed password reset as initial fix.
-
+> **⚠️ Hint:  Bug #127 - Initial pass not working; performed password reset as initial fix.**
    ```bash
    docker exec -it <container_name> /bin/bash
    /usr/bin/mariadb-secure-installation
+   ```
+   **Steps:**
+   1. Push Enter.
+   2. Type `y` and press Enter.
+   3. Type `y` and press Enter again.
+   4. Enter a password and press Enter.
+   5. Type `y` and press Enter.
+   6. Type `n` and press Enter.
+   7. Type `y` and press Enter.
+   8. Type `y` and press Enter.
+   9. Exit.
