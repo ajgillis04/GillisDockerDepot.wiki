@@ -32,12 +32,14 @@ Apache Guacamole is a clientless remote desktop gateway. It supports standard pr
 ### Step 3: Create new Admin Account and disable guacadmin
 1. Navigate to the `Users` tab.
 2. Select **New User**, and fill in all the required info. Ensure you select all permissions, **Save**
+   < * Note: ⚠️ Create all other users you require. Best practice is to give them minimal permissions.
 
-   
+   ![guacamole_newuser]([[File:https://github.com/ajgillis04/wiki/guacamole_newuser.png)
 
-Click on `guacadmin`.
-3. Change the username and password to more secure values.
-4. Click `Save`.
+3. **Logoff**, and **Login** as the new Admin user, **Settings, Users**, Select **guacadmin**, and enable **Login Disabled, Save**
+
+   ![guacamole_newuser]([[File:https://github.com/ajgillis04/wiki/guacamole_disableuser.png)
+
 
 ### Step 4: Adding Users
 1. Go to the `Users` tab.
