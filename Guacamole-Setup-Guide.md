@@ -34,12 +34,12 @@ Apache Guacamole is a clientless remote desktop gateway. It supports standard pr
 2. Select **New User**, and fill in all the required info. Ensure you select all permissions, **Save**
    < * Note: ⚠️ Create all other users you require. Best practice is to give them minimal permissions.
 
-   ![guacamole_newuser]([[File:https://github.com/ajgillis04/wiki/guacamole_newuser.png)
+   ![guacamole newuser](https://github.com/ajgillis04/GillisDockerDepot/wiki/guacamole_newuser.png)
+
 
 3. **Logoff**, and **Login** as the new Admin user, **Settings, Users**, Select **guacadmin**, and enable **Login Disabled, Save**
 
-   ![guacamole_newuser]([[File:https://github.com/ajgillis04/wiki/guacamole_disableuser.png)
-
+   ![guacamole Disableuser](https://github.com/ajgillis04/GillisDockerDepot/wiki/guacamole_disableuser.png)
 
 ### Step 4: Adding Users
 1. Go to the `Users` tab.
