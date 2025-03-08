@@ -3,10 +3,8 @@
 == Introduction ==
 ***This is a work in progress I have just started documenting everything. This guide provides an overview of setting up Docker and managing containers using the `docker-compose-server<num>.yaml` file. It includes instructions for configuring and deploying various services on your server.
 
-== Prerequisites ==
-* A Windows machine or QNAP NAS
+== Docker Setup on Windows ==  
 
-== Docker Setup on Windows ==
 === Step 1: Install WSL 2 and a Linux Distribution ===
 1. **Open PowerShell with Administrative Privileges**: Right-click on the Start menu and select “Windows PowerShell (Admin)”.
 2. **Install WSL 2**: Run the following command:
@@ -17,7 +15,7 @@
    - Enter a UNIX username when prompted.
    - Enter a password for the UNIX user.
    - Re-enter the password to confirm it.
-   ![Set Up User](URL-to-User-Setup-Screenshot)
+   ![Set Up User](dockersetup_windows_wsl.png)
 4. **Install Ubuntu**: Run the following command:
    `powershell
    wsl --install -d Ubuntu
