@@ -79,9 +79,9 @@
 
 == Useful Commands ==
 * Check the configs / environment variables for your docker-compose-server<num>.yaml:
-  `sh
-  # docker compose -p mediaserver -f docker-compose-server1.yaml config
-  `
+  ```sh
+     docker compose -p mediaserver -f docker-compose-server1.yaml config
+  ```
 
 == Conclusion ==
 By following these steps, you'll have Docker and your services set up and running smoothly on both Windows and QNAP. Feel free to add any additional instructions or screenshots to make the guide even more comprehensive.
