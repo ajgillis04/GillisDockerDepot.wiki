@@ -10,6 +10,7 @@
 2. **Install WSL 2**: Run the following command:
    ```powershell
    wsl --install
+   wsl --set-default-version 2
    ```
 3. **Set Up Your User**:
    - Enter a UNIX username when prompted.
