@@ -41,6 +41,82 @@
      
      ![WSL Integration](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/dockersetup_windows_WSL_Integration.png)
 
+== Mapping Windows Network Drives with WSL and Ubuntu==
+
+When running Docker on Windows if you wish to use mapped drives you should use the Ubuntu app to run your docker commands from within Ubuntu (WSL), it’s important to use Linux-style paths for volume mappings rather than Windows drive letters. This ensures that your shared drives (for example, your M: drive) are properly mounted and accessible within your containers.
+
+=== Update Your .env File ===
+In your `.env` file, update the mapping for your shared drive and other directories to use the WSL mount paths. For example:
+ ```env
+ MEDIASHARE=/mnt/m
+ BASE_DIR=/mnt/d/Docker/GillisDockerDepot
+ USERDOWNLOAD=/mnt/d/downloads
+ ```
+This change ensures that any Docker volume bindings that reference these variables (e.g., `${MEDIASHARE}:/media`) point to the correct locations.
+
+=== Step 1: Configure WSL to Automount Drives ===
+1. Open your WSL terminal (e.g., Ubuntu).
+2. Edit (or create) the `/etc/wsl.conf` file with elevated permissions:
+    ```ini
+    [automount]
+    enabled = true
+    root = /mnt/
+    options = "metadata,umask=22,fmask=11"
+    mountFsTab = true
+    ```
+3. Save and exit the editor.
+
+   ![Enable Drives](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/dockersetup_windows_mapdrives.png)
+
+=== Step 2: Add an Entry for Your M: Drive ===
+1. Edit (or create) the `/etc/fstab` file:
+    ```fstab
+    M:  /mnt/m  drvfs  defaults  0  0
+    ```
+   This entry tells WSL to mount your M: drive at `/mnt/m`.
+ 
+  ![Enable Drives2](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/dockersetup_windows_mapdrives2.png)
+
+=== Step 3: Restart WSL ===
+1. From a Windows Command Prompt or PowerShell, shut down WSL:
+    ```sh
+    wsl --shutdown
+    ```
+2. Reopen your WSL terminal.
+3. Verify the drive is mounted:
+    ```sh
+    ls /mnt
+    ```
+   You should see an entry for `m`.
+
+=== Step 4: Update Your Environment Variable ===
+In your `.env` file, update the variable to point to the correct mount location:
+    ```env
+    MEDIASHARE=/mnt/m
+    ```
+
+This configuration will automatically mount your M: drive every time WSL starts up, ensuring your Docker container (with the volume mapping `${MEDIASHARE}:/media`) has access to the files on your M: drive without any manual intervention.
+
+=== Verify Your Drive is Mounted ===
+1. Open your Ubuntu (WSL) terminal.
+2. Run the following command to verify that the drive is mounted:
+ ```sh
+ ls /mnt
+ ```
+You should see all your drives, including an entry for `m`.
+
+3. To verify the contents of your M: drive, run:
+ ```sh
+ ls -al /mnt/m
+ ```
+=== Use WSL for Docker Commands ===
+For the best results, run your Docker Compose and Docker commands from your Ubuntu terminal. For example, to test the media mapping, run:
+ ```sh
+ docker run --rm -v "/mnt/m:/media" alpine ls -al /media
+ ```
+This should display the files and folders from your M: drive that are mounted at `/mnt/m`.
+
+By following these steps, your Docker containers will use the correct Linux paths, ensuring that the volume mappings are valid. Remember to update any other Windows-style paths in your `.env` file (such as those for `BASE_DIR`, `DOCKERDIR`, or `USERDOWNLOAD`) to their respective Linux paths (e.g. `/mnt/d/...`).
 == Docker Setup on QNAP ==
 === Step 1: Install Container Station ===
 1. **Open the QNAP App Center**: Navigate to the App Center on your QNAP NAS.
