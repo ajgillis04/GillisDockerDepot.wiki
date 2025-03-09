@@ -25,22 +25,16 @@ Calibre is an eBook management application that allows you to organize, convert,
 4. Select the `Main` tab, and enable `Require username and password to access the Content Server, and Run server automatically when calibre starts`
 5. Select Start server
 
-   calibre_accounts.png
-   calibre_unauthenicated.png
+![calibre accounts](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/calibre_accounts.png)
+![calibre unauthenticated](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/calibre_unauthenicated.png)
 
 ### Step 4: Plugins **For Kobos**
 1. Navigate to the `Preferences, Advanced, Plugins`.
 2. `Get new Plugins`, and type `KoboTouchExtended`
+3. Go to the `Metadata` tab. KoboTouchExtended in the `Filter by name:`
 3. Highlight the Plugin and choose `Install, Yes, OK`
 
-   calibre_plugins.png
-
-### Step 5: Managing Metadata
-1. Go to the `Metadata` tab. KoboTouchExtended in the `Filter by name:`
-2. Highlight the plugin name and select `Install, Yes, OK`
-
-2. Add or edit metadata for your eBooks, including title, author, series, and cover art.
-3. Click `Save`.
+![calibre plugins](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/calibre_plugins.png)
 
 ### Step 6: Syncing eBooks to Devices
 1. Connect your eBook reader or device to your computer.
