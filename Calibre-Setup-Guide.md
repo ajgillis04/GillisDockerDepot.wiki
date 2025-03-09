@@ -11,26 +11,34 @@ Calibre is an eBook management application that allows you to organize, convert,
 
 ### Step 1: Accessing the Calibre UI
 1. Open your browser and navigate to `http://<your-ip-address>:8080`.
-2. Log in with your Calibre credentials.
 
 ### Step 2: Initial Setup Wizard
 1. Follow the initial setup wizard to configure basic settings.
-2. Choose your preferred language for the Calibre interface.
+2. `Change`, the location of you books to `/books, Next`
+3. Choose your e-book device. `Next`
+4. `Finish`
 
-### Step 3: Adding Your eBook Library
-1. Navigate to the `Settings` tab.
-2. Go to the `Library` section.
-3. Enter the path to your eBook library folder.
-4. Click `Save`.
+### Step 2: Sharing over the net
+1. ``Preferences**, sharing, **Sharing over the net`
+2. Go to the `User accounts` tab, and select `Add user, OK`
+3. Open the `Advanced` blade and enter the IP of your host server, and the internal IP of you Readarr container.
+4. Select the `Main` tab, and enable `Require username and password to access the Content Server, and Run server automatically when calibre starts`
+5. Select Start server
 
-### Step 4: Converting eBooks
-1. Navigate to the `Convert` tab.
-2. Add the eBook files you want to convert.
-3. Select the desired output format (e.g., EPUB, MOBI, PDF).
-4. Click `Convert`.
+   calibre_accounts.png
+   calibre_unauthenicated.png
+
+### Step 4: Plugins **For Kobos**
+1. Navigate to the `Preferences, Advanced, Plugins`.
+2. `Get new Plugins`, and type `KoboTouchExtended`
+3. Highlight the Plugin and choose `Install, Yes, OK`
+
+   calibre_plugins.png
 
 ### Step 5: Managing Metadata
-1. Go to the `Metadata` tab.
+1. Go to the `Metadata` tab. KoboTouchExtended in the `Filter by name:`
+2. Highlight the plugin name and select `Install, Yes, OK`
+
 2. Add or edit metadata for your eBooks, including title, author, series, and cover art.
 3. Click `Save`.
 
