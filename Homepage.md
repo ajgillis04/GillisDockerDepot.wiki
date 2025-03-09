@@ -35,7 +35,7 @@ Homepage is a modern, fully static, fast, secure, fully proxied, highly customiz
    docker-compose -f docker-compose-server1.yaml restart homepage
    ```
 
-   homepage_landing.png
+   ![homepage dash](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/homepage_landing.png)
 
 ### Notes
 - Ensure all paths and environment variables are updated in the `homepage.yaml` file.
