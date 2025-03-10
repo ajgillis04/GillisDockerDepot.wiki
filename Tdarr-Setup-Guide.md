@@ -74,4 +74,4 @@ Add all media you wish for Tdarr to monitor and convert. Along the top, select "
   - go to tools and paste the Webhook URL into the discord text box. Try the test to check connection.
   - Turn on the notifications you would like to see
 
-![Tdarr Notifications](https://gillisonline.com/wiki/GillisDockerDepot/tdarr_tools_discord.png)
+![Tdarr Notifications](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/tdarr_tools_discord.png)
