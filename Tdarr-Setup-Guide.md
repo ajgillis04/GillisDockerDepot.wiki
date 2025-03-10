@@ -16,7 +16,7 @@ Tdarr is a powerful, distributed transcoding system that allows you to automate 
 ## Tdarr Relay
 You should see your server under the Tdarr blade. Please note my `tdarr.yaml` is set up to act as both a server and client. As such, do not enable `tdarr_node.yaml` on the same host as the Tdarr server. If you have any nodes running, they will also show up here.
 
-![Tdarr Relay](https://gillisonline.com/wiki/GillisDockerDepot/tdarr_relay.png)
+![Tdarr Relay](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/tdarr_relay.png)
 
 ## Classic Plugins
 1. Add the following plugins by searching for them in the "Search for plugins" property box. Select the search button:
@@ -26,7 +26,7 @@ You should see your server under the Tdarr blade. Please note my `tdarr.yaml` is
 2. You should now see the searched plugin beneath the property box. Click "Copy to local".
 3. Select "Local" across the top of the Classic Plugins blade to ensure the above plugins were downloaded.
 
-![Classic Plugins](https://gillisonline.com/wiki/GillisDockerDepot/classic_plugins.png)
+![Classic Plugins](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/classic_plugins.png)
 
 
 ## Libraries
@@ -37,11 +37,11 @@ Add all media you wish for Tdarr to monitor and convert. Along the top, select "
    - Set the source path (example: `/media/Videos/TV`)
    - Enable: Folder Watch, Process Library, Transcodes, Health Checks, Scan on Start
 
-![Libraries](https://gillisonline.com/wiki/libraries.png)
+![Libraries](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/libraries.png)
 
 2. **Transcode Cache:** `/transcode` (this will be set to RAM with `/dev/shm`)
 
-![Transcode Cache](https://gillisonline.com/wiki/GillisDockerDepot/transcodecache.png)
+![Transcode Cache](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/transcodecache.png)
 
 3. **Transcode Options:**
    Add Plugin ID as shown above and hit enter. Please do this in order as this is the order they are processed in:
@@ -56,8 +56,8 @@ Add all media you wish for Tdarr to monitor and convert. Along the top, select "
    - `Tdarr_Plugin_b39x_the1poet_surround_sound_to_ac3`: `overwriteTracks, true`
    - `Tdarr_Plugin_x7ab_Remove_Subs`: `clean_audio, false` `Clean_subtitles, true`
 
-![Transcode Options1](https://gillisonline.com/wiki/GillisDockerDepot/classic_plugins1.png)
-![Transcode Options2](https://gillisonline.com/wiki/GillisDockerDepot/classic_plugins2.png)
+![Transcode Options1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/classic_plugins1.png)
+![Transcode Options2](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/classic_plugins2.png)
 
 4. **Notifications: (Optional)**
   I like to add discord as a notification method to alert me if a node goes offline or unhealthy files. 
@@ -66,8 +66,8 @@ Add all media you wish for Tdarr to monitor and convert. Along the top, select "
   - click integrations, webhooks, new webhook
   - name the new webhook and Copy Webhook URL
 
-![Discord Settings](https://gillisonline.com/wiki/GillisDockerDepot/discord_settings.png)
-![Discord Webhooks](https://gillisonline.com/wiki/GillisDockerDepot/discord_webhooks.png)
+![Discord Settings](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/discord_settings.png)
+![Discord Webhooks](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/discord_webhooks.png)
 
   Tdarr:
   - Navigate to the Tdarr website (e.g., `http://<your-ip-address>:8265`).
