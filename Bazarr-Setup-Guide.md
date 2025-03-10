@@ -21,7 +21,7 @@ Bazarr is a companion application to Sonarr and Radarr. It manages and downloads
 3. Find the Languages Profile section and select Add New Profile
 4. Get the API Key and copy it into your .env file
 
-![Bazarr API Token](https://gillisonline.com/wiki/GillisDockerDepot/bazarr_api_token.png)
+![Bazarr API Token](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/bazarr_api_token.png)
 
 ```plaintext
 .env
@@ -37,7 +37,7 @@ BAZARR_API_KEY=TheKeyYouJustCopied
 4. Default Language Profiles For Newly Added Shows
    - Enable Series and Moves and set both to English
 
-![Languages](https://gillisonline.com/wiki/GillisDockerDepot/bazarr_languages.png)
+![Languages](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/bazarr_languages.png)
 
 5. Click Save
 
@@ -55,7 +55,7 @@ BAZARR_API_KEY=TheKeyYouJustCopied
 4. Select `Test`, to test your connection
 5. Click `Save`.
 
-![Providers](https://gillisonline.com/wiki/GillisDockerDepot/bazarr_arrs.png)
+![Providers](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/bazarr_arrs.png)
 
 ### Step 6: Set Language Profiles for Series and Movies. 
 1. if you restored from backup as i usually do you maybe need to go into series bulk edit and select English as the language profile
