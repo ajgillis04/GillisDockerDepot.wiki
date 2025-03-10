@@ -19,8 +19,8 @@ Lidify is a self-hosted music management and recommendation application that hel
 2. Create a new app and fill in the required details.
 3. Copy the **Client ID** and **Client Secret** from the app overview page.
 
-![Spotify Creds](https://gillisonline.com/wiki/GillisDockerDepot/spotify_creds.png)
-![Copy Creds](https://gillisonline.com/wiki/GillisDockerDepot/spotify_copy_creds.png)
+![Spotify Creds](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/spotify_creds.png)
+![Copy Creds](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/spotify_copy_creds.png)
 
 ### Step 3: Configuring Lidify
 1. **Update Docker Compose File**:
