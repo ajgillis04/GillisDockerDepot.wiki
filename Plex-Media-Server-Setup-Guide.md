@@ -38,16 +38,26 @@ Plex Media Server is a digital media server that allows you to organize, stream,
 3. Assign the user permissions and access to specific libraries.
 4. Click `Send Invitation`.
 
-### Step 6: Customizing Settings
-1. Go to the `Settings` tab.
-2. Customize settings such as transcoding, library scanning, and notifications.
-3. Click `Save`.
-
+### Step 6: Customizing Transcoder Temporary Directory. If using /dev/shm/plex i was getting not enough storage, fix was mkdir / chmod
+1. Navigate to the **Settings > Server > Transcoder** tab in the Plex Web UI.
+2. Set the **Transcoder temporary directory** to `/transcode`.
+   - Ensure you’ve mapped `/dev/shm/plex` on the host to `/transcode` in the Docker container using your `docker-compose.yml`:
+     ```
+      volumes:
+        - /dev/shm/plex:/transcode
+   - On the host, create the directory and set proper permissions:
+     ```
+     mkdir -p /dev/shm/plex
+     chmod 1777 /dev/shm/plex
+     ```
+3. Save your settings in the Plex Web UI.
+4. Restart your Plex container:
+   ```
+   docker restart plex
+   ```
 ### Notes
-- Ensure all paths and environment variables are updated in the `plex_media_server.yaml` file.
-- Regularly backup your `config` directory to save your settings.
-
-### Troubleshooting
-- **Common Issues**: List common issues and solutions.
-- **Logs**: Check Plex Media Server logs for error messages.
-- **Support**: Link to the Plex community and support resources.
+- The `/dev/shm/plex` directory leverages RAM for transcoding, providing faster performance and reducing wear and tear on your SSD.
+- Monitor RAM usage to ensure `/dev/shm` doesn’t fill up during heavy activity:
+  ```
+  df -h /dev/shm
+  ```
