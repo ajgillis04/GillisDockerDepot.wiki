@@ -37,7 +37,7 @@ BAZARR_API_KEY=TheKeyYouJustCopied
 4. Default Language Profiles For Newly Added Shows
    - Enable Series and Moves and set both to English
 
-![Languages](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/bazarr_languages.png)
+![bazarr languages](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/bazarr_languages.png)
 
 5. Click Save
 
@@ -46,7 +46,7 @@ BAZARR_API_KEY=TheKeyYouJustCopied
 2. I use OpenSubtitles, Supersubtitles, TVSubtitles, and YIFY Subtitles
    - Note: for OpenSubtitles you need to create an account on their site
 
-![Providers](https://gillisonline.com/wiki/GillisDockerDepot/bazarr_providers.png)
+![bazarr providers](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/bazarr_providers.png)
 
 ### Step 5: Integrating with Sonarr and Radarr
 1. Go to the `Sonarr` or `Radarr` tabs.
@@ -55,7 +55,7 @@ BAZARR_API_KEY=TheKeyYouJustCopied
 4. Select `Test`, to test your connection
 5. Click `Save`.
 
-![Providers](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/bazarr_arrs.png)
+![Bazarr aars](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/bazarr_arrs.png)
 
 ### Step 6: Set Language Profiles for Series and Movies. 
 1. if you restored from backup as i usually do you maybe need to go into series bulk edit and select English as the language profile
