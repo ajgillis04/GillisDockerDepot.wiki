@@ -7,6 +7,46 @@ Apache Guacamole is a clientless remote desktop gateway. It supports standard pr
 - Docker installed
 - Guacamole container running in your Docker stack
 
+## Guacamole Default User
+The official `guacamole/guacamole` Docker container runs with:
+- **User ID (uid):** `1001`
+- **Group ID (gid):** `1001`
+
+## Steps to Configure Persistent Volumes
+To enable persistent storage for the Guacamole container, map host directories to the container, adjust ownership, and set proper permissions.
+
+### Volume Mappings in `guacamole.yaml`
+```
+volumes:
+  - ${DOCKERDIR}/guacamole/etc:/etc/guacamole
+  - ${DOCKERDIR}/guacamole/home:/home/guacamole
+  - ${DOCKERDIR}/logs/guacamole:/var/log
+```
+
+### Host Directory Setup
+1. **Create Host Directories**:
+   ```
+   mkdir -p ${DOCKERDIR}/guacamole/etc
+   mkdir -p ${DOCKERDIR}/guacamole/home
+   mkdir -p ${DOCKERDIR}/logs/guacamole
+   ```
+
+2. **Set Directory Ownership**:
+   Update ownership to match the container's user (`1001:1001`):
+   ```
+   sudo chown -R 1001:administrators ${DOCKERDIR}/guacamole/etc
+   sudo chown -R 1001:administrators ${DOCKERDIR}/guacamole/home
+   sudo chown -R 1001:administrators ${DOCKERDIR}/logs/guacamole
+   ```
+
+3. **Set Directory Permissions**:
+   Ensure proper read, write, and execute access:
+   ```
+   sudo chmod -R 770 ${DOCKERDIR}/guacamole/etc
+   sudo chmod -R 770 ${DOCKERDIR}/guacamole/home
+   sudo chmod -R 770 ${DOCKERDIR}/logs/guacamole
+   ```
+
 ## Configuration Steps
 ### Step 1: Setting up MariaDB
 1. Ensure a user 'guacamole' is created in MariaDB.
