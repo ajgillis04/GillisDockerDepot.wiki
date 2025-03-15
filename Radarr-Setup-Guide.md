@@ -7,6 +7,17 @@ Radarr is a movie collection manager for Usenet and BitTorrent users. It can mon
 - Docker installed
 - Radarr container running in your Docker stack
 
+# Reset Permissions Reminder
+When rebuilding your NAS, ensure permissions for media directories are reset to match the account specified in your `PUID` and `PGID` environment variables. This ensures proper access for all services.
+
+Use the following commands (replace `/path/to/your/media` with your media directory path):
+```
+sudo chown -R <PUID>:<PGID> /path/to/your/Media
+sudo chmod -R 770 /path/to/your/Media
+sudo chown -R <PUID>:<PGID> /path/to/your/Downloads
+sudo chmod -R 770 /path/to/your/Downloads
+```
+
 ## Configuration Steps
 
 ### Step 1: Accessing the Radarr UI
