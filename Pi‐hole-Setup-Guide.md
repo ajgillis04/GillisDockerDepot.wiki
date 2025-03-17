@@ -148,32 +148,17 @@ Pi-hole is a network-wide ad blocker that acts as a DNS sinkhole, blocking ads a
 ## Setting Up Pi-hole with Redundancy and Syncing Configuration
 
 ### 1. Setting Up Multiple Pi-hole Instances
+> **⚠️ Hint: Ensure you have `Expert' turned on
 
 #### Primary Pi-hole
+1. Go to **Settings, All settings, Miscellaneous**
 
-1. Access the Docker container:
-   ```sh
-   docker exec -it pihole /bin/bash
+2. Find the `misc.dnsmasq_lines` section and add
+   ```text
+   dhcp-option=6,<DNS_Server1_IP>,<DNS_Server2_IP>
    ```
-2. Navigate to the configuration directory:
-   ```sh
-   cd /etc/dnsmasq.d/
-   ```
-3. Create and edit the configuration file:
-   ```sh
-   vi 03-dhcp-option.conf
-   ```
-4. Enter insert mode and add the DNS server settings:
-   ```plaintext
-   dhcp-option=option:dns-server, <primary Pi-hole IP>, <secondary Pi-hole IP>
-   ```
-5. Save and exit:
-   Press `Esc`, then type `:wq` and press `Enter`.
-6. Restart the Pi-hole service:
-   ```sh
-   exit
-   docker restart pihole
-   ```
+3. Select Save & Apply
+4. Repeat on Pihole 2 if you do not have a sync between the systems in place
 
 ### 2. Verifying DHCP Clients Receive Both DNS Servers
 
@@ -182,11 +167,16 @@ Pi-hole is a network-wide ad blocker that acts as a DNS sinkhole, blocking ads a
 1. Open Command Prompt:
    Press `Win + R`, type `cmd`, and press `Enter`.
 2. Check IP configuration:
-   ```sh
+   ```text
    ipconfig /all
    ```
-3. Look for DNS Servers:
-   Verify that `<primary Pi-hole IP>` and `<secondary Pi-hole IP>` are listed.
+3. Look for DNS Servers (Example below):
+   - Verify that `<primary Pi-hole IP>` and `<secondary Pi-hole IP>` are listed.
+   ```text
+   Default Gateway . . . . . . . . . : 192.168.1.1
+   DHCP Server . . . . . . . . . . . : 192.168.1.5
+   DNS Servers . . . . . . . . . . . : 192.168.1.5
+                                       192.168.1.6
 
 #### macOS
 
