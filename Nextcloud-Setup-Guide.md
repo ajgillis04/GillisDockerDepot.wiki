@@ -23,6 +23,23 @@ This guide provides steps to set up a **Nextcloud instance using a regular conta
    NEXTCLOUD_HOMES=/path/to/homes  # Avoid using symlinks; Nextcloud does not handle them well
    NEXTCLOUD_EXSTORAGE=/share
    ```
+2. Adjust permissions for users' home directories to allow Nextcloud access:
+   - Identify the user and verify their UID/GID:
+     ```bash
+     id <username>
+     ```
+     This will return their UID and GID. Note that Nextcloud expects the UID to match the web server's user (commonly `1005`) and the GID to match the group (commonly `33`).
+
+   - Change ownership and permissions:
+     ```bash
+     docker exec -it nextcloud.${HOST_NAME} bash
+     chown 1005:33 /share/homes/<username>
+     exit
+     sudo chmod 720 /share/homes/<username>
+     ```
+     Notes:
+     - `chown` ensures the web server running Nextcloud can access the files.
+     - `chmod 720` allows full permissions for the owner, restricted access for the group, and prevents access for others.
 
 ### Step 2: First-Time Setup
 
