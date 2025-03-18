@@ -33,13 +33,13 @@ This guide provides steps to set up a **Nextcloud instance using a regular conta
    - Change ownership and permissions:
      ```bash
      docker exec -it nextcloud.${HOST_NAME} bash
-     chown 1005:33 /share/homes/<username>
+     chown <ID>:33 /share/homes/<username>
      exit
-     sudo chmod 720 /share/homes/<username>
+     sudo chmod 770 /share/homes/<username>
      ```
      Notes:
      - `chown` ensures the web server running Nextcloud can access the files.
-     - `chmod 720` allows full permissions for the owner, restricted access for the group, and prevents access for others.
+     - `chmod 770` allows full permissions for the owner, full access for the group, and prevents access for others.
 
 ### Step 2: First-Time Setup
 
