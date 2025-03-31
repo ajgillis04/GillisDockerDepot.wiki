@@ -3,6 +3,8 @@
 ## Introduction
 Tdarr is a powerful, distributed transcoding system that allows you to automate the process of transcoding media files. This guide will walk you through the configuration of Tdarr after the initial container is up and running. With download speeds being so fast, I do not use Tdarr to convert videos to a higher compression format like x265. Instead, I use it for reordering the audio and checking for problems in the videos.
 
+Personally, I convert the audio to EAC3 Dolby Digital+, which supports 7.1 surround sound and offers excellent compatibility with Plex. I clean the audio tracks by defining their languages, normalize sound to ensure consistent audio levels across all videos, remove subtitles and metadata, strip foreign images, and reorder the streams into a Plex-compatible format for seamless playback.
+
 ## Prerequisites
 - Docker installed
 - Tdarr container running
@@ -14,7 +16,7 @@ Tdarr is a powerful, distributed transcoding system that allows you to automate 
 ## Settings
 
 ## Tdarr Relay
-You should see your server under the Tdarr blade. Please note my `tdarr.yaml` is set up to act as both a server and client. As such, do not enable `tdarr_node.yaml` on the same host as the Tdarr server. If you have any nodes running, they will also show up here.
+You should see your node under the Tdarr Relay section. Please note that I separate my nodes from the server by using two different YAML files. This setup allows for easier management and scalability. However, you can combine them into a single container if you prefer. If you have any nodes running, they will also show up here.
 
 ![Tdarr Relay](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/tdarr_relay.png)
 
