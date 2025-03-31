@@ -20,16 +20,85 @@ You should see your node under the Tdarr Relay section. Please note that I separ
 
 ![Tdarr Relay](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/tdarr_relay.png)
 
-## Classic Plugins
-1. Add the following plugins by searching for them in the "Search for plugins" property box. Select the search button:
-   - `Tdarr_Plugin_lmg1_Reorder_Streams`
-   - `Tdarr_Plugin_b39x_the1poet_surround_sound_to_ac3`
-   - `Tdarr_Plugin_x7ab_Remove_Subs`
-2. You should now see the searched plugin beneath the property box. Click "Copy to local".
-3. Select "Local" across the top of the Classic Plugins blade to ensure the above plugins were downloaded.
+## Flows (Previously Plugins)
 
-![Classic Plugins](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/classic_plugins.png)
+Tdarr has implemented a new feature called flows. It replaces plugins and is much more intuitive to use.
 
+1. Navigate to the **Flows** blade and select **Flow +**, then choose **Blank Flow**.
+   Alternatively, you can download **tdarr_GillisMasterFlow.json** from the script folder and select **Import JSON Template**.
+
+2. Drag and drop any flow plugin you wish onto the canvas on the left. However, I found more success using **Run Classic Transcode Plugin** and custom plugins. Here is a list of what I am currently using:
+
+# Tdarr Plugins Used and Discussed
+
+## Audio Normalization and Conversion (Audio)
+```
+- **Tdarr_Plugin_MC93_Migz3CleanAudio**
+  - Cleans up audio streams by removing unnecessary tracks such as commentary or those with undesired tags.
+  - Configuration:
+    - **language**: Specify the languages to retain (e.g., `eng` for English, or eng,und to tag unidentified tracks).
+    - **commentary**: Set to `true` to remove commentary audio tracks.
+    - **tag_language**: If audio tracks are tagged with a language, specify tags to filter (e.g., `eng`).
+    - **tag_title**: Use to filter out audio streams based on their title tags (e.g., `Commentary`, `Extras`).
+- **Tdarr_Plugin_a9hd_FFMPEG_Transcode_Specific_Audio_Stream_Codecs**
+  - Used to convert AC3,aac,mp3 to EAC3.
+  - Configuration:
+    - **codecs_to_trancode**: Which codecs to convert (e.g. `ac3' or ac3,aac,mp3)
+    - **codec**: Destination codec (e.g. eac3)
+    - **bitrate**: Desired bitrate (e.g., 448k for 448 kbps).
+      - Note: You can leave this field blank to use default settings. Be cautious, as leaving it blank may result in significantly larger files depending 
+        on the plugin's behavior.
+```
+## Cleaning and Metadata Stripping (Text)
+```
+- **Clean Subtitle Streams
+- **Tdarr_Plugin_MC93_Migz4CleanSubs**
+  - Removes unwanted subtitle streams from files.
+  - Configuration:
+    - **language**: Specify the languages to retain (e.g., `eng` for English, `spa` for Spanish). Leave blank to keep all subtitle languages.
+    - **commentary**: remove commentary tracks
+    - **tag_language**: tags the subs with the actual language (e.g. `eng`)
+- **Tdarr_Plugin_MC93_Migz2CleanTitle**
+  - Cleans up and simplifies file titles by removing unnecessary or excessive metadata.
+    I leave these all default to only strip metadata.
+  - Configuration:
+    - **clean_audio**: Specify if audio titles should be checked & cleaned
+    - **clean_subtitles**: Specify if subtitle titles should be checked & cleaned
+    - **custom_title_matching**: This is one way to identify junk metadata without removing real metadata that you might want
+```
+## Cleaning Images and Video (Image)
+```
+- **Tdarr_Plugin_MC93_MigzImageRemoval**
+  - Removes embedded images, artwork, and other visual metadata from media files to reduce file size and streamline metadata.
+- **Tdarr_Plugin_MC93_Migz6OrderStreams**
+  - Reorders media streams within files to ensure proper playback order and compatibility.
+```
+### Review Plugins
+```
+- **Compare File Size Ratio**
+  - Compares the file size of the processed file with the original to ensure it meets your expectations.
+- **Require Review**
+  - Flags files for manual review if certain criteria are met during processing.
+- **Replace Original File**
+  - Replaces the original file with the processed version once all checks are passed.
+```
+### Notes:
+   - **EAC3 Conversion**:
+   - Tdarr_Plugin_a9hd_FFMPEG_Transcode_Specific_Audio_Stream_Codecs was configured to transcode AC3 to EAC3 while leaving higher-definition audio like 
+     DTS untouched.
+   - **MKV Issues**:
+   - Found that Normalize Flow Plugin caused problems specifically with MKV files.
+
+3. If you are adding plugins manually, it is not immediately obvious how to search. Click on the search bar or start typing a name, and it will filter the list.
+
+4. When using the **Run Classic Transcode Plugin**, you will notice there are 3 paths that are added:
+   - **Green 1**: Performs a pre-check to ensure the file meets basic requirements.
+   - **Green 2**: Executes an enhanced check of the file for more detailed criteria.
+   - **Red Path**: Indicates the file failed the checks and requires action.
+
+5. My Final Flow:
+
+![Tdarr flow](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/tdarr_flow.png)
 
 ## Libraries
 Add all media you wish for Tdarr to monitor and convert. Along the top, select "Libraries", and then "Library +".
@@ -41,25 +110,14 @@ Add all media you wish for Tdarr to monitor and convert. Along the top, select "
 
 ![Libraries](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/libraries.png)
 
-2. **Transcode Cache:** `/transcode` (this will be set to RAM with `/dev/shm`)
+2. **Transcode Cache:** `/temp` (this will be set to RAM with `/dev/shm`)
 
 ![Transcode Cache](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/transcodecache.png)
 
 3. **Transcode Options:**
-   Add Plugin ID as shown above and hit enter. Please do this in order as this is the order they are processed in:
-   - `Tdarr_Plugin_lmg1_Reorder_Streams` - This plugin will move the video stream to the front so Tdarr will recognize the codec correctly.
-   - `Tdarr_Plugin_b39x_the1poet_surround_sound_to_ac3` - If the file has surround sound tracks not in AC3, they will be converted to AC3.
-   - `Tdarr_Plugin_x7ab_Remove_Subs` - This plugin removes subtitles if detected. The output container is the same as the original.
+   Enable flow and select Gillis Master Flow or whatever you called your newly created flow
 
-   Ensure each plugin is selected in the Plugin Stack and set the Inputs:
-
-   Inputs:
-   - `Tdarr_Plugin_lmg1_Reorder_Streams`: none
-   - `Tdarr_Plugin_b39x_the1poet_surround_sound_to_ac3`: `overwriteTracks, true`
-   - `Tdarr_Plugin_x7ab_Remove_Subs`: `clean_audio, false` `Clean_subtitles, true`
-
-![Transcode Options1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/classic_plugins1.png)
-![Transcode Options2](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/classic_plugins2.png)
+![Transcode Options1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/tdarr_transcode_flow.png)
 
 4. **Notifications: (Optional)**
   I like to add discord as a notification method to alert me if a node goes offline or unhealthy files. 
