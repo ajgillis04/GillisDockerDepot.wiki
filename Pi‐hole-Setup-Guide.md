@@ -138,6 +138,11 @@ Pi-hole is a network-wide ad blocker that acts as a DNS sinkhole, blocking ads a
    - I copy over any files that are not part of the git repository like .env, traefik yamls, and shared folder.
 6. **Update .env**
    - Either create or modify the .env file to update paths and environment variables for this server.
+> **⚠️ Hint: to get the PUID and PGID run these and copy into your .env
+  ```
+  id <username>
+  ```
+
 7. **Update docker-compose-server{num}.yaml**
 8. **Start Containers**
    ```sh
