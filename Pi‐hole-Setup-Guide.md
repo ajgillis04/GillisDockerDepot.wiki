@@ -54,7 +54,7 @@ Pi-hole is a network-wide ad blocker that acts as a DNS sinkhole, blocking ads a
 #### Prepare Your Raspberry Pi
 1. **Download and Install Raspberry Pi OS**:
    - **Download and install** the Raspberry Pi Imager from [Raspberry Pi Imager](https://www.raspberrypi.com/software/) to install Raspberry Pi OS on a microSD card.
-   - **Launch** Raspberry Pi Imager and **select** the device, operating system, and storage, then click **Next**.
+   - **Launch** Raspberry Pi Imager from your start menu and **select** the device, operating system, and storage, then click **Next**.
      **Note: Your selections may be different than mine depending on hardware**
 
      ![Pi-hole Imager](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/pihole_imager.png)
@@ -70,23 +70,22 @@ Pi-hole is a network-wide ad blocker that acts as a DNS sinkhole, blocking ads a
 
    - **Insert** the microSD card into your Raspberry Pi and **boot it up**.
 
-2. **Update Your Raspberry Pi**:
+## Optional
+3. **Set Static IP for the Raspberry Host machine**:
+   I set a static address so i can always reach the the Raspberry host even if dhcp is down. Raspberry actually recommends setting a DCHP reservation on 
+   you router
+   - On the host desktop go to the top right and **right click* icon that looks like blue up and down arrows
+   - Choose **Network Manager Settings**, and set **static ip, subnet, and dns servers**. I use my pihole servers as the DNS
+
+     ![Pi-hole Static](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/pihole_static.png)
+
+3. **Update Your Raspberry Pi**:
    - Putty into the Raspberry Pi and run these commands:
    ```sh
    sudo apt update
    sudo apt upgrade -y
    ```
 
-3. **Set Static IP for the Raspberry Host machine**:
-   - run the following commands
-   ```sh
-   sudo nmcli con modify "Wired connection 1" ipv4.addresses <YourChosenIP>/24
-   sudo nmcli con modify "Wired connection 1" ipv4.gateway <YourRouterIP>
-   sudo nmcli con modify "Wired connection 1" ipv4.dns <YourDNSServerIP>
-   sudo nmcli con modify "Wired connection 1" ipv4.method manual
-   sudo nmcli con down "Wired connection 1"
-   sudo nmcli con up "Wired connection 1"
-   ```
 
 ### Install Docker and set your GIT on Your Raspberry Pi
 
