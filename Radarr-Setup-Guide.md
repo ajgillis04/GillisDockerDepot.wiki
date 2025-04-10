@@ -22,17 +22,35 @@ sudo chmod -R 770 /path/to/your/Downloads
 
 ### Step 1: Accessing the Radarr UI
 1. Open your browser and navigate to `http://<your-ip-address>:7878`.
-2. Log in with your Radarr credentials.
+2. Upon first logon you will be asked to setup Authentication
+> **⚠️ Hint: You can disable Authentication, I would only recommend if you are using some other authentication method. 
+              edit config.xml and replace `<AuthenticationMethod>Basic</AuthenticationMethod>` with `<AuthenticationMethod>External</AuthenticationMethod>`
+   - Set Authentication Method `Basic`
+   - Username `<Choose a username>`
+   - Password `<Choose a password>`
+   - Save
 
-### Step 2: Initial Setup Wizard
-1. Follow the initial setup wizard to configure basic settings.
-2. Choose your preferred language for the Radarr interface.
+![Radarr Auth Setup](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_setupauth.png)
 
-### Step 3: Adding Movie Libraries
-1. Navigate to the `Settings` tab.
+### Step 2: Root folders
+1. Select `Settings`
 2. Go to the `Media Management` section.
 3. Click `Add Root Folder` and select the directory where your movie files are stored.
 4. Click `Save`.
+
+![Radarr Root Folder](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_rootrfolder.png)
+
+### Step 3: Import Movies
+1. Select `Library Import` from the left menu
+2. Click on highlighted text under `Path`
+
+![Radarr Import1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_import1.png)
+
+3. Choose `Import x Movies`
+
+![Radarr Import2](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_import2.png)
+
+4. It will take a few minutes to import. If a movies fails to match you will be returned to the import screen. Match the movie manually.
 
 ### Step 4: Adding Indexers
 1. Go to the `Settings` tab.
