@@ -3,6 +3,9 @@
 ## Introduction
 Radarr is a movie collection manager for Usenet and BitTorrent users. It can monitor multiple RSS feeds for new movies and will automatically grab, sort, and rename them.
 
+💡 **Highly Recommended: Use a VPN**  
+When downloading torrents, your IP address is exposed to the public, making you vulnerable to tracking, data collection, and potential legal issues. Using a VPN ensures your internet traffic is **encrypted and anonymized**, protecting your identity and preventing unwanted scrutiny. Setting up **Transmission-OpenVPN** provides an extra layer of security, keeping your torrenting activities private and secure.
+
 ## Prerequisites
 - Docker installed
 - Radarr container running in your Docker stack
