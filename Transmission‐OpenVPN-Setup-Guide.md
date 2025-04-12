@@ -13,25 +13,16 @@ Transmission-OpenVPN combines the Transmission BitTorrent client with OpenVPN, p
 1. Open your browser and navigate to `http://<your-ip-address>:9091`.
 2. Log in with your Transmission credentials (default is usually `transmission` for both username and password).
 
-### Step 2: Initial Setup Wizard
-1. Configure your preferred settings during the initial setup wizard if prompted.
-2. Ensure that the VPN connection is established and working.
+### Step 2: Check transmission logs
+1. Ensure that the VPN connection is established and working.
 
-### Step 3: Adding Torrent Sources
-1. Go to the `Settings` menu.
-2. Navigate to the `Sources` tab.
-3. Add your preferred torrent sources (e.g., URLs or magnet links).
-
-### Step 4: Configuring Download Directories
+### Step 3: Configuring Download Directories
 1. Navigate to the `Preferences` tab.
-2. Set your download directories:
+2. Set your download directories: These should already be set from the transmission-openvpn.yaml
    - **Incomplete Downloads Folder**: Specify where incomplete downloads will be stored.
    - **Completed Downloads Folder**: Specify where completed downloads will be moved.
-3. Click `Save`.
 
-### Step 5: Setting Up Port Forwarding (if necessary)
-1. Check if your VPN provider supports port forwarding.
-2. Configure port forwarding settings according to your VPN provider's instructions.
+![Transmission Preferences](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/transmission_preferencestorrents.png)
 
 ### Step 6: Customizing Settings
 1. Go to the `Preferences` section.
