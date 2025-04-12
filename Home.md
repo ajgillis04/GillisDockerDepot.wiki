@@ -30,7 +30,6 @@ Steps for installing Docker, verifying the setup, and configuring your services.
 ## Service Configuration Guides  
 
 Below are setup guides for all supported services. Click the links to view the full installation instructions for each:
-> **⚠️ Hint: These are displayed in the recommended order for setup.
 
 ### **Media & Library Management**  
 - [[Bazarr Setup Guide]]  
