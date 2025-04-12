@@ -55,7 +55,7 @@ These services work closely with Sonarr, and having them set up beforehand strea
 2. Click `+`, and than add a service you wish
 
 ![Prowlarr Apps1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/prowlarr_apps1.png)
-![Prowlarr App2](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/prowlarr_app2.png)
+![Prowlarr Apps2](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/prowlarr_apps2.png)
 
 3. Adding Applications in Prowlarr  
 
@@ -81,7 +81,7 @@ These services work closely with Sonarr, and having them set up beforehand strea
    💡 **Preferred Address:** If you’re using my Docker Git repository, I recommend following the **`<service>.example`** format (e.g., `sonarr. 
        <hostname>`). This ensures consistent naming across services and prevents reliance on dynamic IP addresses.  
 
-![Prowlarr Apps2](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/prowlarr_appssonarr.png)
+![Prowlarr Appsonarr](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/prowlarr_appsonarr.png)
 ![Prowlarr Apikey](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/prowlarr_appapikey.png)
 
 4. Verify Prowlarr is pushing the indexers to the service you configured
