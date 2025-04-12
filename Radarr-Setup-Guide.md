@@ -4,7 +4,7 @@
 Radarr is a movie collection manager for Usenet and BitTorrent users. It can monitor multiple RSS feeds for new movies and will automatically grab, sort, and rename them.
 
 ## Recommended Pre-Setup
-Before setting up Sonarr, consider deploying the following containers first to simplify integration and avoid jumping between configuration steps:
+Before setting up Radarr, consider deploying the following containers first to simplify integration and avoid jumping between configuration steps:
 
 - **[Sabnzbd](Sonarr-Setup-Guide)** (for Usenet downloading)  
 - **[Prowlarr](Prowlarr-Setup-Guide)** (for indexer / torrent searching)  
