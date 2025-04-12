@@ -105,22 +105,16 @@ These services work closely with Sonarr, and having them set up beforehand strea
 
 5. Click `Test` to ensure the Client is functional. If the test is successful, click `Save`.
 
-### Step 5: Setting Up Notifications
+### Step 6: Setting Up Notifications
 1. Navigate to the `Notifications` tab.
 2. Click `Add Notification`.
 3. Configure your preferred notification methods (e.g., Discord, Email).
 4. Click `Save`.
-
-### Step 6: Customizing Settings
-1. Go to the `Settings` tab.
-2. Customize settings such as download client settings, log settings, and update intervals.
-3. Click `Save`.
 
 ### Notes
 - Ensure all paths and environment variables are updated in the `prowlarr.yaml` file.
 - Regularly backup your `config` directory to save your settings.
 
 ### Troubleshooting
-- **Common Issues**: List common issues and solutions.
 - **Logs**: Check Prowlarr logs for error messages.
-- **Support**: Link to the Prowlarr community and support resources.
+- **Support**: [Discord](prowlarr.com/discord)
