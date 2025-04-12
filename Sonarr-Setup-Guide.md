@@ -3,6 +3,19 @@
 ## Introduction
 Sonarr is a TV collection manager for Usenet and BitTorrent users. It can monitor multiple RSS feeds for new movies and will automatically grab, sort, and rename them.
 
+## Introduction
+Sonarr is a TV collection manager for Usenet and BitTorrent users. It can monitor multiple RSS feeds for new TV shows and will automatically grab, sort, and rename them.
+
+## Recommended Pre-Setup
+Before setting up Sonarr, consider deploying the following containers first to simplify integration and avoid jumping between configuration steps:
+
+- **[Sabnzbd](Sonarr-Setup-Guide)** (for Usenet downloading)  
+- **[Prowlarr](Prowlarr-Setup-Guide)** (for indexer / torrent searching)  
+- **[Transmission-openvpn](Transmission‐OpenVPN-Setup-Guide)** (for Torrent downloading)  
+- **[Bazarr](Bazarr-Setup-Guide)** (if handling subtitles)  
+
+These services work closely with Sonarr, and having them set up beforehand streamlines the process.
+
 ## Prerequisites
 - Docker installed
 - Sonarr container running in your Docker stack
