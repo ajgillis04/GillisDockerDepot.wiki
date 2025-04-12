@@ -1,14 +1,14 @@
 = Docker Setup Guide =  
 
 ## Navigation  
-- [[#Docker Setup on QNAP|Docker Setup on QNAP]]  
-- [[#Docker Setup on Windows|Docker Setup on Windows]]  
-- [[#Docker Setup on Linux|Docker Setup on Linux]]  
+- [Docker Setup on QNAP](#docker-setup-on-qnap)  
+- [Docker Setup on Windows](#docker-setup-on-windows)  
+- [Docker Setup on Linux](#docker-setup-on-linux)  
 
 == Introduction ==  
 ***This is a work in progress.*** This guide provides an overview of setting up Docker and managing containers using the `docker-compose-server<num>.yaml` file. It includes instructions for configuring and deploying various services on your server.  
 
-## [[#Docker Setup on QNAP|Docker Setup on QNAP]]  
+## Docker Setup on QNAP  
 
 ### Step 1: Install Container Station  
 1. **Open the QNAP App Center**.  
@@ -19,7 +19,9 @@
 1. **Upload Docker Compose File**: Upload your `docker-compose-server<num>.yaml` file to your QNAP NAS.  
 2. **Run Docker Compose**: Use Container Station to run your Docker Compose file and manage your containers.  
 
-## [[#Docker Setup on Windows|Docker Setup on Windows]]  
+[Back to Top](#navigation)  
+
+## Docker Setup on Windows  
 
 ### Step 1: Install WSL 2 and a Linux Distribution  
 1. **Open PowerShell with Administrative Privileges**: Right-click on the Start menu and select **Windows PowerShell (Admin)**.  
@@ -41,7 +43,7 @@
    ```  
 
 ### Step 2: Install Docker Desktop  
-1. **Download Docker Desktop**: Visit the [Docker website](https://www.docker.com/products/docker-desktop) and download the Docker Desktop installer.  
+1. **Download Docker Desktop**: Visit the [Docker website](https://www.docker.com/products/docker-desktop) and download the installer.  
 2. **Run the Installer**: Follow the on-screen instructions to complete the installation.  
 
      ![Docker Installer](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/dockersetup_windows_dockerdesktop.png)  
@@ -55,7 +57,9 @@
    - Go to **Resources** > **WSL Integration** and ensure Ubuntu is selected.  
    ![WSL Integration](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/dockersetup_windows_WSL_Integration.png)  
 
-## [[#Docker Setup on Linux|Docker Setup on Linux]]  
+[Back to Top](#navigation)  
+
+## Docker Setup on Linux  
 
 ### Step 1: Install Docker  
 1. Update package lists:  
@@ -81,10 +85,14 @@
    sudo docker run hello-world  
    ```  
 
-## [[#Useful Commands|Useful Commands]]  
+[Back to Top](#navigation)  
+
+## Useful Commands  
 
 - Check Docker Compose configs:  
   ```sh  
   # Verify Docker Compose YAML configuration  
   docker compose -p mediaserver -f docker-compose-server1.yaml config  
   ```  
+
+[Back to Top](#navigation)  
