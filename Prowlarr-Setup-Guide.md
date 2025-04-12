@@ -6,6 +6,11 @@ Prowlarr is an indexer manager/proxy that integrates with various applications l
 ## Recommended Pre-Setup
 Before setting up Prowlarr, consider deploying the following containers first to simplify integration and avoid jumping between configuration steps:
 
+- **Transmission-OpenVPN** (for Torrent downloading)  
+
+💡 **Highly Recommended: Use a VPN**  
+When downloading torrents, your IP address is exposed to the public, making you vulnerable to tracking, data collection, and potential legal issues. Using a VPN ensures your internet traffic is **encrypted and anonymized**, protecting your identity and preventing unwanted scrutiny. Setting up **VPN** provides an extra layer of security, keeping your torrenting activities private and secure.
+
 - **[Transmission-openvpn](Transmission‐OpenVPN-Setup-Guide)** (for Torrent downloading)  
 
 These services work closely with Sonarr, and having them set up beforehand streamlines the process.
