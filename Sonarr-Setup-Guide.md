@@ -65,18 +65,88 @@ sudo chmod -R 770 /path/to/your/Downloads
 4. It will take a few minutes to import. If a movies fails to match you will be returned to the import screen. Match the movie manually.
 
 ### Step 4: Adding Indexers
-1. Go to the `Settings` tab.
-2. Navigate to the `Indexers` section.
-3. Click `Add Indexer` and select your preferred indexers.
-4. Enter the necessary API keys or login credentials for each indexer.
-5. Click `Save`.
+1. Go to the `Settings` tab.  
+2. Navigate to the `Indexers` section. There are two types: **Torrents** and **Usenet**.  
+> **⚠️ Hint:** If you followed the recommended Pre-Setup steps, the Indexers for Torrents will already be populated. You can add Usenet indexers here if desired.  
+3. Click `Add Indexer` and select your preferred indexers.  
+4. Enter the necessary API keys or login credentials for each indexer.  
+
+   **Torrent Indexer Settings:**  
+   - **Name:** Enter any friendly name—it doesn’t affect functionality.  
+   - **Enable RSS:** Checked – This allows the indexer to fetch new releases automatically.  
+   - **Enable Automatic Search:** Checked – Ensures the indexer can automatically search for missing content.  
+   - **Enable Interactive Search:** Checked – Allows manual searches through the interface when needed.  
+   - **URL:** <Indexer URL> – Use the public URL of the indexer.  
+   - **API Key:** `<KEY>` – If an API is required enter the API Key provided by the indexer. This is essential for authentication.  
+   - **Categories:** `SD HD` – Specify the categories to filter the content you want (e.g., SD, HD).  
+   **Usenet:**
+   - **Name:** Enter any friendly name—this won’t impact functionality.  
+   - **Enable RSS:** Checked – Allows the indexer to fetch new releases automatically without requiring manual searches.  
+   - **Enable Automatic Search:** Checked – Ensures missing content is searched for and added automatically.  
+   - **Enable Interactive Search:** Checked – Provides a manual search option within the interface when needed.  
+   - **URL:** `<Usenet URL>` – Use the public URL provided by your chosen Usenet indexer.  
+   - **API Key:** `<KEY>` – Some Usenet indexers require an API Key for authentication—enter it here if applicable.  
+   - **Categories:** `SD HD` – Define which categories the indexer should retrieve, such as **Standard Definition (SD) or High Definition (HD)**.  
+
+   **Optional Settings for Anime Content**  
+   If you’re including anime-specific content in your searches:  
+   - **Anime Categories:** `Anime` – Filters results specifically for anime-related content.  
+   - **Anime Standard Format Search:** Checked – Ensures compatibility with common anime naming conventions, improving search accuracy.  
+
+💡 **Tip:** Unlike torrents, **Usenet downloads are encrypted**, meaning they’re inherently safer. However, using **SSL connections** and ensuring your provider doesn’t log searches enhances privacy and security.
+
+5. Select `Test` and if it is successful `Save` repeat as many times as needed. It is a good idea to add multiple torrent sites.
+
+![Sonarr Indexers Manual](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_indexersadd.png)
+
+Torrents
+![Sonarr Indexers Torrent](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_indexersmanual.png)
+
+Usenet
+![Sonarr Indexers newznab](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_indexersnewznab.png)
+![Sonarr Indexers newznab1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_indexersnewznab1.png) 
 
 ### Step 5: Configuring Download Clients
+
+Setting up a download client allows Prowlarr to automatically send requests to the appropriate service for handling downloads.
+
 1. Navigate to the `Settings` tab.
 2. Go to the `Download Clients` section.
-3. Click `Add Client` and select your preferred download client (e.g., SABnzbd, Transmission).
-4. Enter the necessary connection details (hostname, port, API key).
+3. Click `Add Client` and select your preferred download client (e.g., **SABnzbd**, **Transmission**, **qBittorrent**, **NZBGet**).
+4. Enter the necessary connection details:
+
+   #### **Torrent Download Client Settings**
+   - **Name:** Enter a friendly name—this can be anything, but it helps with organization.
+   - **Enable:** ✅ Checked – Ensures the client is active and receiving requests.
+   - **Host:** `<Host Name>` – The address of the client (e.g., `localhost`, `transmission-openvpn.example`, `<Host IP>` `<Container IP>`).
+   - **Port:** `<Port Number>` – Default values depend on the client:
+     - Transmission: `9091`
+     - qBittorrent: `8080`
+     - Deluge: `8112`
+     - Custom: (Check your client’s settings)
+   - **Username:** `<Username>` – If authentication is required, enter your credentials.
+   - **Password:** `<Password>` – Use the password for your download client if applicable.
+   - **Categories:** `TV`, `Movies`, `Music` – Define categories to filter content and ensure proper sorting.
+
+   #### **Usenet Download Client Settings**
+   - **Name:** Enter a friendly name for organizational purposes.
+   - **Enable:** ✅ Checked – Ensures the client is actively processing Usenet downloads.
+   - **Host:** `<Host Name>` – The address of your Usenet client (e.g., `localhost`, `sabnzbd.example`, `<Host IP>`).
+   - **Port:** `<Port Number>` – Default ports:
+     - SABnzbd: `8080`
+     - NZBGet: `6789`
+     - Custom: (Check your client’s settings)
+   - **API Key:** `<KEY>` – Copy the API Key from your Usenet client's settings (`Settings > General > API Key`).
+   - **Categories:** `Movies`, `TV Shows`, `Music` – Define categories for better organization.
+
 5. Click `Save`.
+
+Torrents
+![Sonarr Clients](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_clients.png)
+![Sonarr Clientstransmission](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_clientstransmission.png)
+
+Usenet
+
 
 ### Step 6: Adding Movies
 1. Navigate to the `Movies` tab.
