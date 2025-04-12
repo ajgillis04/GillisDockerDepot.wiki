@@ -40,14 +40,14 @@ sudo chmod -R 770 /path/to/your/Downloads
 4. Click `Save`.
 
 ![Sonarr Root Folder](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_rootrfolder.png)
-![Sonarr import1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_rootimport1.png)
+![Sonarr import1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_import1.png)
 
 ### Step 3: Import TV Series
 1. You will be redirected to the Series Import page and the Series you have locally will begin to match to Series from TVDB
 2. Once all the series are matched you can change the Monitor status, Qualify Profile, etc from the drop down menus
 3. Select `Import x Series`
 
-![Sonarr import2](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_rootimport2.png)
+![Sonarr import2](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_import2.png)
 
 4. It will take a few minutes to import. If a movies fails to match you will be returned to the import screen. Match the movie manually.
 
