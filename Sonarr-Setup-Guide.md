@@ -144,6 +144,7 @@ Setting up a download client allows Prowlarr to automatically send requests to t
 Torrents
 ![Sonarr Clients](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_clients.png)
 ![Sonarr Clientstransmission](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_clientstransmission.png)
+![Sonarr Clientstransmission1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_clientstransmissio1.png)
 
 Usenet
 
