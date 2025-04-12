@@ -3,9 +3,6 @@
 ## Introduction
 Sonarr is a TV collection manager for Usenet and BitTorrent users. It can monitor multiple RSS feeds for new movies and will automatically grab, sort, and rename them.
 
-## Introduction
-Sonarr is a TV collection manager for Usenet and BitTorrent users. It can monitor multiple RSS feeds for new TV shows and will automatically grab, sort, and rename them.
-
 ## Recommended Pre-Setup
 Before setting up Sonarr, consider deploying the following containers first to simplify integration and avoid jumping between configuration steps:
 
