@@ -3,6 +3,20 @@
 ## Introduction
 Lidarr is a music collection manager for Usenet and BitTorrent users. It can monitor multiple RSS feeds for new tracks and will automatically grab, sort, and rename them.
 
+## Recommended Pre-Setup
+Before setting up Lidarr, consider deploying the following containers first to simplify integration and avoid jumping between configuration steps:
+
+- **[Sabnzbd](Sonarr-Setup-Guide)** (for Usenet downloading)  
+- **[Prowlarr](Prowlarr-Setup-Guide)** (for indexer / torrent searching)  
+- **[Transmission-openvpn](Transmission‐OpenVPN-Setup-Guide)** (for Torrent downloading)  
+- **[Bazarr](Bazarr-Setup-Guide)** (if handling subtitles)  
+
+These services work closely with Sonarr, and having them set up beforehand streamlines the process.
+
+💡 **Highly Recommended: Use a VPN**  
+When downloading torrents, your IP address is exposed to the public, making you vulnerable to tracking, data collection, and potential legal issues. Using a VPN ensures your internet traffic is **encrypted and anonymized**, protecting your identity and preventing unwanted scrutiny. Setting up **Transmission-OpenVPN** provides an extra layer of security, keeping your torrenting activities private and secure.
+
+
 ## Prerequisites
 - Docker installed
 - Lidarr container running in your Docker stack
