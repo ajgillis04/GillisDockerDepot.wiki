@@ -64,7 +64,29 @@ sudo chmod -R 770 /path/to/your/Downloads
 
 4. It will take a few minutes to import. If a movies fails to match you will be returned to the import screen. Match the movie manually.
 
-### Step 4: Adding Indexers
+### Step 4: Media Management
+1. Go to `Media Management`, Make sure `Show Advanced` is turned on
+2. Enable `Rename Episodes`
+3. Change Anime Episode Format to `{Series Title} - S{season:00}E{episode:00} - {absolute:000} - {Episode Title} ({Quality Full}) {MediaInfo AudioLanguages}`
+
+![Sonarr mediamgmt](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_mediamgmt.png)
+
+4. Enable `Import Extra Files`, and leave `srt` in the Import Extra Files
+
+![Sonarr mediamgmt1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_mediamgmt1.png)
+
+5. Leave the other settings to defaults
+
+### Step 5: Profiles
+1. You can leave all these to defaults. I used to set `Max` to 75% to force smaller file sizes but have since moved to using Profilarr with quality profiles which seems to be doing a good balance of file size vs quality. 
+2. Optional, I do still set the Preferred to around 50%
+
+![Sonarr qaulity](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_quality.png)
+
+### Step 6: Customer Formats
+1. I leave this defaults
+
+### Step 7: Indexers
 1. Go to the `Settings` tab.  
 2. Navigate to the `Indexers` section. There are two types: **Torrents** and **Usenet**.  
 > **⚠️ Hint:** If you followed the recommended Pre-Setup steps, the Indexers for Torrents will already be populated. You can add Usenet indexers here if desired.  
@@ -106,8 +128,7 @@ Usenet
 ![Sonarr Indexers newznab](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_indexersnewznab.png)
 ![Sonarr Indexers newznab1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_indexersnewznab1.png) 
 
-### Step 5: Configuring Download Clients
-
+### Step 8: Download Clients
 Setting up a download client allows Prowlarr to automatically send requests to the appropriate service for handling downloads.
 
 1. Navigate to the `Settings` tab.
@@ -148,8 +169,13 @@ Torrents
 
 Usenet
 
+### Step 9: Import Lists
+This allows you to setup automatic import lists for TV shows based on external watchlists like Plex
 
-### Step 6: Adding Movies
+1. Click the `+` icon to add Plex Watchlist
+
+
+### Step 8: Adding Movies
 1. Navigate to the `Movies` tab.
 2. Click `Add Movie`.
 3. Search for and select the movies you want Sonarr to monitor.
