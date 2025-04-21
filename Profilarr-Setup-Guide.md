@@ -3,6 +3,34 @@
 ## Introduction
 Profilarr is a companion application to Sonarr and Radarr, designed to manage and customize media profiles for movies and TV shows.
 
+Got it! Here’s how you can format the Profilarr description for your wiki in Markdown:
+# Profilarr
+
+**Profilarr** is a companion application for **Sonarr** and **Radarr**, designed to manage and customize media profiles for movies and TV shows.
+
+## Features
+
+- **Automated Quality Profile Management**  
+  Ensures downloads match preferred settings, such as resolution, codec, bitrate, format, and HDR options.
+
+- **Custom Formats & Tagging**  
+  Allows fine-tuned customization for specific media types, including service-based preferences like _Amazon Prime, Apple TV+, HBO Max, Disney+,_ and more.
+
+- **Seamless Integration with Sonarr & Radarr**  
+  Syncs with both platforms to maintain consistent media profiles and automate upgrades when better versions are available.
+
+## Usage
+
+Profilarr is ideal for users who:
+- Want **better control** over media quality and format preferences.
+- Prefer **H.265 (HEVC) and E-AC3 audio** for playback efficiency.
+- Need **Usenet prioritization** to avoid excess torrenting.
+- Require **custom rules** for different streaming services.
+
+
+This Markdown format keeps your wiki clean and structured. Let me know if you want to tweak anything! 🚀😊
+
+
 ## Prerequisites
 - Docker installed
 - Profilarr container running in your Docker stack
