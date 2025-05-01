@@ -10,6 +10,7 @@ Before setting up Sonarr, consider deploying the following containers first to s
 - **[Prowlarr](Prowlarr-Setup-Guide)** (for indexer / torrent searching)  
 - **[Transmission-openvpn](Transmission‐OpenVPN-Setup-Guide)** (for Torrent downloading)  
 - **[Bazarr](Bazarr-Setup-Guide)** (if handling subtitles)  
+- **[Plex](Plex-Setup-Guide)**
 
 These services work closely with Sonarr, and having them set up beforehand streamlines the process.
 
@@ -170,17 +171,32 @@ Torrents
 Usenet
 
 ### Step 9: Import Lists
-This allows you to setup automatic import lists for TV shows based on external watchlists like Plex
+1. Click the `+` icon to add Plex Watchlist. This allows Sonarr to import your Plex Watchlist, automatically adding and downloading the TV / Movies from your list.
+2. Enable `Search for Missing Episodes`
+3. Select `Authenticate with Plex.tv`
+4. `Test`
+5. If Test successful choose `Save`
+6. You can add other type of Import lists as well like Trakt, or IMDB
 
-1. Click the `+` icon to add Plex Watchlist
+![Sonarr ImportLists](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_imporetlists.png)
+![Sonarr ImportLists1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_imporetlists1.png)
 
+### Step 10: Connections
+1. Navigate to the `Connections` tab.
+2. Click `+`.
+3. Choose `Plex Media Server`. We are setting this up to notify plex when videos are downloaded
+4. Disable `On Import Copmlete`, and `On Series Add`
+5. Enter the Host name, i use the container name (e.g. plex.example)
+6. Select `Authenticate with Plex.tv, and `Test`
+7 If the test is successful choose `Save`
 
-### Step 8: Adding Movies
-1. Navigate to the `Movies` tab.
-2. Click `Add Movie`.
-3. Search for and select the movies you want Sonarr to monitor.
-4. Configure the monitoring options (e.g., quality, folders).
-5. Click `Save`.
+### Step 11: Metadata (I enable Plex Metadata)
+1. Navigate to the `Metadata` tab.
+2. Choose Plex and `Enable`
+3. `Save`
+
+![Sonarr Connections](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_connections.png)
+![Sonarr Connections1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_connections1.png)
 
 ### Notes
 - Ensure all paths and environment variables are updated in the `Sonarr.yaml` file.
