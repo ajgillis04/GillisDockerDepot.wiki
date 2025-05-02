@@ -199,7 +199,7 @@ Usenet
 ![Sonarr Connections1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_connections1.png)
 
 ### Notes
-- Ensure all paths and environment variables are updated in the `Sonarr.yaml` file.
+- Ensure all paths and environment variables are updated in the `.env` file.
 - Regularly backup your `config` directory to save your settings.
 
 ### Troubleshooting
