@@ -118,11 +118,45 @@ Usenet
 ![Radarr Indexers newznab](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_indexers1.png)
 
 ### Step 6: Configuring Download Clients
+Setting up a download client allows Prowlarr, or Sabnzbd to automatically send requests to the appropriate service for handling downloads.
+
 1. Navigate to the `Settings` tab.
 2. Go to the `Download Clients` section.
-3. Click `Add Client` and select your preferred download client (e.g., SABnzbd, Transmission).
-4. Enter the necessary connection details (hostname, port, API key).
+3. Click `Add Client` and select your preferred download client (e.g., **SABnzbd**, **Transmission**, **qBittorrent**, **NZBGet**).
+4. Enter the necessary connection details:
+
+   #### **Torrent Download Client Settings**
+   - **Name:** Enter a friendly name—this can be anything, but it helps with organization.
+   - **Enable:** ✅ Checked – Ensures the client is active and receiving requests.
+   - **Host:** `<Host Name>` – The address of the client (e.g., `localhost`, `transmission-openvpn.example`, `<Host IP>` `<Container IP>`).
+   - **Port:** `<Port Number>` – Default values depend on the client:
+     - Transmission: `9091`
+     - qBittorrent: `8080`
+     - Deluge: `8112`
+     - Custom: (Check your client’s settings)
+   - **Username:** `<Username>` – If authentication is required, enter your credentials.
+   - **Password:** `<Password>` – Use the password for your download client if applicable.
+   - **Categories:** `TV`, `Movies`, `Music` – Define categories to filter content and ensure proper sorting.
+
+   #### **Usenet Download Client Settings**
+   - **Name:** Enter a friendly name for organizational purposes.
+   - **Enable:** ✅ Checked – Ensures the client is actively processing Usenet downloads.
+   - **Host:** `<Host Name>` – The address of your Usenet client (e.g., `localhost`, `sabnzbd.example`, `<Host IP>`).
+   - **Port:** `<Port Number>` – Default ports:
+     - SABnzbd: `8080`
+     - NZBGet: `6789`
+     - Custom: (Check your client’s settings)
+   - **API Key:** `<KEY>` – Copy the API Key from your Usenet client's settings (`Settings > General > API Key`).
+   - **Categories:** `Movies`, `TV Shows`, `Music` – Define categories for better organization.
+
 5. Click `Save`.
+
+Torrents
+![Sonarr Clients](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_clients.png)
+![Sonarr Clientstransmission](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_clientstransmission.png)
+![Sonarr Clientstransmission1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_clientstransmission1.png)
+
+Usenet
 
 ### Step 7: Adding Movies
 1. Navigate to the `Movies` tab.
