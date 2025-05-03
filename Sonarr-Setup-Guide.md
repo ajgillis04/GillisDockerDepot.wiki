@@ -7,6 +7,7 @@ Sonarr is a TV collection manager for Usenet and BitTorrent users. It can monito
 Before setting up Sonarr, consider deploying the following containers first to simplify integration and avoid jumping between configuration steps:
 
 - **[Sabnzbd](Sonarr-Setup-Guide)** (for Usenet downloading)  
+- **[Profilarr](Profilarr-Setup-Guide)** (For Sonarr / Radarr to customize media profiles)
 - **[Prowlarr](Prowlarr-Setup-Guide)** (for indexer / torrent searching)  
 - **[Transmission-openvpn](Transmission‐OpenVPN-Setup-Guide)** (for Torrent downloading)  
 - **[Bazarr](Bazarr-Setup-Guide)** (if handling subtitles)  
