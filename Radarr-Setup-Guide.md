@@ -111,10 +111,10 @@ sudo chmod -R 770 /path/to/your/Downloads
 
 ![Sonarr Indexers Manual](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_indexers.png)
 
-Torrents
+Torrents 
 ![Radarr Indexers Torrent](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_indexers.png)
 
-Usenet
+Usenet 
 ![Radarr Indexers newznab](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_indexers1.png)
 
 ### Step 6: Configuring Download Clients
