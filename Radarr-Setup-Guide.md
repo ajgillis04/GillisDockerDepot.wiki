@@ -82,31 +82,40 @@ sudo chmod -R 770 /path/to/your/Downloads
 3. Click Add Indexer and select your preferred indexers.
 4. Enter the necessary API keys or login credentials for each type of indexer.
 
-Torrent:
-Name: Enter any friendly name—it doesn’t affect functionality.
-Enable RSS: Checked – This allows the indexer to fetch new releases automatically.
-Enable Automatic Search: Checked – Ensures the indexer can automatically search for missing content.
-Enable Interactive Search: Checked – Allows manual searches through the interface when needed.
-URL: – Use the public URL of the indexer.
-API Key: <KEY> – If an API is required enter the API Key provided by the indexer. This is essential for authentication.
-Categories: Movies – Specify the categories to filter the content you want (e.g., SD, HD).
+   **Torrent:**  
+   - **Name:** Enter any friendly name—it doesn’t affect functionality.  
+   - **Enable RSS:** Checked – This allows the indexer to fetch new releases automatically.  
+   - **Enable Automatic Search:** Checked – Ensures the indexer can automatically search for missing content.  
+   - **Enable Interactive Search:** Checked – Allows manual searches through the interface when needed.  
+   - **URL:** <Indexer URL> – Use the public URL of the indexer.  
+   - **API Key:** `<KEY>` – If an API is required enter the API Key provided by the indexer. This is essential for authentication.  
+   - **Categories:** `Movies` – Specify the categories to filter the content you want (e.g., SD, HD).  
+   
+   **Usenet:**
+   - **Name:** Enter any friendly name—this won’t impact functionality.  
+   - **Enable RSS:** Checked – Allows the indexer to fetch new releases automatically without requiring manual searches.  
+   - **Enable Automatic Search:** Checked – Ensures missing content is searched for and added automatically.  
+   - **Enable Interactive Search:** Checked – Provides a manual search option within the interface when needed.  
+   - **URL:** `<Usenet URL>` – Use the public URL provided by your chosen Usenet indexer.  
+   - **API Key:** `<KEY>` – Some Usenet indexers require an API Key for authentication—enter it here if applicable.  
+   - **Categories:** `Movies` – Define which categories the indexer should retrieve, such as **Standard Definition (SD) or High Definition (HD)**.  
 
-Usenet:
-Name: Enter any friendly name—this won’t impact functionality.
-Enable RSS: Checked – Allows the indexer to fetch new releases automatically without requiring manual searches.
-Enable Automatic Search: Checked – Ensures missing content is searched for and added automatically.
-Enable Interactive Search: Checked – Provides a manual search option within the interface when needed.
-URL: <Usenet URL> – Use the public URL provided by your chosen Usenet indexer.
-API Key: <KEY> – Some Usenet indexers require an API Key for authentication—enter it here if applicable.
-Categories: Movies – Define which categories the indexer should retrieve, such as Standard Definition (SD) or High Definition (HD).
-Optional Settings for Anime Content
-If you’re including anime-specific content in your searches:
+   **Optional Settings for Anime Content**  
+   If you’re including anime-specific content in your searches:  
+   - **Anime Categories:** `Anime` – Filters results specifically for anime-related content.  
+   - **Anime Standard Format Search:** Checked – Ensures compatibility with common anime naming conventions, improving search accuracy.  
 
-Anime Categories: Anime – Filters results specifically for anime-related content.
-Anime Standard Format Search: Checked – Ensures compatibility with common anime naming conventions, improving search accuracy.
-💡 Tip: Unlike torrents, Usenet downloads are encrypted, meaning they’re inherently safer. However, using SSL connections and ensuring your provider doesn’t log searches enhances privacy and security.
+💡 **Tip:** Unlike torrents, **Usenet downloads are encrypted**, meaning they’re inherently safer. However, using **SSL connections** and ensuring your provider doesn’t log searches enhances privacy and security.
 
-Select Test and if it is successful Save repeat as many times as needed. It is a good idea to add multiple torrent sites.
+5. Select `Test` and if it is successful `Save` repeat as many times as needed. It is a good idea to add multiple torrent sites.
+
+![Sonarr Indexers Manual](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_indexers.png)
+
+Torrents
+![Radarr Indexers Torrent](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_indexers.png)
+
+Usenet
+![Radarr Indexers newznab](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_indexers1.png)
 
 ### Step 6: Configuring Download Clients
 1. Navigate to the `Settings` tab.
