@@ -6,7 +6,8 @@ Radarr is a movie collection manager for Usenet and BitTorrent users. It can mon
 ## Recommended Pre-Setup
 Before setting up Radarr, consider deploying the following containers first to simplify integration and avoid jumping between configuration steps:
 
-- **[Sabnzbd](Sonarr-Setup-Guide)** (for Usenet downloading)  
+- **[Sabnzbd](Sonarr-Setup-Guide)** (for Usenet downloading) 
+- **[Profilarr](Profilarr-Setup-Guide)** (For Sonarr / Radarr to customize media profiles)
 - **[Prowlarr](Prowlarr-Setup-Guide)** (for indexer / torrent searching)  
 - **[Transmission-openvpn](Transmission‐OpenVPN-Setup-Guide)** (for Torrent downloading)  
 - **[Bazarr](Bazarr-Setup-Guide)** (if handling subtitles)  
@@ -45,15 +46,19 @@ sudo chmod -R 770 /path/to/your/Downloads
 
 ![Radarr Auth Setup](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_setupauth.png)
 
-### Step 2: Root folders
+### Step 2: Root folders and Set
 1. Select `Settings`
 2. Go to the `Media Management` section.
 3. Click `Add Root Folder` and select the directory where your movie files are stored.
-4. Click `Save`.
+4. Enable `Rename Movies`
+5. Select `Replace Illegal Characters` and choose `Delete` (e.g. File name goes from Mission: Impossible - Ghost Protocol to Mission Impossible - Ghost Protocol)
+6. Enable `Import Extra Files`
+7. Save
 
 ![Radarr Root Folder](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_rootrfolder.png)
+![Radarr Media Managament](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_mediamangament.png)
 
-### Step 3: Import Movies
+### Step 4: Import Movies
 1. Select `Library Import` from the left menu
 2. Click on highlighted text under `Path`
 
@@ -65,21 +70,52 @@ sudo chmod -R 770 /path/to/your/Downloads
 
 4. It will take a few minutes to import. If a movies fails to match you will be returned to the import screen. Match the movie manually.
 
-### Step 4: Adding Indexers
-1. Go to the `Settings` tab.
-2. Navigate to the `Indexers` section.
-3. Click `Add Indexer` and select your preferred indexers.
-4. Enter the necessary API keys or login credentials for each indexer.
-5. Click `Save`.
+### Step 4: Profiles & Quality
+1. Go to the `Profiles` tab and ensure Profilarr imported the new quality profiles like `1080p Balanced`, and you can leave them set to defaults as you have created these from Profilarr
+2. Move to the `Quality` tab and you can leave all these to defaults. I used to set Max to 75% to force smaller file sizes but have since moved to using Profilarr with quality profiles which seems to be doing a good balance of file size vs quality.
+3. Optional, I do still set the Preferred to around 50%
 
-### Step 5: Configuring Download Clients
+### Step 5: Indexers
+> **⚠️ Hint: If you followed the recommended Pre-Setup steps, the Indexers for Torrents will already be populated. You can add Usenet indexers here if desired.
+1. Go to the `Settings` tab.
+2. Navigate to the `Indexers` section. There are two types: Torrents and Usenet.
+3. Click Add Indexer and select your preferred indexers.
+4. Enter the necessary API keys or login credentials for each type of indexer.
+
+Torrent:
+Name: Enter any friendly name—it doesn’t affect functionality.
+Enable RSS: Checked – This allows the indexer to fetch new releases automatically.
+Enable Automatic Search: Checked – Ensures the indexer can automatically search for missing content.
+Enable Interactive Search: Checked – Allows manual searches through the interface when needed.
+URL: – Use the public URL of the indexer.
+API Key: <KEY> – If an API is required enter the API Key provided by the indexer. This is essential for authentication.
+Categories: Movies – Specify the categories to filter the content you want (e.g., SD, HD).
+
+Usenet:
+Name: Enter any friendly name—this won’t impact functionality.
+Enable RSS: Checked – Allows the indexer to fetch new releases automatically without requiring manual searches.
+Enable Automatic Search: Checked – Ensures missing content is searched for and added automatically.
+Enable Interactive Search: Checked – Provides a manual search option within the interface when needed.
+URL: <Usenet URL> – Use the public URL provided by your chosen Usenet indexer.
+API Key: <KEY> – Some Usenet indexers require an API Key for authentication—enter it here if applicable.
+Categories: Movies – Define which categories the indexer should retrieve, such as Standard Definition (SD) or High Definition (HD).
+Optional Settings for Anime Content
+If you’re including anime-specific content in your searches:
+
+Anime Categories: Anime – Filters results specifically for anime-related content.
+Anime Standard Format Search: Checked – Ensures compatibility with common anime naming conventions, improving search accuracy.
+💡 Tip: Unlike torrents, Usenet downloads are encrypted, meaning they’re inherently safer. However, using SSL connections and ensuring your provider doesn’t log searches enhances privacy and security.
+
+Select Test and if it is successful Save repeat as many times as needed. It is a good idea to add multiple torrent sites.
+
+### Step 6: Configuring Download Clients
 1. Navigate to the `Settings` tab.
 2. Go to the `Download Clients` section.
 3. Click `Add Client` and select your preferred download client (e.g., SABnzbd, Transmission).
 4. Enter the necessary connection details (hostname, port, API key).
 5. Click `Save`.
 
-### Step 6: Adding Movies
+### Step 7: Adding Movies
 1. Navigate to the `Movies` tab.
 2. Click `Add Movie`.
 3. Search for and select the movies you want Radarr to monitor.
