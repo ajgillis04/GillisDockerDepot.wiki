@@ -154,7 +154,7 @@ Setting up a download client allows Prowlarr, or Sabnzbd to automatically send r
 Torrents
 ![Sonarr Clients](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_clients.png)
 ![Sonarr Clientstransmission](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_clientstransmission.png)
-![Sonarr Clientstransmission1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_clientstransmission1.png)
+![Sonarr Clientstransmission1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_clientstransmission.png)
 
 Usenet
 
