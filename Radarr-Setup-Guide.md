@@ -70,10 +70,22 @@ sudo chmod -R 770 /path/to/your/Downloads
 
 4. It will take a few minutes to import. If a movies fails to match you will be returned to the import screen. Match the movie manually.
 
-### Step 4: Profiles & Quality
-1. Go to the `Profiles` tab and ensure Profilarr imported the new quality profiles like `1080p Balanced`, and you can leave them set to defaults as you have created these from Profilarr
+### Step 4: Profiles, Quality, and Custom Formats
+> **⚠️ Hint: If you have Profilarr setup these should all be pre-populated
+1. Go to the `Profiles` tab and ensure profiles were imported like `1080p Balanced`, you can leave them set to defaults as you have created these from Profilarr
 2. Move to the `Quality` tab and you can leave all these to defaults. I used to set Max to 75% to force smaller file sizes but have since moved to using Profilarr with quality profiles which seems to be doing a good balance of file size vs quality.
-3. Optional, I do still set the Preferred to around 50%
+   - Optional, I do still set the Preferred to around 50%
+4. `Custom Formats` should have a lot of configurations from Profilarr
+
+Profiles  
+![Radarr Profiles](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_profiles.png)
+
+Quality  
+![Radarr Quality](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_quality.png)
+
+Custom Formats  
+![Radarr Custom Formats](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_customformats.png)
+
 
 ### Step 5: Indexers
 > **⚠️ Hint: If you followed the recommended Pre-Setup steps, the Indexers for Torrents will already be populated. You can add Usenet indexers here if desired.
@@ -109,12 +121,12 @@ sudo chmod -R 770 /path/to/your/Downloads
 
 5. Select `Test` and if it is successful `Save` repeat as many times as needed. It is a good idea to add multiple torrent sites.
 
-![Sonarr Indexers Manual](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_indexers.png)
+![Radarr Indexers Manual](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_indexers.png)
 
-Torrents 
+**Torrent:**  
 ![Radarr Indexers Torrent](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_indexers.png)
 
-Usenet 
+**Usenet:**  
 ![Radarr Indexers newznab](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_indexers1.png)
 
 ### Step 6: Configuring Download Clients
@@ -122,7 +134,7 @@ Setting up a download client allows Prowlarr, or Sabnzbd to automatically send r
 
 1. Navigate to the `Settings` tab.
 2. Go to the `Download Clients` section.
-3. Click `Add Client` and select your preferred download client (e.g., **SABnzbd**, **Transmission**, **qBittorrent**, **NZBGet**).
+3. Click `+` and select your preferred download client (e.g., **SABnzbd**, **Transmission**, **qBittorrent**, **NZBGet**).
 4. Enter the necessary connection details:
 
    #### **Torrent Download Client Settings**
@@ -151,22 +163,62 @@ Setting up a download client allows Prowlarr, or Sabnzbd to automatically send r
 
 5. Click `Save`.
 
-Torrents
-![Sonarr Clients](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_clients.png)
-![Sonarr Clientstransmission](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_clientstransmission.png)
-![Sonarr Clientstransmission1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_clientstransmission.png)
+![Radarr Clients](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_clients.png)
 
-Usenet
+**Torrents:**  
+![Radarr Clientstransmission](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_clientstransmission.png)
+![Radarr Clientstransmission1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_clientstransmission.png)
 
-### Step 7: Adding Movies
+**Usenet:**  
+![Radarr ClientsSab](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_sabnzbdclients.png)
+![Radarr ClientsSab](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_sabnzbdclients1.png)
+
+### Step 7: Adding Import Lists
+- Users to automatically add movies from external sources like IMDb, Trakt, or TMDb to their Radarr library, ensuring their collection stays updated with desired films
+1. Navigate to the `Import Lists` tab.
+2. Click `Add +`.
+3. Find `Plex List` and choose `Plex Watchlist`
+4. Check `Enable`, Quality Profile to `1080p Balanced`, `Start Oauth`, than `Test`, and if everyting works `Save`
+5. I also like to add some other lists for auto adding moves (e.g. SteveLu, and Trakit Lists: Top Week Watched Trakt List BoxOffice
+   - StevenLu: leave defaults
+   - Top Week Watched: 
+                       Enabled
+                       Username: `linaspurinis`
+                       List Name: `top-watched-movies-of-the-week`
+   - BoxOffice:
+                       Enabled
+                       List Type: `Top Box Office Movies`
+                       Rating: `60-100`
+                       
+
+![Radarr ImportLists](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_importlists.png)
+![Radarr ImportLists1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_importlists1.png)
+![Radarr ImportLists2](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_importlists2.png)
+![Radarr ImportLists3](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_importlists3.png)
+![Radarr ImportLists4](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_importlists4.png)
+
+### Step 8: Connect
+1. Navigate to the `Connect` tab.
+2. Click `+`.
+3. Search for `Plex Media Server` and select it
+4. Disable, `On Movie Delete, On Movies File Delete, On Movie File Delete for Upgrade`
+5. Fill in the `Host` field with your container name (e.g. Plex.example)
+6. Click `Save`.
+7. Optional, you can also add a discord server to track usuage
+
+![Radarr Importconnect](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_connect.png)
+![Radarr Importconnect1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_connect1.png)
+![Radarr Importconnect2](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_connect2.png)
+
+### Step 9: Adding Movies
 1. Navigate to the `Movies` tab.
-2. Click `Add Movie`.
+2. Click `Add New`, there is also the `Discover` which is handy.
 3. Search for and select the movies you want Radarr to monitor.
 4. Configure the monitoring options (e.g., quality, folders).
 5. Click `Save`.
 
 ### Notes
-- Ensure all paths and environment variables are updated in the `radarr.yaml` file.
+- Ensure all paths and environment variables are updated in the `.env` file.
 - Regularly backup your `config` directory to save your settings.
 
 ### Troubleshooting
