@@ -10,10 +10,13 @@ Cloudflare DDNS is a dynamic DNS service that automatically updates your Cloudfl
 
 ## Configuration Steps
 
-### Step 1: Accessing the Cloudflare DDNS UI
-1. Open your browser and navigate to `http://<your-ip-address>:<port>`.
-2. Log in with your Cloudflare DDNS credentials.
+### Step 1: Prerequisite you must have a Cloudflare account, a Domain name, and the API Token
+1. Open your browser and navigate to `https://dash.cloudflare.com/`.
+2. Log in with your Cloudflare credentials.
+3. `Register your Domain`, if you have not already
+5. 
 
+Cloudflare_Domainreg.png
 ### Step 2: Adding Cloudflare Account
 1. Go to the `Settings` tab.
 2. Click `Add Account`.
