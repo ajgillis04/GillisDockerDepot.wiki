@@ -58,7 +58,10 @@ BAZARR_API_KEY=TheKeyYouJustCopied
 ![Bazarr aars](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/bazarr_arrs.png)
 
 ### Step 6: Set Language Profiles for Series and Movies. 
-1. if you restored from backup as i usually do you maybe need to go into series bulk edit and select English as the language profile
+1. If you restored from backup as i usually do you maybe need to go into series bulk edit and select English as the language profile
+
+![Bazarr Bulkedit](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/bazarr_bulkedit.png)
+![Bazarr BulkEdit1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/bazarr_bulkedit1.png)
 
 ### Notes
 - Ensure all paths and environment variables are updated in the `bazarr.yaml` file.
