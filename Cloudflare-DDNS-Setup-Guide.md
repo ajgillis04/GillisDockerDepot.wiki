@@ -14,7 +14,10 @@ Cloudflare DDNS is a dynamic DNS service that automatically updates your Cloudfl
 1. Open your browser and navigate to `https://dash.cloudflare.com/`.
 2. Log in with your Cloudflare credentials.
 3. `Register your Domain`, if you have not already
-5. 
+4. once complete go to the domain and under overview you will find `Get your API token`. Select it
+
+![Cloudflare DomainReg](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/cloudflare_domainreg.png)
+![Cloudflare DomainReg1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/cloudflare_domainreg1.png)
 
 Cloudflare_Domainreg.png
 ### Step 2: Adding Cloudflare Account
