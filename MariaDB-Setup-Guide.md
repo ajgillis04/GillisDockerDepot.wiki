@@ -19,11 +19,11 @@ MariaDB is a popular open-source relational database management system. It is a 
    ```
    **Steps:**
    1. Push Enter.
-   2. Type `y` and press Enter.
-   3. Type `y` and press Enter again.
-   4. Enter a password and press Enter.
-   5. Type `y` and press Enter.
-   6. Type `n` and press Enter.
-   7. Type `y` and press Enter.
-   8. Type `y` and press Enter.
+   2. Enable unix_socket authentication? [Y/n]: `y` and press Enter.
+   3. Change the root password? [Y/n]: `y` and press Enter again.
+   4. Enter a password and press enter, and Re-enter new password, press enter
+   5. Remove anonymous users? [Y/n]: `y` and press Enter.
+   6. Disallow root login remotely? [Y/n]: `n` and press Enter.
+   7. Remove test database and access to it? [Y/n]: `y` and press Enter.
+   8. Reload privilege tables now? [Y/n]: `y` and press Enter.
    9. Exit.
