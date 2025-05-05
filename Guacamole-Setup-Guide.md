@@ -7,6 +7,12 @@ Apache Guacamole is a clientless remote desktop gateway. It supports standard pr
 - Docker installed
 - Guacamole container running in your Docker stack
 
+## Recommended Pre-Setup
+Before setting up Sonarr, consider deploying the following containers first to simplify integration and avoid jumping between configuration steps:
+
+- **[MariaDB](Mariadb-Setup-Guide)** (For selfhosting databases)  
+- **[Guacd](Guacd-Setup-Guide)** (Guacamole proxy daemon)
+
 ## Guacamole Default User
 The official `guacamole/guacamole` Docker container runs with:
 - **User ID (uid):** `1001`
