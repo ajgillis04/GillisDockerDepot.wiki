@@ -70,6 +70,7 @@ volumes:
 
    docker cp /path/to/scripts/guac_initdb.sql mariadb.${HOST_NAME}:/guac_initdb.sql
    docker exec -i mariadb.${HOST_NAME} bash -c "/usr/bin/mariadb -u guac_user -p'YOURPASSWORD' guacamole < /guac_initdb.sql"
+   docker restart guacamole.<Host_Name>
 
 
 ### Step 2: Accessing the Guacamole UI
