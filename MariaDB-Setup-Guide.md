@@ -14,7 +14,7 @@ MariaDB is a popular open-source relational database management system. It is a 
 2. Use the following command to access the MariaDB container:
 > **⚠️ Hint:  Bug #127 - Initial pass not working; performed password reset as initial fix.**
    ```bash
-   docker exec -it <container_name> /bin/bash
+   docker exec -it mariadb.<HOST_NAME> /bin/bash
    /usr/bin/mariadb-secure-installation
    ```
    **Steps:**
