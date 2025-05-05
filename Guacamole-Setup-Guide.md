@@ -57,7 +57,7 @@ volumes:
 ### Step 1: Setting up MariaDB
 1. Ensure a user 'guacamole' is created in MariaDB.
 2. Create a database for 'guacamole' with appropriate permissions.
-3. Use the following SQL commands:
+3. Use the following SQL commands:  
 < * Hint: ⚠️ It is not recommend you use ! in your password
 
    ```sh
@@ -78,7 +78,7 @@ volumes:
 
 ### Step 3: Create new Admin Account and disable guacadmin
 1. Navigate to the `Users` tab.
-2. Select **New User**, and fill in all the required info. Ensure you select all permissions, **Save**
+2. Select **New User**, and fill in all the required info. Ensure you select all permissions, **Save**  
    < * Note: ⚠️ Create all other users you require. Best practice is to give them minimal permissions.
 
    ![guacamole newuser](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/guacamole_newuser.png)
