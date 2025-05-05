@@ -58,6 +58,7 @@ volumes:
 1. Ensure a user 'guacamole' is created in MariaDB.
 2. Create a database for 'guacamole' with appropriate permissions.
 3. Use the following SQL commands:
+< * Hint: ⚠️ It is not recommend you use ! in your password
 
    ```sh
    docker exec -it mariadb.${HOST_NAME} /usr/bin/mariadb -u root -p
