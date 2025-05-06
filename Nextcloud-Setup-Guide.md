@@ -4,7 +4,11 @@
 
 This guide provides steps to set up a **Nextcloud instance using a regular containerized setup**. It is ideal if you require full control over the deployment or if you’ve migrated from Nextcloud AIO.
 
----
+## Recommended Pre-Setup
+Before setting up Nextcloud, consider deploying the following containers first to simplify integration and avoid jumping between configuration steps:
+
+- **[MariaDB](MariaDB-Setup-Guide)** (For selfhosting databases)  
+
 
 ## Prerequisites
 
@@ -12,19 +16,32 @@ This guide provides steps to set up a **Nextcloud instance using a regular conta
 - NAS storage or a local directory for external storage
 - Environment variables for modular configuration
 
----
-
 ## Configuration Steps
 
 ### Step 1: Prepare the Docker Environment
-
 1. Create / Update the `.env` file to manage configurations:
+   
    ```plaintext
    NEXTCLOUD_HOMES=/path/to/homes  # Avoid using symlinks; Nextcloud does not handle them well
    NEXTCLOUD_EXSTORAGE=/share
    ```
-### Step 2: First-Time Setup
+   
+   Create a blank database in MariaDB for nextcloud to use
+   ```
+   docker exec -it mariadb.${HOST_NAME} /usr/bin/mariadb -u root -p
+   CREATE DATABASE nextcloud CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+   CREATE USER 'nextclouduser'@'%' IDENTIFIED BY 'yourpassword';
+   GRANT ALL PRIVILEGES ON nextcloud.* TO 'nextclouduser'@'%';
+   FLUSH PRIVILEGES;
+   EXIT;
+   ```
 
+   Run this command to test if the DB is setup correctly
+   ```
+   docker exec -it mariadb.${HOST_NAME} mysql -u nextclouduser -p --password={your password} -e "SHOW DATABASES;"
+   ```
+
+### Step 2: First-Time Setup
 1. Open your browser and navigate to `http://<your-server-ip>:8080`.
 2. Select `Storage & Database`
 3. Enter an `New admin account name` and specify the database connection:
@@ -36,11 +53,19 @@ This guide provides steps to set up a **Nextcloud instance using a regular conta
 ![NextCloud Intial1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/nextcloud_intial1.png)
 ![NextCloud Intial](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/nextcloud_intial.png)
 
-### Step 3: Configure Basic Settings
+### Step 3: Install Apps (Optional)
+1. Nextcloud asks you which apps if any you wish to install. I choose
+   Calendar
+   Contacts
+   Office
+
+### Step 4: Configure Basic Settings
 
 1. **Set Up External Storage**:
-   - Enable the **External Storage Support** app under **Settings > Apps**.
+   - Enable the **External Storage Support** app under **Settings > Apps**. `Enable`, enter your password if required
    - Go to **Settings > Administration > External storages** and add your storage volumes (e.g., `/homes`).
+
+![NextCloud ExternalStorage](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/nextcloud_externalstorage.png)
 
 2. **Modify `config.php`**:
    - Add or edit the following
