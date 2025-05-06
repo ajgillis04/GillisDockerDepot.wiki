@@ -18,39 +18,23 @@ This guide provides steps to set up a **Nextcloud instance using a regular conta
 
 ### Step 1: Prepare the Docker Environment
 
-1. Create an `.env` file to manage configurations:
+1. Create / Update the `.env` file to manage configurations:
    ```plaintext
    NEXTCLOUD_HOMES=/path/to/homes  # Avoid using symlinks; Nextcloud does not handle them well
    NEXTCLOUD_EXSTORAGE=/share
    ```
-2. Adjust permissions for users' home directories to allow Nextcloud access:
-   - Identify the user and verify their UID/GID:
-     ```bash
-     id <username>
-     ```
-     This will return their UID and GID. Note that Nextcloud expects the UID to match the web server's user (commonly `1005`) and the GID to match the group (commonly `33`).
-
-   - Change ownership and permissions:
-     ```bash
-     docker exec -it nextcloud.${HOST_NAME} bash
-     chown <ID>:33 /share/homes/<username>
-     exit
-     sudo chmod 770 /share/homes/<username>
-     ```
-     Notes:
-     - `chown` ensures the web server running Nextcloud can access the files.
-     - `chmod 770` allows full permissions for the owner, full access for the group, and prevents access for others.
-
 ### Step 2: First-Time Setup
 
 1. Open your browser and navigate to `http://<your-server-ip>:8080`.
-2. Create an admin account and specify the database connection:
+2. Select `Storage & Database`
+3. Enter an `New admin account name` and specify the database connection:
    - **Database account:** contents of `secrets/nextcloud_mysql_user`
    - **Database password:** contents secrets/nextcloud_mysql_password 
    - **Database Name:** `nextcloud`
    - **Database Host:** `mariadb.${HOST_NAME}`
 
----
+![NextCloud Intial1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/nextcloud_intial1.png)
+![NextCloud Intial](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/nextcloud_intial.png)
 
 ### Step 3: Configure Basic Settings
 
