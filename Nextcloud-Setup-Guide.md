@@ -54,10 +54,10 @@ Before setting up Nextcloud, consider deploying the following containers first t
 ![NextCloud Intial](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/nextcloud_intial.png)
 
 ### Step 3: Install Apps (Optional)
-1. Nextcloud asks you which apps if any you wish to install. I choose
-   Calendar
-   Contacts
-   Office
+1. Nextcloud asks you which apps if any you wish to install. I choose  
+   Calendar  
+   Contacts  
+   Office  
 
 ### Step 4: Configure Basic Settings
 
@@ -97,7 +97,7 @@ Before setting up Nextcloud, consider deploying the following containers first t
      ```
    - Save and restart the container:
      ```bash
-     docker restart nextcloud.GillisNAS
+     docker restart nextcloud.$<HOST_NAME>
      ```
 
 ---
