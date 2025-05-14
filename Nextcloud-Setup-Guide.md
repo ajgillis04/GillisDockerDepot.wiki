@@ -55,9 +55,11 @@ Before setting up Nextcloud, consider deploying the following containers first t
 
 ### Step 3: Install Apps (Optional)
 1. Nextcloud asks you which apps if any you wish to install. I choose  
-   Calendar  
-   Contacts  
-   Office  
+   - Calendar
+   - Contacts
+   - Mail
+   - Nextcloud Office
+   - Notes
 
 ### Step 4: Configure Basic Settings
 
