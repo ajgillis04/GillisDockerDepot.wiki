@@ -10,7 +10,7 @@ Pi-hole is a network-wide ad blocker that acts as a DNS sinkhole, blocking ads a
 ## Configuration Steps
 
 ### Step 1: Accessing the Pi-hole UI
-1. Open your browser and navigate to `http://<your-piholeip-address>`. This was set in .env.
+1. Open your browser and navigate to `http://<your-piholeip-address/admin/login>`. This was set in .env.
 2. Log in with your Pi-hole credentials.
 
 ### Step 2: Initial Setup Wizard
