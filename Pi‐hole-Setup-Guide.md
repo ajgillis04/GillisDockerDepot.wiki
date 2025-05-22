@@ -16,15 +16,43 @@ Pi-hole is a network-wide ad blocker that acts as a DNS sinkhole, blocking ads a
 ### Step 3: Configuring DNS Settings
 1. Navigate to the `Settings` tab.
 2. Go to the `DNS` section.
-3. Configure the DNS settings, including upstream DNS servers and custom DNS entries.
+3. Configure the DNS settings, including upstream DNS servers and custom DNS entries. Note: These Should all be pre-configured.
 4. Click `Save`.
 
+![Pi-hole DNS](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/pihole_dns.png)
+
 ### Step 4: Adding Block Lists
-1. Navigate to the `Group Management` tab.
+1. Navigate to the `Lists` tab.
 2. Go to the `Adlists` section.
-3. Click `Add` to add new block lists.
-4. Enter the URL of the block list you want to add.
-5. Click `Save`.
+3. Click `Add BlockList` to add new block lists.
+
+     HaGeZi's Badware Hoster DNS Blocklist:
+```   https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/hoster.txt ```
+  
+     HaGeZi's The World's Most Abused TLDs:
+```   https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/spam-tlds-adblock.txt ```  
+
+     HaGeZi's Threat Intelligence Feeds DNS Blocklist Malware:
+```   https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/tif.txt ```  
+
+     HaGeZi's Gambling DNS Blocklis:
+```   https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/gambling.txt ```  
+
+     HaGeZi's Pro DNS Blocklist:
+```   https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.txt ```  
+
+     Dandelion Sprout's Anti-Malware List:
+```   https://raw.githubusercontent.com/DandelionSprout/adfilt/master/Dandelion%20Sprout%27s%20Anti-Malware%20List.txt ```  
+
+     HaGeZi's DynDNS Blocklist:
+```   https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/dyndns.txt ```  
+
+     HaGeZi's Allowlist Referral:
+```   https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/whitelist-referral-native.txt ```  
+
+4. Enter the URL & Description of the block list you want to `Add Blocklist`.
+
+![Pi-hole BlockList](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/pihole_blocklists.png)
 
 ### Step 5: Configuring Clients
 1. Go to the `Clients` tab.
