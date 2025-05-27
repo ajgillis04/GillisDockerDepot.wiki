@@ -17,19 +17,35 @@ Homepage is a modern, fully static, fast, secure, fully proxied, highly customiz
 2. Edit the `widgets.yaml` file to include your applications. Example:
 
    ```yaml
-- search:
-    provider: google
-    target: _blank
+    - search:
+        provider: google
+        target: _blank
    ```
    
 3. Save the `widgets.yaml` file.
-4. Restart the Homepage container to apply changes:
+4. Edit the `docker.yaml` file to link containers with homepage
+
+   ```yaml
+    docker:
+      - name: "<NAS Name"
+        socket: /var/run/docker.sock
+   ```
+
+5. Save the `docker.yaml` file.
+6. Restart the Homepage container to apply changes:
 
    ```sh
-   docker-compose -f docker-compose-server1.yaml restart homepage
+   docker-compose -f docker-compose-server<num>.yaml restart homepage
    ```
 
    ![homepage dash](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/homepage_landing.png)
+
+### Step 2: Additional Applications
+
+1. You can add more applications with the other .yaml's in app/config
+ - Edit the `services.yaml` for applications outside of your docker network
+ - bookmarks.yaml - is for the page footer
+ - kubernetes.yaml - use this if you have Kubernetes set up.
 
 ### Notes
 - Ensure all paths and environment variables are updated in the `homepage.yaml` file.
