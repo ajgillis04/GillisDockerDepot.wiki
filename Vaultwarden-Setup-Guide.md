@@ -12,19 +12,23 @@ Vaultwarden is a more efficient re-implementation of the Bitwarden server API ai
 
 ### Step 1: Accessing the Vaultwarden UI
 1. Open your browser and navigate to `http://<your-ip-address>:<port>`.
-
+> **⚠️ Hint: Depending on your setup you might not be able to reach by IP and need to use the domain name (i.e. vault.example.com)
 2. Log in with your Vaultwarden credentials.
+3. If everything looks ok go to the admin page to configure Valutwarden's settings
+   ```
+    http://<your-ip-address>:<port>/admin`.
+   ```
+### Step 2: Genertal settings
+1. Once the admin page is open go to the `General settings` blade
+2. Domain URL: https://vault.example.com
+3. Require email verification on signups: Enable
+4. Save
 
-### Step 2: Initial Setup Wizard
-1. Follow the initial setup wizard to configure basic settings.
-2. Choose your preferred language for the Vaultwarden interface.
 
-### Step 3: Configuring Environment Variables
-1. Navigate to the `Settings` tab.
-2. Go to the `Environment Variables` section.
-3. Set the `ADMIN_TOKEN` to a secure password.
-4. Optionally, set other environment variables such as `SIGNUPS_ALLOWED` to control user registration.
-5. Click `Save`.
+
+### Step 3: SMTP Email Settings
+1. Navigate to the `SMTP Email Settings` tab.
+2. 
 
 ### Step 4: Creating a Database
 1. Navigate to the `Databases` tab.
