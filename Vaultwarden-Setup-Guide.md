@@ -24,30 +24,26 @@ Vaultwarden is a more efficient re-implementation of the Bitwarden server API ai
 3. Require email verification on signups: Enable
 4. Save
 
-
+![Vaultwarden General](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/vaultwarden_general.png)
 
 ### Step 3: SMTP Email Settings
 1. Navigate to the `SMTP Email Settings` tab.
-2. 
+2. Host: smtp.gmail.com
+3. From Address: vaultwarden@example.ca
+4. Port: 587
+5. From Name: Vaultwarden
+6. Username: example@exampl.com
+7. Password: <I create a app password in my google account>
+8. Save
+9. select `Send test email`
 
-### Step 4: Creating a Database
-1. Navigate to the `Databases` tab.
-2. Click `Add Database`.
-3. Choose the database type (e.g., SQLite, PostgreSQL).
-4. Enter the database connection details.
-5. Click `Save`.
-
-### Step 5: Configuring SSL
-1. Go to the `Certificates` tab.
-2. Enable SSL/TLS certificate management.
-3. Follow the prompts to configure SSL settings, including uploading your certificate and private key.
-4. Click `Save`.
+![Vaultwarden SMTP](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/vaultwarden_smtp.png)
 
 ### Step 6: Managing Users
 1. Navigate to the `Users` tab.
-2. Add new users or manage existing users.
-3. Configure user permissions and roles.
-4. Click `Save`.
+2. Add new users by filling the users email and clicking invite
+
+![Vaultwarden Invite](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/vaultwarden_invite.png)
 
 ### Step 7: Monitoring and Logs
 1. Go to the `Dashboard` tab.
