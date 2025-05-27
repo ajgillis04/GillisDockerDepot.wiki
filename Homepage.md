@@ -13,6 +13,23 @@ Homepage is a modern, fully static, fast, secure, fully proxied, highly customiz
 1. Open your browser and navigate to `http://<your-ip-address>:3000`.
 
 ### Step 2: Adding Applications
+1. Remove default groups by editing `services.yaml`
+   ```yaml
+    - My First Group:
+      - My First Service:
+        href: http://localhost/
+        description: Homepage is awesome
+
+    - My Second Group:
+     - My Second Service:
+        href: http://localhost/
+        description: Homepage is the best
+
+    - My Third Group:
+     - My Third Service:
+        href: http://localhost/
+        description: Homepage is 😎
+
 1. Locate and open the `widgets.yaml` file within the `/app/config` directory.
 2. Edit the `widgets.yaml` file to include your applications. Example:
 
