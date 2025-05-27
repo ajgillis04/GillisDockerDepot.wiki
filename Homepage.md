@@ -13,22 +13,16 @@ Homepage is a modern, fully static, fast, secure, fully proxied, highly customiz
 1. Open your browser and navigate to `http://<your-ip-address>:3000`.
 
 ### Step 2: Adding Applications
-1. Locate and open the `config.yml` file within the `/app/config` directory.
-2. Edit the `config.yml` file to include your applications. Example:
+1. Locate and open the `widgets.yaml` file within the `/app/config` directory.
+2. Edit the `widgets.yaml` file to include your applications. Example:
 
    ```yaml
-   apps:
-     - name: "Google"
-       url: "https://www.google.com"
-       icon: "https://www.google.com/favicon.ico"
-       description: "Search the web with Google"
-     - name: "GitHub"
-       url: "https://github.com"
-       icon: "https://github.githubassets.com/favicons/favicon.png"
-       description: "Host and review code, manage projects"
+- search:
+    provider: google
+    target: _blank
    ```
    
-3. Save the `config.yml` file.
+3. Save the `widgets.yaml` file.
 4. Restart the Homepage container to apply changes:
 
    ```sh
