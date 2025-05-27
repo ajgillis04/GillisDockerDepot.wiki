@@ -5,16 +5,29 @@ WireGuard is a fast, modern, and secure VPN tunnel that provides ease of use and
 
 ## Prerequisites
 - Docker installed (optional, for containerized setup)
-- WireGuard installed on your system
 
 ## Configuration Steps
 
-### Step 1: Installing WireGuard
-1. **Windows**: Download the installer from the official WireGuard website and follow the installation instructions.
-2. **macOS**: Download WireGuard from the App Store.
+### Step 1: Installation
+1. **Docker**: My preferred use case continue to `Step 2`
+2. **Windows**: Download the installer from the official WireGuard website and follow the installation instructions.
 3. **Linux**: Use your package manager to install WireGuard. For example, on Ubuntu:
    ```bash
    sudo apt install wireguard
+
+### Step 2: Setup Docker WireGuard
+1. Open `wireguard.yaml` and update the unique to you settings
+2. ALLOWEDIPS: 0.0.0.0/0,<your networks IP range
+3. PEERDNS: ${PIHOLE_PRI} - This is optional, this will make sure everyone who connects to the VPN will use PIHole
+4. INTERNAL_SUBNET: <Choose an IP range for your VPN clients ie) 192.168.10.0
+5. PEERS: <Give each peer you intend to connect with a name here. You can add more later)
+6. Save `wireguard.yaml`
+7. Re-create the container
+   ```
+   docker compose -p mediaserver -f docker-compose-server<num>.yaml up --detach
+   ```
+
+![Pi-hole WireguardYAML](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/wireguard_yaml.png)
 
 ## Useful Commands
 ## Steps to Reset WireGuard Keys
