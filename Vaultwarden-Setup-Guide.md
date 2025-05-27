@@ -12,6 +12,7 @@ Vaultwarden is a more efficient re-implementation of the Bitwarden server API ai
 
 ### Step 1: Accessing the Vaultwarden UI
 1. Open your browser and navigate to `http://<your-ip-address>:<port>`.
+
 2. Log in with your Vaultwarden credentials.
 
 ### Step 2: Initial Setup Wizard
