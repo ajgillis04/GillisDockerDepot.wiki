@@ -17,6 +17,15 @@ Welcome to the **GillisDockerDepot Wiki**! This guide provides detailed instruct
 ### [QNAP Setup](#docker-setup-on-qnap)  
 QNAP users should begin here to install **Container Station** and set up their services.  
 
+### Step 1: Install Container Station  
+1. **Open the QNAP App Center**.  
+2. **Search for Container Station**.  
+3. Install Container Station on your QNAP NAS.  
+
+### Step 2: Configure Docker Compose  
+1. **Upload Docker Compose File**: Upload your `docker-compose-server<num>.yaml` file to your QNAP NAS.  
+2. **Run Docker Compose**: Use Container Station to run your Docker Compose file and manage your containers.  
+
 ### [Windows Setup](#docker-setup-on-windows)  
 Guidance on installing **WSL 2**, configuring **Docker Desktop**, and handling **network-mounted drives**.  
 
@@ -58,6 +67,30 @@ Guidance on installing **WSL 2**, configuring **Docker Desktop**, and handling *
 
 ### [Linux Setup](#docker-setup-on-linux)  
 Steps for installing Docker, verifying the setup, and configuring your services.  
+
+### Step 1: Install Docker  
+1. Update package lists:  
+   ```bash  
+   # Update package lists  
+   sudo apt update  
+   ```  
+2. Install Docker:  
+   ```bash  
+   # Install Docker  
+   sudo apt install docker-ce docker-ce-cli containerd.io  
+   ```  
+
+### Step 2: Verify Installation  
+1. Check Docker version:  
+   ```bash  
+   # Verify Docker installation  
+   docker --version  
+   ```  
+2. Run a test container:  
+   ```bash  
+   # Test Docker with Hello World  
+   sudo docker run hello-world  
+   ```  
 
 [Back to Top](#navigation)  
 
