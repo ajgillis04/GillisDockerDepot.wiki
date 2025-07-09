@@ -20,6 +20,42 @@ QNAP users should begin here to install **Container Station** and set up their s
 ### [Windows Setup](#docker-setup-on-windows)  
 Guidance on installing **WSL 2**, configuring **Docker Desktop**, and handling **network-mounted drives**.  
 
+## Docker Setup on Windows  
+
+### Step 1: Install WSL 2 and a Linux Distribution  
+1. **Open PowerShell with Administrative Privileges**: Right-click on the Start menu and select **Windows PowerShell (Admin)**.  
+2. **Install WSL 2**: Run the following command:  
+   ```powershell  
+   wsl --install  
+   wsl --set-default-version 2  
+   ```  
+3. **Set Up Your User**:  
+   - Enter a UNIX username when prompted.  
+   - Enter a password for the UNIX user.  
+   - Re-enter the password to confirm it.  
+
+     ![Docker Setup Windows WSL](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/dockersetup_windows_wsl.png)  
+
+4. **Install Ubuntu**: Run the following command:  
+   ```powershell  
+   wsl --install -d Ubuntu  
+   ```  
+
+### Step 2: Install Docker Desktop  
+1. **Download Docker Desktop**: Visit the [Docker website](https://www.docker.com/products/docker-desktop) and download the installer.  
+2. **Run the Installer**: Follow the on-screen instructions to complete the installation.  
+
+     ![Docker Installer](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/dockersetup_windows_dockerdesktop.png)  
+
+### Step 3: Configure Docker Desktop  
+1. **Open Docker Desktop**, accept terms, and enter your email.  
+2. **Enable WSL 2 Backend**:  
+   - Navigate to **Settings** > **General** and enable **Use the WSL 2 based engine**.  
+   ![Enable WSL 2 Backend](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/dockersetup_windows_dockerdesktopswl2.png)  
+3. **Integrate with WSL 2**:  
+   - Go to **Resources** > **WSL Integration** and ensure Ubuntu is selected.  
+   ![WSL Integration](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/dockersetup_windows_WSL_Integration.png)  
+
 ### [Linux Setup](#docker-setup-on-linux)  
 Steps for installing Docker, verifying the setup, and configuring your services.  
 
