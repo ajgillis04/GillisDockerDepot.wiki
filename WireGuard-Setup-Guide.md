@@ -54,3 +54,17 @@ Follow these steps to reset the private and public keys for a WireGuard peer:
 
 5. **Update Peers**:
    - Inform the affected peer(s) to update their configuration with the new public key.
+
+### Troubleshooting
+**Common Issues**:⚠️ July 2025, Note for Docker/Alpine Users
+If you're using the linuxserver/wireguard container image and encountered issues around July 2025 (like WireGuard tunnels not passing traffic), it may be due to changes in Alpine base image or iptables configuration.
+The image tagged 1.0.20250521-r0-ls81 introduced breaking changes — rolling back to 1.0.20210914-r4-ls80 resolved it for many.
+To avoid future breakage, consider pinning your WireGuard image tag explicitly in docker-compose.yaml, and monitor the [GitHub repo](https://github.com/linuxserver/docker-wireguard) for updates or changelogs.
+
+**Logs**: Check container logs (docker logs <container_name>) for error messages related to iptables, interfaces, or peer connections.
+```
+✘ wireguard Error manifest unknown
+Error response from daemon: manifest unknown
+```
+
+**Support**: Monitor the [GitHub repo](https://github.com/linuxserver/docker-wireguard) for updates or changelogs.
