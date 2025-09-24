@@ -55,6 +55,101 @@ Follow these steps to reset the private and public keys for a WireGuard peer:
 5. **Update Peers**:
    - Inform the affected peer(s) to update their configuration with the new public key.
 
+# 🪟 WireGuard Setup on Windows
+
+## Step 1: Install WireGuard
+1. Download the Windows installer from [https://www.wireguard.com/install](https://www.wireguard.com/install)
+2. Run the installer and launch the WireGuard GUI
+
+---
+
+## Step 2: Create Server Configuration
+1. Open WireGuard GUI → Add Tunnel → **Add empty tunnel**
+2. Set:
+   - `PrivateKey`: generate using `wg genkey` or GUI
+   - `Address`: `10.9.0.1/24` (or your chosen VPN subnet)
+   - `ListenPort`: `51820`
+   - `DNS`: optional, e.g., `192.168.2.12` for Pi-hole
+3. Add `[Peer]` block for each client:
+   ```
+   [Peer]
+   PublicKey = <client public key>
+   AllowedIPs = 10.9.0.2/32
+   ```
+
+---
+
+## Step 3: Create Client Configuration (e.g., Phone)
+1. Use WireGuard mobile app or another Windows/Linux client
+2. Set:
+   - `PrivateKey`: generate on client
+   - `Address`: `10.9.0.2/32`
+   - `DNS`: optional, e.g., `192.168.2.12`
+   - `Endpoint`: `<your WAN IP>:51820`
+   - `AllowedIPs`: `0.0.0.0/0, ::/0` for full tunnel
+   - `PersistentKeepalive = 25` (optional for NAT traversal)
+
+---
+
+## Step 4: Register Tunnel as a Service
+1. From PowerShell (Admin), run:
+   ```
+   "C:\Program Files\WireGuard\wireguard.exe" /installtunnelservice "C:\Program Files\WireGuard\Data\Configurations\wg-server.conf.dpapi"
+   ```
+2. Confirm service appears in `services.msc` as:
+   > WireGuard Tunnel: wg-server  
+3. Set to **Automatic** startup
+
+---
+
+## Step 5: Add Firewall Rule
+Allow inbound UDP traffic on port 51820:
+```
+New-NetFirewallRule -DisplayName "WireGuard UDP 51820" `
+  -Direction Inbound `
+  -Protocol UDP `
+  -LocalPort 51820 `
+  -Action Allow `
+  -Profile Any
+```
+
+---
+
+## Step 6: Enable Internet Connection Sharing (ICS)
+1. Open `ncpa.cpl` (Network Connections)
+2. Right-click your **main internet adapter** → Properties → Sharing tab
+3. Enable **“Allow other network users to connect…”**
+4. Select the WireGuard adapter (e.g., `wg_server_4`)
+
+---
+
+## Step 7: Test Connectivity
+From the client (e.g., phone):
+```
+ping 192.168.2.1         # Router
+ping 192.168.2.12        # Pi-hole
+nslookup google.com 192.168.2.12
+curl https://icanhazip.com
+```
+
+You should see:
+- Successful pings to LAN devices
+- DNS resolution via Pi-hole
+- Public IP matching your home WAN
+
+---
+
+## Optional: Monitor Tunnel
+```
+.\wg.exe show
+```
+
+Shows:
+- `latest handshake`
+- `rx/tx` stats
+- Peer endpoint and status
+
+
 ### Troubleshooting
 **Common Issues**:⚠️ July 2025, Note for Docker/Alpine Users
 If you're using the linuxserver/wireguard container image and encountered issues around July 2025 (like WireGuard tunnels not passing traffic), it may be due to changes in Alpine base image or iptables configuration.
