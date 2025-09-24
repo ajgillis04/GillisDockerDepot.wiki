@@ -72,6 +72,19 @@ Follow these steps to reset the private and public keys for a WireGuard peer:
 
 ---
 
+### 🔁 Port Forwarding Reminder
+
+To allow external clients to reach your WireGuard server, you must forward **UDP port 51820** on your router:
+
+- **Protocol**: UDP  
+- **External Port**: 51820  
+- **Internal IP**: IP of your Windows WireGuard server (e.g., `192.168.2.100`)  
+- **Internal Port**: 51820
+
+This ensures that incoming VPN traffic is routed correctly to your WireGuard service.
+
+If your public IP changes frequently, consider using a **dynamic DNS service** like DuckDNS or No-IP and set your client’s `Endpoint` to that hostname.
+
 ### Step 1: Install WireGuard
 1. Download the Windows installer from [https://www.wireguard.com/install](https://www.wireguard.com/install)
 2. Run the installer and launch the WireGuard GUI
