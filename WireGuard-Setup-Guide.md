@@ -4,11 +4,11 @@
 WireGuard is a fast, modern, and secure VPN tunnel that provides ease of use and high performance. It is available for various platforms including Windows, Linux, macOS, iOS, and Android.
 
 ## Table of Contents
-- [🖥️ Docker/Linux Setup](#dockerlinux-setup)
-- [🪟 Windows Setup](#windows-setup)
+- [Docker/Linux Setup](#dockerlinux-setup)
+- [Windows Setup](#windows-setup)
 
+## Docker/Linux Setup
 
-## 🖥️ Docker/Linux Setup
 ## Prerequisites
 - Docker installed (optional, for containerized setup)
 
@@ -62,15 +62,16 @@ Follow these steps to reset the private and public keys for a WireGuard peer:
    - Inform the affected peer(s) to update their configuration with the new public key.
 
 
-## 🪟 Windows Setup
+## Windows Setup
 
+## Prerequisites
 - Windows 10 or 11 (Pro or Home)
 - Administrator access (for service registration, firewall, and ICS)
 - WireGuard installed from [https://www.wireguard.com/install](https://www.wireguard.com/install)
 - Static IP or dynamic DNS (for remote peer access)
 - Port forwarding enabled on your router (UDP 51820 to your Windows host)
 
-# 🪟 WireGuard Setup on Windows
+## Configuration Steps
 
 ## Step 1: Install WireGuard
 1. Download the Windows installer from [https://www.wireguard.com/install](https://www.wireguard.com/install)
