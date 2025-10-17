@@ -61,67 +61,65 @@ Follow these steps to reset the private and public keys for a WireGuard peer:
 5. **Update Peers**:
    - Inform the affected peer(s) to update their configuration with the new public key.
 
-## Windows Setup
+# Windows WireGuard Setup
 
-### Prerequisites
+## Prerequisites
 - Windows 10 or 11 (Pro or Home)
 - Administrator access (for service registration, firewall, and ICS)
 - WireGuard installed from [https://www.wireguard.com/install](https://www.wireguard.com/install)
 - Static IP or dynamic DNS (for remote peer access)
 - Port forwarding enabled on your router (UDP 51820 to your Windows host)
 
----
-
-### 🔁 Port Forwarding Reminder
-
-To allow external clients to reach your WireGuard server, you must forward **UDP port 51820** on your router:
+## 🔁 Port Forwarding Reminder
+To allow external clients to reach your WireGuard server, forward UDP port 51820 on your router:
 
 - **Protocol**: UDP  
 - **External Port**: 51820  
-- **Internal IP**: IP of your Windows WireGuard server (e.g., `192.168.2.100`)  
-- **Internal Port**: 51820
+- **Internal IP**: IP of your Windows WireGuard server (e.g., 192.168.2.100)  
+- **Internal Port**: 51820  
 
-This ensures that incoming VPN traffic is routed correctly to your WireGuard service.
+This ensures incoming VPN traffic is routed correctly to your WireGuard service.
 
-If your public IP changes frequently, consider using a **dynamic DNS service** like DuckDNS or No-IP and set your client’s `Endpoint` to that hostname.
-
-### Step 1: Install WireGuard
-1. Download the Windows installer from [https://www.wireguard.com/install](https://www.wireguard.com/install)
-2. Run the installer and launch the WireGuard GUI
+If your public IP changes frequently, consider using a dynamic DNS service like DuckDNS or No-IP and set your client’s `Endpoint` to that hostname.
 
 ---
 
-### Step 2: Generate Keys
+## Step 1: Install WireGuard
+- Download the Windows installer from [https://www.wireguard.com/install](https://www.wireguard.com/install)  
+- Run the installer and launch the WireGuard GUI
 
-You can generate WireGuard keys using either the command line or the GUI:
+---
 
-#### Option 1: Command Line (All Platforms)
+## Step 2: Generate Keys
+
+### Option 1: Command Line (All Platforms)
 ```bash
 wg genkey | tee privatekey | wg pubkey > publickey
 ```
-- `privatekey` → used in `[Interface]` block
+- `privatekey` → used in `[Interface]` block  
 - `publickey` → shared with peers in their `[Peer]` block
 
-#### Option 2: WireGuard GUI (Windows/macOS)
-- Click **“Add Tunnel” → “Add empty tunnel”**
-- The GUI will auto-generate a keypair
+### Option 2: WireGuard GUI (Windows/macOS)
+- Click “Add Tunnel” → “Add empty tunnel”  
+- The GUI will auto-generate a keypair  
 - You can copy the public key to share with peers
 
 ---
 
-### Step 3: Create Server Configuration
-1. Open WireGuard GUI → Add Tunnel → **Add empty tunnel**
-2. Set:
-   - `PrivateKey`: use the key you generated
-   - `Address`: `10.9.0.1/24` (or your chosen VPN subnet)
-   - `ListenPort`: `51820`
-   - `DNS`: optional, e.g., `192.168.2.12` for Pi-hole
-3. Add `[Peer]` block for each client:
-   ```ini
-   [Peer]
-   PublicKey = <client public key>
-   AllowedIPs = 10.9.0.2/32
-   ```
+## Step 3: Create Server Configuration
+- Open WireGuard GUI → Add Tunnel → Add empty tunnel  
+- Set:
+  - `PrivateKey`: use the key you generated  
+  - `Address`: `10.9.0.1/24` (or your chosen VPN subnet)  
+  - `ListenPort`: `51820`  
+  - `DNS`: optional, e.g., `192.168.2.12` for Pi-hole  
+
+- Add `[Peer]` block for each client:
+```ini
+[Peer]
+PublicKey = <client public key>
+AllowedIPs = 10.9.0.2/32
+```
 
 ### 🧪 Sample Server Configuration (`wg-server.conf`)
 ```ini
@@ -138,16 +136,16 @@ AllowedIPs = 10.9.0.2/32
 
 ---
 
-### Step 4: Create Client Configuration (e.g., Phone)
-1. Use WireGuard mobile app or another Windows/Linux client
-2. Set:
-   - `PrivateKey`: generate on client
-   - `Address`: `10.9.0.2/32`
-   - `DNS`: optional, e.g., `192.168.2.12`
-   - `Endpoint`: `<your WAN IP or DNS>:51820`
-     - Use your public IP (e.g., `142.x.x.x`) or a dynamic DNS hostname (e.g., `myvpn.duckdns.org`)
-   - `AllowedIPs`: `0.0.0.0/0, ::/0` for full tunnel
-   - `PersistentKeepalive = 25` (optional for NAT traversal)
+## Step 4: Create Client Configuration (e.g., Phone)
+Use WireGuard mobile app or another Windows/Linux client  
+Set:
+- `PrivateKey`: generate on client  
+- `Address`: `10.9.0.2/32`  
+- `DNS`: optional, e.g., `192.168.2.12`  
+- `Endpoint`: `<your WAN IP or DNS>:51820`  
+  - Use your public IP (e.g., `142.x.x.x`) or a dynamic DNS hostname (e.g., `myvpn.duckdns.org`)  
+- `AllowedIPs`: `0.0.0.0/0, ::/0` for full tunnel  
+- `PersistentKeepalive = 25` (optional for NAT traversal)
 
 ### 🧪 Sample Client Configuration (`wg-client.conf`)
 ```ini
@@ -162,20 +160,21 @@ Endpoint = myvpn.duckdns.org:51820
 AllowedIPs = 0.0.0.0/0, ::/0
 PersistentKeepalive = 25
 ```
----
-
-### Step 5: Register Tunnel as a Service
-1. From PowerShell (Admin), run:
-   ```powershell
-   "C:\Program Files\WireGuard\wireguard.exe" /installtunnelservice "C:\Program Files\WireGuard\Data\Configurations\wg-server.conf.dpapi"
-   ```
-2. Confirm service appears in `services.msc` as:
-   > WireGuard Tunnel: wg-server  
-3. Set to **Automatic** startup
 
 ---
 
-### Step 6: Add Firewall Rule
+## Step 5: Register Tunnel as a Service
+From PowerShell (Admin), run:
+```powershell
+"C:\Program Files\WireGuard\wireguard.exe" /installtunnelservice "C:\Program Files\WireGuard\Data\Configurations\wg-server.conf.dpapi"
+```
+Confirm service appears in `services.msc` as:  
+**WireGuard Tunnel: wg-server**  
+Set to **Automatic** startup
+
+---
+
+## Step 6: Add Firewall Rule
 Allow inbound UDP traffic on port 51820:
 ```powershell
 New-NetFirewallRule -DisplayName "WireGuard UDP 51820" `
@@ -188,15 +187,31 @@ New-NetFirewallRule -DisplayName "WireGuard UDP 51820" `
 
 ---
 
-### Step 7: Enable Internet Connection Sharing (ICS)
-1. Open `ncpa.cpl` (Network Connections)
-2. Right-click your **main internet adapter** → Properties → Sharing tab
-3. Enable **“Allow other network users to connect…”**
-4. Select the WireGuard adapter (e.g., `wg_server`)
+## Step 7: Enable Internet Connection Sharing (ICS)
+- Open `ncpa.cpl` (Network Connections)  
+- Right-click your main internet adapter → Properties → Sharing tab  
+- Enable “Allow other network users to connect…”  
+- Select the WireGuard adapter (e.g., `wg_server`)
 
 ---
 
-### Step 8: Test Connectivity
+## Step 8: Disable IPv6 (Tunnel Hygiene)
+To prevent routing issues and handshake failures, disable IPv6 system-wide and unbind it from all active adapters:
+
+### PowerShell Script (`disable-ipv6.ps1`)
+```powershell
+# Disable IPv6 system-wide and unbind from adapters
+Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip6\Parameters" -Name "DisabledComponents" -Value 0xFF
+
+Get-NetAdapter | Where-Object { $_.Status -eq "Up" } | ForEach-Object {
+    Disable-NetAdapterBinding -Name $_.Name -ComponentID ms_tcpip6 -Confirm:$false
+}
+```
+Reboot after running to finalize changes.
+
+---
+
+## Step 9: Test Connectivity
 From the client (e.g., phone):
 ```bash
 ping 192.168.2.1         # Router
@@ -204,23 +219,23 @@ ping 192.168.2.12        # Pi-hole
 nslookup google.com 192.168.2.12
 curl https://icanhazip.com
 ```
-
 You should see:
-- Successful pings to LAN devices
-- DNS resolution via Pi-hole
+- Successful pings to LAN devices  
+- DNS resolution via Pi-hole  
 - Public IP matching your home WAN
 
 ---
 
-### Optional: Monitor Tunnel
-```powershell
+## Optional: Monitor Tunnel
+```bash
 .\wg.exe show
 ```
-
 Shows:
-- `latest handshake`
-- `rx/tx` stats
+- Latest handshake  
+- RX/TX stats  
 - Peer endpoint and status
+```
+
 
 ### Troubleshooting
 **Common Issues**:⚠️ July 2025, Note for Docker/Alpine Users
