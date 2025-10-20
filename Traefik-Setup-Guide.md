@@ -3,6 +3,11 @@
 ## Introduction
 Traefik is an open-source Edge Router that makes deploying microservices easy. It acts as a reverse proxy and load balancer, automatically managing your application's routing and SSL/TLS certificates.
 
+⚠️ **Deprecated Setup**  
+This guide is no longer maintained. I've migrated to a Cloudflared-based tunnel and access setup, which simplifies routing and authentication.  
+See the updated guide here: [Cloudflared Tunnel + Access Setup](https://github.com/ajgillis04/GillisDockerDepot/wiki/Cloudflared-Tunnel-Setup)
+
+
 ## Prerequisites
 - Docker installed
 - Traefik container running in your Docker stack
