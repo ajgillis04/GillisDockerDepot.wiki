@@ -146,6 +146,7 @@ You can add tags in Radarr / Sonarr to ensure media is protected or included.
 
 #### RULES
 ![maintaineer tv rules](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/maintaineer_tvrules.png)
+TV Rules
 ```
 mediaType: SHOWS
 rules:
@@ -205,6 +206,7 @@ rules:
 
 
 ![maintaineer movies rules](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/maintaineer_moviesrules.png)
+Movies Rules
 ```
 mediaType: MOVIES
 rules:
