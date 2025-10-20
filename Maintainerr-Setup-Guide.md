@@ -309,13 +309,13 @@ rules:
           value: save
 
 ```
-### Step 5: Scheduling Jobs
+### Step 6: Scheduling Jobs
 
 Use cron expressions to control when Maintainerr runs:
 
-| Job Type           | Cron Expression | Description                      |
+| Job Type           | Cron Expression  | Description                      |
 |--------------------|------------------|----------------------------------|
-| Rule Handler       | `0 3 * * *`      | Logs matches without deleting    |
+| Rule Handler       | `0 3 * * *`      | Identifies media for deletion    |
 | Collection Handler | `0 4 * * *`      | Deletes stale/unwatched movies   |
 
 🕒 All jobs run overnight to avoid peak usage hours.
