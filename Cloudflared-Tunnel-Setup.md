@@ -1,4 +1,3 @@
-```
 # Cloudflare Tunnel + Access Setup Guide
 
 ## Introduction
@@ -209,4 +208,3 @@ docker compose -f docker-compose-cloudflared.yaml up -d
 - **ERR_TOO_MANY_REDIRECTS** → Check ```http``` vs ```https``` in service definitions.  
 - **Access challenge on prod** → Confirm prod vs dev split (```*.example.com``` vs ```*.dev.example.com```).  
 - **Cert transparency alerts** → Staging certs are harmless; ensure ACME requests the correct wildcard.
-```
