@@ -68,7 +68,7 @@ Maintainerr supports direct integration with your media stack. This step ensures
 4. Click **Test Connection** to verify.
 5. Click **Save**.
 
-![Maintainerr Plex Setup](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/maintaineer_plex.png)
+![Maintainerr Plex Setup](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/maintainerr_plex.png)
 
 ---
 
@@ -78,7 +78,7 @@ Maintainerr supports direct integration with your media stack. This step ensures
 3. Click **Test Connection**.
 4. Click **Save**.
 
-![Maintainerr Radarr Setup](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/maintaineer_radarrsetup.png)
+![Maintainerr Radarr Setup](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/maintainerr_radarrsetup.png)
 
 ---
 
