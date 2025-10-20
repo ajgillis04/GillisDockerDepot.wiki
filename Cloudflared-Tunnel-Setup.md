@@ -101,8 +101,8 @@ Both records can safely point to the same tunnel UUID. This setup ensures:
 
 Make sure the **Proxy status** is set to **Proxied** (orange cloud) for both records.
 
-![Cloudflare DNS Add](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/cloudflare_dns_addrecord.png)  
-![Cloudflare DNS](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/cloudflare_dns.png)
+![Cloudflare DNS Add](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/cloudflared_dns_addrecord.png)
+![Cloudflare DNS](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/cloudflared_dns.png)
 
 ---
 
@@ -126,7 +126,7 @@ Create a new policy:
 To password‑protect the Plex login page, I add an extra subdomain ```plex.example.com``` with a path rule ```web/*``` under Cloudflare Access.  
 I also set up a bypass policy for the Plex application itself to ensure the media player and API traffic are not blocked by authentication — only the login page is gated. The bypass policy must be listed first in the policy order.
 
-![Cloudflare DNS Policy](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/cloudflare_dns_addpolicy.png)
+![Cloudflare DNS Policy](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/cloudflared_dns_addpolicy.png)
 
 ---
 
@@ -145,7 +145,7 @@ To password‑protect the Plex login page, I create a dedicated Access applicati
 
 To prevent Cloudflare Access from interfering with Plex’s internal API and media playback, I also set up a second Access application for ```plex.example.com``` with a **bypass policy**. This second app has no path restriction and allows unauthenticated access to everything else (e.g., ```/```, ```/video/*```, ```/library/*```), ensuring full functionality for the Plex client while still protecting the login page.
 
-![Cloudflare Application](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/cloudflare_dns_addapplication.png)
+![Cloudflare Application](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/cloudflared_dns_addapplication.png)
 
 ---
 
