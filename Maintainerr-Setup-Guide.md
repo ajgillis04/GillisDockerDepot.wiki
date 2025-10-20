@@ -1,5 +1,3 @@
-# Maintainerr Setup Guide
-
 ## Introduction
 Maintainerr is an automated media cleanup tool that integrates with Plex, Sonarr, Radarr, and Overseerr. It uses rule-based logic to identify stale or unwatched content and supports dry-run auditing, tagging, and safe deletion workflows.
 
