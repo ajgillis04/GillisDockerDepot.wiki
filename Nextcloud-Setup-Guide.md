@@ -345,4 +345,20 @@ sudo chown -R 1003:33 /share/CACHEDEV2_DATA/nextcloud/user3 && sudo chmod -R 770
 ```
 ls -ld /share/CACHEDEV2_DATA/nextcloud/*
 # Expect: drwxrwx--- and group = www-data
+
+## 📌 Granting Users Read/Write Access to Nextcloud
+
+Each Nextcloud user has a personal directory under:
+
+    /share/CACHEDEV2_DATA/nextcloud/$user
+
+### Ownership & Permissions
+- **Owner**: the NAS user account (UID).
+- **Group**: `www-data` (GID 33).
+- **Permissions**: `770` → owner + `www-data` full access, others none.
+
+Example setup:
+```bash
+sudo chown -R <UID>:33 /share/CACHEDEV2_DATA/nextcloud/<user>
+sudo chmod -R 770 /share/CACHEDEV2_DATA/nextcloud/<user>
 ```
