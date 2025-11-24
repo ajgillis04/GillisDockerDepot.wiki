@@ -343,6 +343,7 @@ sudo chown -R 1003:33 /share/CACHEDEV2_DATA/nextcloud/user3 && sudo chmod -R 770
 ```
 ls -ld /share/CACHEDEV2_DATA/nextcloud/*
 # Expect: drwxrwx--- and group = www-data
+```
 
 ## 📌 Granting Users Read/Write Access to Nextcloud
 
