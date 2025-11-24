@@ -50,6 +50,72 @@ Vaultwarden is a more efficient re-implementation of the Bitwarden server API ai
 2. Monitor the status of your Vaultwarden instance, including active users and any errors.
 3. Use the logs to troubleshoot issues.
 
+### Step 8: Cloudflare Access + mTLS Integration
+
+Secure Vaultwarden behind a Cloudflare Tunnel using client certificate authentication. This assumes your Cloudflare Tunnel is already set up.
+
+#### Prerequisites
+- Cloudflare Tunnel for `vaultwarden.example.com`
+- Access to Cloudflare Zero Trust (Applications + Client Certificates)
+- Client certificate issued via Cloudflare Managed CA (certificate and key copied from dashboard)
+
+#### Cloudflare Access policy setup
+1. Access → Applications → open your Vaultwarden app (or catch‑all `*.example.com`).
+2. Add a policy:
+   - **Action:** Service Auth
+   - **Include:** Valid Certificate → Any valid certificate
+3. Ensure this policy is listed **above** identity policies (e.g., Google Auth).
+4. Save.
+
+![Vaultwarden Cert Policy](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/cloudflare_certifcate_policy.png)
+
+#### Create the client certificate
+1. Go to **Zero Trust → Access → Client Certificates**.
+2. Click **Create Certificate**.
+   - **Key type**: RSA (2048)
+   - **Validity**: Choose your preferred duration (e.g., 1 year)
+3. Click **Create**.
+
+![Vaultwarden Cert client](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/cloudflare_certifcate_client.png)
+
+4. Copy the PEM blocks shown:
+   - Paste the **certificate** into `example.crt`
+   - Paste the **private key** into `example.key`
+
+![Vaultwarden Cert client](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/cloudflare_certifcate_copy.png)
+
+5. Create host to enable mTLS
+   - Edit and type the name of your sub domain
+
+![Vaultwarden Cert client](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/cloudflare_certifcate_host.png)
+
+#### Create a `.p12` bundle (optional for mobile/Windows apps)
+
+```bash
+openssl pkcs12 -export \
+  -inkey example.key \
+  -in example.crt \
+  -out example.p12 \
+  -name "Example Cloudflare"
+```
+- Use formats appropriately:
+  - **Mobile/Windows apps:** Import `example.p12` into Windows → Current User → Personal, then enable automatic client certificate selection in the app.
+  - **CLI/scripts:** Use `example.crt` and `example.key`.
+
+#### Test with curl (API prelogin)
+
+```bash
+curl -v https://vaultwarden.example.com/api/accounts/prelogin --cert example.crt --key example.key
+```
+
+Expected output:
+
+```json
+{"Kdf":"PBKDF2_SHA256","KdfIterations":100000}
+```
+- > Browsers without a client cert will fall back to identity login (e.g., Google Auth) if that policy is placed below the Service Auth rule.
+- > For Windows apps, importing `.p12` into the **Current User → Personal** store avoids file‑path and parsing issues.
+
 ### Notes
 - Ensure all paths and environment variables are updated in the `vaultwarden.yaml` file.
 - Regularly backup your `config` directory to save your settings and user data.
