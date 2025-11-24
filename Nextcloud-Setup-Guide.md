@@ -335,9 +335,9 @@ Follow the steps from Setting up phone for auto backups above.
 
 ```
 # Examples
-sudo chown -R 1001:33 /share/CACHEDEV2_DATA/nextcloud/msggillis && sudo chmod -R 770 /share/CACHEDEV2_DATA/nextcloud/msggillis
-sudo chown -R 1002:33 /share/CACHEDEV2_DATA/nextcloud/atgillis  && sudo chmod -R 770 /share/CACHEDEV2_DATA/nextcloud/atgillis
-sudo chown -R 1003:33 /share/CACHEDEV2_DATA/nextcloud/aagillis  && sudo chmod -R 770 /share/CACHEDEV2_DATA/nextcloud/aagillis
+sudo chown -R 1001:33 /share/CACHEDEV2_DATA/nextcloud/user1 && sudo chmod -R 770 /share/CACHEDEV2_DATA/nextcloud/user1
+sudo chown -R 1002:33 /share/CACHEDEV2_DATA/nextcloud/user2 && sudo chmod -R 770 /share/CACHEDEV2_DATA/nextcloud/user2
+sudo chown -R 1003:33 /share/CACHEDEV2_DATA/nextcloud/user3 && sudo chmod -R 770 /share/CACHEDEV2_DATA/nextcloud/user3
 ```
 
 3. Validate:
