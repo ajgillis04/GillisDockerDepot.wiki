@@ -45,12 +45,27 @@ Vaultwarden is a more efficient re-implementation of the Bitwarden server API ai
 
 ![Vaultwarden Invite](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/vaultwarden_invite.png)
 
-### Step 7: Monitoring and Logs
+### Step 7: Bitwarden Mobile App Setup (Self-Hosted)
+
+To connect the Bitwarden mobile app to your self-hosted Vaultwarden instance:
+
+1. **Open the Bitwarden app** on your phone.
+2. Tap **Log In**.
+3. Enter your **email address**.
+4. Tap **Self-Hosted Environment**.
+5. Enter your server URL (e.g., `https://192.168.1.50:${Port Used}`, or if you setup secure access `https://valutwarden.example.com`).
+6. Tap **Save**, then enter your **master password** to unlock your vault.
+
+> 💡 If you're using mTLS, make sure your `.p12` certificate is imported, there is option at the bottom of the server configuration.
+
+![Vaultwarden Invite](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/vaultwarden_mobileapp.png)
+
+### Step 8: Monitoring and Logs
 1. Go to the `Dashboard` tab.
 2. Monitor the status of your Vaultwarden instance, including active users and any errors.
 3. Use the logs to troubleshoot issues.
 
-### Step 8: Cloudflare Access + mTLS Integration
+### Step 9: Cloudflare Access + mTLS Integration
 
 Secure Vaultwarden behind a Cloudflare Tunnel using client certificate authentication. This assumes your Cloudflare Tunnel is already set up.
 
