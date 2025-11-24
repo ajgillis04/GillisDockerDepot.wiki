@@ -278,8 +278,6 @@ Add or adjust:
 'maintenance_window_start' => '03:00',
 ```
 
-```
-
 #### 4. Validation
 - Access `https://nextcloud.example.com` externally — you should reach the Nextcloud UI.
 - Test sync client with `https://sync.example.com`.
