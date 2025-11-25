@@ -342,8 +342,8 @@ sudo chown -R 1003:33 /share/CACHEDEV2_DATA/nextcloud/user3 && sudo chmod -R 770
 
 ```
 ls -ld /share/CACHEDEV2_DATA/nextcloud/*
-# Expect: drwxrwx--- and group = www-data
 ```
+# Expect: drwxrwx--- and group = www-data
 
 ## 📌 Granting Users Read/Write Access to Nextcloud
 
@@ -357,7 +357,20 @@ Each Nextcloud user has a personal directory under:
 - **Permissions**: `770` → owner + `www-data` full access, others none.
 
 Example setup:
-```bash
+```
 sudo chown -R <UID>:33 /share/CACHEDEV2_DATA/nextcloud/<user>
 sudo chmod -R 770 /share/CACHEDEV2_DATA/nextcloud/<user>
 ```
+
+Validate with:
+```
+ls -ld /share/CACHEDEV2_DATA/nextcloud/*
+```
+# Expect: drwxrwx--- user www-data
+
+### QNAP GUI Privileges
+- In **Control Panel → Privilege Settings → Shared Folders → nextcloud**, grant each user **Read/Write** access to the `nextcloud` share.
+- Combined with POSIX `770`, this ensures:
+  - ✅ Users can fully manage their own files.
+  - ✅ Nextcloud services (`www-data`) can sync and maintain data.
+  - ❌ Users cannot read or write in other users’ directories.
