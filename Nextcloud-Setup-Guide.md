@@ -315,14 +315,10 @@ docker exec -it nextcloud.GillisNAS bash -c "echo '' > /var/www/html/data/nextcl
 ```
 docker stats
 ```
-
----
-
-### Step 8: Setting up auto backups
-
-Follow the steps from Setting up phone for auto backups above.
-
----
+3. Disable file versioning (recommended if syncing large files like Outlook PSTs):
+```
+docker exec -it nextcloud.GillisNAS bash -c "su -s /bin/bash www-data -c 'php occ app:disable files_versions'"
+```
 
 ## Permissions model for NAS + Nextcloud
 
