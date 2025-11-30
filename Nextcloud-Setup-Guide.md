@@ -315,7 +315,7 @@ docker exec -it nextcloud.GillisNAS bash -c "echo '' > /var/www/html/data/nextcl
 ```
 docker stats
 ```
-3. Disable file versioning (recommended if syncing large files like Outlook PSTs):
+3. Disable file versioning (recommended if syncing large files like Outlook PSTs). Nextcloud’s versioning feature automatically keeps historical copies of files in file_versions/.
 ```
 docker exec -it nextcloud.GillisNAS bash -c "su -s /bin/bash www-data -c 'php occ app:disable files_versions'"
 ```
