@@ -29,20 +29,16 @@ Tdarr has implemented a new feature called flows. It replaces plugins and is muc
 
 2. Drag and drop any flow plugin you wish onto the canvas on the left. However, I found more success using **Run Classic Transcode Plugin** and custom plugins. Here is a list of what I am currently using:
 
-# Tdarr Plugins Used and Discussed
+## Tdarr Plugins Used and Discussed
+> **Note:** My complete flow JSONs can be found in the `/scripts` folder:  
+> [Video: Gillis_VideoSanitize_EAC3_Flow.json](https://github.com/ajgillis04/GillisDockerDepot/blob/main/scripts/Gillis_VideoSanitize_EAC3_Flow.json)  
+> [Audio: Gillis_AudioConvert_FLACtoMP3_Flow.json](https://github.com/ajgillis04/GillisDockerDepot/blob/main/scripts/Gillis_AudioConvert_FLACtoMP3_Flow.json)
 
-### ⚠️ Handling MKV Failures Due to Data Streams
+### Modified Tdarr_Plugin_vdka_Remove_DataStreams
 
-Some MP4 releases include hidden `bin_data` streams (such as telemetry or QuickTime chapter tracks) that are mislabeled as subtitles. These streams are not supported in MKV containers and will cause Tdarr to fail with errors like:
+Some MP4 releases include hidden `bin_data` streams (such as telemetry or QuickTime chapter tracks) that are mislabeled as subtitles. These streams are not supported in MKV containers and will cause Tdarr to fail with errors like. Place this directly after `Input File`.
 
-bash ```
-Only audio, video, and subtitles are supported for Matroska.
-Could not write header (incorrect codec parameters ?)
 ```
-
-Use this plugin to force Tdarr to remux files into MKV while keeping only video, audio, and valid subtitle streams. It drops unsupported `bin_data` tracks and QuickTime chapter metadata that cause MKV mux failures. Modified from Tdarr_Plugin_vdka_Remove_DataStreams
-
-javascript ```
 /* eslint-disable */
 const details = () => {
   return {
@@ -77,7 +73,7 @@ module.exports.details = details;
 module.exports.plugin = plugin;
 ```
 
-## Audio Normalization and Conversion (Audio)
+### Audio Normalization and Conversion (Audio)
 ```
 - **Tdarr_Plugin_MC93_Migz3CleanAudio**
   - Cleans up audio streams by removing unnecessary tracks such as commentary or those with undesired tags.
@@ -95,7 +91,7 @@ module.exports.plugin = plugin;
       - Note: You can leave this field blank to use default settings. Be cautious, as leaving it blank may result in significantly larger files depending 
         on the plugin's behavior.
 ```
-## Cleaning and Metadata Stripping (Text)
+### Cleaning and Metadata Stripping (Text)
 ```
 - **Clean Subtitle Streams
 - **Tdarr_Plugin_MC93_Migz4CleanSubs**
@@ -112,14 +108,14 @@ module.exports.plugin = plugin;
     - **clean_subtitles**: Specify if subtitle titles should be checked & cleaned
     - **custom_title_matching**: This is one way to identify junk metadata without removing real metadata that you might want
 ```
-## Cleaning Images and Video (Image)
+### Cleaning Images and Video (Image)
 ```
 - **Tdarr_Plugin_MC93_MigzImageRemoval**
   - Removes embedded images, artwork, and other visual metadata from media files to reduce file size and streamline metadata.
 - **Tdarr_Plugin_MC93_Migz6OrderStreams**
   - Reorders media streams within files to ensure proper playback order and compatibility.
 ```
-### Review Plugins
+#### Review Plugins
 ```
 - **Compare File Size Ratio**
   - Compares the file size of the processed file with the original to ensure it meets your expectations.
