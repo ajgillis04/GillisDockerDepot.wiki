@@ -31,6 +31,52 @@ Tdarr has implemented a new feature called flows. It replaces plugins and is muc
 
 # Tdarr Plugins Used and Discussed
 
+### ⚠️ Handling MKV Failures Due to Data Streams
+
+Some MP4 releases include hidden `bin_data` streams (such as telemetry or QuickTime chapter tracks) that are mislabeled as subtitles. These streams are not supported in MKV containers and will cause Tdarr to fail with errors like:
+
+bash ```
+Only audio, video, and subtitles are supported for Matroska.
+Could not write header (incorrect codec parameters ?)
+```
+
+Use this plugin to force Tdarr to remux files into MKV while keeping only video, audio, and valid subtitle streams. It drops unsupported `bin_data` tracks and QuickTime chapter metadata that cause MKV mux failures. Modified from Tdarr_Plugin_vdka_Remove_DataStreams
+
+javascript ```
+/* eslint-disable */
+const details = () => {
+  return {
+    id: "Tdarr_Plugin_MC99_DropNonAVStreams",
+    Stage: "Pre-processing",
+    Name: "Drop Non-AV Streams",
+    Type: "Video",
+    Operation: "Transcode",
+    Description: `Force-remux to MKV keeping only video, audio, and valid subtitle streams. Drops bin_data, gpmd, text, and chapter metadata which break MKV muxing.`,
+    Version: "1.0.0",
+    Tags: "pre-processing,ffmpeg",
+    Inputs: [],
+  };
+};
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const plugin = (file, librarySettings, inputs, otherArguments) => {
+  const response = {
+    processFile: true,                 
+    preset: ",-map 0:v -map 0:a -map 0:s? -c copy -map_chapters -1",
+    container: ".mkv",
+    handBrakeMode: false,
+    FFmpegMode: true,
+    reQueueAfter: false,
+    infoLog: "Forced safe mapping: video/audio/subtitles only. Dropped non-AV streams.\n",
+  };
+
+  return response;
+};
+
+module.exports.details = details;
+module.exports.plugin = plugin;
+```
+
 ## Audio Normalization and Conversion (Audio)
 ```
 - **Tdarr_Plugin_MC93_Migz3CleanAudio**
