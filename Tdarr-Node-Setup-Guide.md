@@ -204,6 +204,42 @@ services:
 docker compose up -d
 ```
 
+## **Windows Node — Fix for /cache Permission Errors**
+
+Windows Tdarr Nodes require a writable `/cache` directory inside the container.  
+If the node log shows errors like:
+
+```
+Error creating workDir: "/cache/tdarr-workDir..."
+EACCES: permission denied
+Location not writeable:/cache
+```
+
+then the cache directory on the Windows host does not have proper permissions.
+
+### **Fix**
+
+1. Ensure the cache folder exists on the Windows host:
+   ```
+   C:\Docker\GillisDockerDepot\appdata\tdarr\cache
+   ```
+
+2. Inside WSL (Ubuntu), run:
+   ```bash
+   sudo chmod -R 777 /mnt/c/Docker/GillisDockerDepot/appdata/tdarr/cache
+   ```
+
+3. Restart the node:
+   ```bash
+   docker restart tdarr_node.<HOSTNAME>
+   ```
+
+### **Why this is required**
+Docker Desktop → WSL → NTFS can strip write permissions.  
+Tdarr needs full read/write access to `/cache` to create temporary work directories.  
+Without this fix, the node will pause itself and never pick up jobs.
+
+
 ---
 
 ## **Step 6 — Optional: Limit CPU for Gaming PCs**
