@@ -1,55 +1,244 @@
-# Tdarr Node Setup Guide
+# Tdarr Node Setup Guide  
+---
 
-## Introduction
-Tdarr Node is a component of the Tdarr application, which is a distributed transcoding system for automating media library management. Tdarr Node handles the actual transcoding tasks distributed by Tdarr Server.
+# **Linux Tdarr Node Setup**
+---
+## **Requirements**
+- Linux host (Ubuntu, Debian, Fedora, etc.)
+- Docker or Docker Compose installed
+- Tdarr Server running elsewhere on your network
 
-## Prerequisites
-- Docker installed
-- Tdarr Node container running in your Docker stack
-- Tdarr Server configured and running on another host
+---
 
-## Configuration Steps
+## **Step 1 — Create Your `.env` File**
+Example:
 
-### Step 1: Set the Tdarr server IP
-1. Verify TDARR_SERVERIP=yourtdarrserverip is set in the .env example TDARR_SERVERIP=192.168.1.10
-2. If changes were made please restart docker compose -p mediaserver -f docker-compose-server<NUM>.yaml up --detach tdarr_node.${HOSTNAME}
+```
+TZ=America/Toronto
+PUID=1000
+PGID=1000
+UMASK_SET=002
+HOST_NAME=MyLinuxNode
+TDARR_SERVERIP=192.168.1.10
+TDARR_SERVER_PORT=8266
+MEDIASHARE=/mnt/media
+DOCKERDIR=/opt/docker
+```
+---
 
-### Step 2: Check Node and Server Logs for Errors
+## **Step 2 — Docker Compose**
+Example:
+
+```yaml
+services:
+  tdarr_node:
+    container_name: tdarr_node.${HOST_NAME}
+    hostname: tdarr_node.${HOST_NAME}.lan
+    image: haveagitgat/tdarr_node:2.58.01
+    environment:
+      TZ: ${TZ}
+      PGID: ${PGID}
+      PUID: ${PUID}
+      UMASK_SET: 002
+      nodeName: tdarr_node.${HOST_NAME}
+      serverIP: ${TDARR_SERVERIP}
+      serverPort: ${TDARR_SERVER_PORT}
+      inContainer: true # Tell tdarr its running in docker      
+      serverURL: http://${TDARR_SERVERIP}:${TDARR_SERVER_PORT}
+      # NVIDIA_DRIVER_CAPABILITIES: all
+      # NVIDIA_VISIBLE_DEVICES: all
+    networks:
+      - mediaserver
+    ports:
+      - "${TDARR_NODE_PORT}:8267"
+    cap_add:
+      - SYS_NICE
+      - SYS_RESOURCE
+    volumes:
+      - ${DOCKERDIR}/tdarr/app/configs:/app/configs
+      - ${DOCKERDIR}/tdarr/cache:/cache
+      - /dev/shm/tdarr:/temp # offload transcoding to memory
+      - ${MEDIASHARE}:/media
+      - ${DOCKERDIR}/logs/tdarr_node:/app/logs
+    restart: always
+    security_opt:
+      - no-new-privileges:true
+    labels:
+      ## Watchtower Enable
+      - "com.centurylinklabs.watchtower.enable=false"
+
+```
+
+---
+
+## **Step 3 — Start the Node**
+
 ```bash
-docker logs tdarr_node.${HOSTNAME}
-docker logs tdarr.${HOSTNAME}
-```  
-### Step 3: Monitoring Node Status
-1. Navigate to the `Dashboard` tab.
-2. Monitor the status of your node, including active transcodes and resource usage.
+docker compose up -d
+```
 
-### Notes
-- Ensure all paths and environment variables are updated in the `tdarr_node.yaml` file.
-- Regularly backup your `config` directory to save your settings.
+---
 
-### Troubleshooting
-#### Common Issues
+## **Troubleshooting (Linux)**
+- **ENOENT errors** → media path mismatch  
+- **Permission denied** → fix with `chmod -R 775` folders and `chmod -R 664` files  
+- **Node not connecting** → firewall or wrong server IP  
 
-- **Tdarr_Node - Server not alive IP:xxx PORT:xxx**
-  This is typically a firewall or networking issue.
+---
 
-  **Solution**:
-  1. **Check Tdarr Server Status**:
-     Navigate to the Tdarr Server IP:PORT/api/v2/status address in the browser and verify it's running. For example, `http://localhost:8266/api/v2/status`. You should see status details like:
-     ```json
-     {
-         "status":"good",
-         "isProduction":true,
-         "os":"win32",
-         "version":"2.00.18",
-         "uptime":346
-     }
-     ```
-  2. **Verify Network Connectivity**:
-     Ensure that the Tdarr server and node can communicate. Check firewall rules and network settings.
+# **Windows Tdarr Node Setup (WSL + Docker Desktop)**
 
-#### Logs
+---
 
-- **Client Logs**:
-  ```bash
-  docker logs tdarr_node.${HOSTNAME}
+## **Requirements**
+- Windows 10/11  
+- Docker Desktop (WSL2 backend enabled)  
+- WSL installed (Ubuntu recommended)  
+- NAS share mapped to a drive letter  
+
+---
+
+## **Step 1 — Map NAS Share in Windows**
+Example:
+
+```
+M: → \\gillisnas\media
+```
+
+---
+
+## **Step 2 — Expose the NAS Share Inside WSL**
+
+### **2.1 Edit `/etc/fstab` inside WSL**
+Open Ubuntu (WSL):
+
+```bash
+sudo nano /etc/fstab
+```
+
+Add:
+
+```
+M:  /mnt/m  drvfs  defaults  0  0
+```
+
+---
+
+### **2.2 Edit `/etc/wsl.conf` inside WSL**
+
+```bash
+sudo nano /etc/wsl.conf
+```
+
+Add:
+
+```
+[boot]
+systemd=true
+
+[automount]
+enabled = true
+root = /mnt/
+options = "metadata,umask=22,fmask=11"
+mountFsTab = true
+```
+
+---
+
+### **2.3 Restart WSL**
+
+```powershell
+wsl --shutdown
+```
+
+Reopen Ubuntu and confirm:
+
+```bash
+ls /mnt/m
+```
+
+---
+
+## **Step 3 — Update `.env`**
+
+```
+MEDIASHARE=/mnt/m
+```
+
+---
+
+## **Step 4 — Docker Compose for Windows Node**
+
+```yaml
+services:
+  tdarr_node:
+    container_name: tdarr_node.${HOST_NAME}
+    hostname: tdarr_node.${HOST_NAME}.lan
+    image: haveagitgat/tdarr_node:2.58.01
+    environment:
+      TZ: ${TZ}
+      PGID: ${PGID}
+      PUID: ${PUID}
+      UMASK_SET: 002
+      nodeName: tdarr_node.${HOST_NAME}
+      serverIP: ${TDARR_SERVERIP}
+      serverPort: ${TDARR_SERVER_PORT}
+      inContainer: true
+      serverURL: http://${TDARR_SERVERIP}:${TDARR_SERVER_PORT}
+    volumes:
+      - ${DOCKERDIR}/tdarr/app/configs:/app/configs
+      - ${DOCKERDIR}/tdarr/cache:/cache
+      - /dev/shm/tdarr:/temp
+      - ${MEDIASHARE}:/media
+      - ${DOCKERDIR}/logs/tdarr_node:/app/logs
+    networks:
+      - mediaserver
+    restart: always
+```
+
+---
+
+## **Step 5 — Start the Node**
+
+```bash
+docker compose up -d
+```
+
+---
+
+## **Step 6 — Optional: Limit CPU for Gaming PCs**
+
+### **Option A — Limit threads in Tdarr Node settings**
+```
+Max CPU Threads: 4–6
+```
+
+### **Option B — Pin Tdarr to E‑cores**
+Add:
+
+```yaml
+cpuset: "8-23"
+```
+
+---
+
+## **Troubleshooting (Windows)**
+
+### **Node pauses with ENOENT**
+Cause: container cannot see `/media/...`
+
+Fix checklist:
+- Windows maps NAS → `M:\`
+- WSL mounts → `/mnt/m`
+- Docker mounts → `/media`
+
+### **Node stops when PC sleeps**
+Fix:
+- Use PowerToys Awake  
+- Or disable sleep during processing  
+
+---
+
+# **Summary**
+- Linux: simple, native Docker, direct mounts  
+- Windows: requires
