@@ -102,7 +102,7 @@ docker compose up -d
 Example:
 
 ```
-M: → \\gillisnas\media
+M: → \\<NASServer>\media
 ```
 
 ---
