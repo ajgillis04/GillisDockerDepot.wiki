@@ -61,53 +61,52 @@ Follow these steps to reset the private and public keys for a WireGuard peer:
 5. **Update Peers**:
    - Inform the affected peer(s) to update their configuration with the new public key.
 
-# Windows WireGuard Server Setup
+# Windows WireGuard Server Setup (Full Tunnel, Stable, No ICS)
 
 This guide describes how to run a reliable WireGuard VPN server on Windows that:
 
-- Provides full internet access to VPN clients  
+- Provides full internet access to VPN clients
 - Allows VPN clients to reach all LAN devices
-- Survives reboots  
-- Avoids ICS, IPv6 hacks, and brittle PostUp scripts  
-- Uses Windows’ built‑in NAT for clean routing  
+- Survives reboots
+- Avoids ICS, IPv6 hacks, and brittle PostUp scripts
+- Uses Windows’ built‑in NAT for clean routing
+- Keeps the Windows host’s internet stable
 
----
+============================================================
+Prerequisites
+============================================================
 
-## Prerequisites
-
-- Windows 10 or 11  
-- Administrator access  
-- WireGuard installed: https://www.wireguard.com/install  
-- Router port‑forwarding for UDP 51820  
+- Windows 10 or 11
+- Administrator access
+- WireGuard installed: https://www.wireguard.com/install
+- Router port‑forwarding for UDP 51820
 - Static IP or Dynamic DNS (DuckDNS, No‑IP, Cloudflare, etc.)
 
-### Port Forwarding
+============================================================
+Port Forwarding
+============================================================
 
 Forward UDP 51820 to your Windows host:
 
-| Setting | Value |
-|--------|--------|
-| Protocol | UDP |
-| External Port | 51820 |
-| Internal IP | Your Windows server (e.g., 192.168.x.x) |
-| Internal Port | 51820 |
+Protocol: UDP  
+External Port: 51820  
+Internal IP: Your Windows server (e.g., 192.168.x.x)  
+Internal Port: 51820  
 
 If your WAN IP changes, use a dynamic DNS hostname in your client config.
 
----
-
-# Step 1 — Install WireGuard
+============================================================
+Step 1 — Install WireGuard
+============================================================
 
 1. Install WireGuard for Windows  
 2. Open the GUI  
 3. Add → “Add empty tunnel”  
-4. Save as `wg-server.conf`
+4. Save as **wg-server.conf**
 
----
-
-# Step 2 — Create Server Configuration
-
-Example server config:
+============================================================
+Step 2 — Create Server Configuration
+============================================================
 
 ```
 [Interface]
@@ -124,28 +123,26 @@ AllowedIPs = 10.9.0.2/32
 
 Notes:
 
-- Server does NOT need `AllowedIPs = 0.0.0.0/0`  
+- Server does NOT need AllowedIPs = 0.0.0.0/0  
 - Server does NOT need PostUp/PostDown rules  
 - Server does NOT need IPv6 disabled  
 
----
-
-# Step 3 — Register the Tunnel as a Service
-
-Run in **PowerShell (Admin)**:
+============================================================
+Step 3 — Register the Tunnel as a Service
+============================================================
 
 ```
 "C:\Program Files\WireGuard\wireguard.exe" /installtunnelservice "C:\Program Files\WireGuard\Data\Configurations\wg-server.conf.dpapi"
 ```
 
-Verify in `services.msc`:
+Verify in **services.msc**:
 
-- **WireGuard Tunnel: wg-server**
-- Startup type: **Automatic**
+- WireGuard Tunnel: wg-server  
+- Startup type: Automatic  
 
----
-
-# Step 4 — Enable IP Forwarding
+============================================================
+Step 4 — Enable IP Forwarding
+============================================================
 
 ```
 Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters" -Name IPEnableRouter -Value 1
@@ -153,55 +150,58 @@ Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters
 
 Reboot required.
 
----
+============================================================
+Step 5 — Create NAT for VPN Subnet (Full Tunnel Required)
+============================================================
 
-# Step 5 — Create NAT for VPN Subnet
-
-This is the key to stable routing.
+This NAT rule allows VPN clients to use your Windows PC’s internet connection.
 
 ```
 New-NetNat -Name "WG-NAT" -InternalIPInterfaceAddressPrefix 10.9.0.0/24
 ```
 
-This NATs all VPN traffic (10.9.0.x) to your LAN NIC.
+Notes:
 
----
+- NAT applies ONLY to 10.9.0.x  
+- Does NOT affect the Windows host’s own internet  
+- Safe to leave active even when WireGuard is stopped  
 
-# Step 6 — Enable Forwarding on Interfaces
-Replace "ethernet name" with the exact name shown in Get-NetAdapter
+============================================================
+Step 6 — Enable Forwarding on Interfaces
+============================================================
+
+Replace `"ethernet name"` with the exact name shown in `Get-NetAdapter`.
 
 ```
 Set-NetIPInterface -InterfaceAlias "wg-server" -Forwarding Enabled
 Set-NetIPInterface -InterfaceAlias "ethernet name" -Forwarding Enabled
 ```
 
-Replace the LAN NIC name if needed.
+============================================================
+Step 7 — Add Firewall Rules
+============================================================
 
----
-
-# Step 7 — Add Firewall Rules
-
-### Allow inbound WireGuard:
+Allow inbound WireGuard:
 
 ```
 New-NetFirewallRule -DisplayName "WireGuard UDP 51820" -Direction Inbound -Protocol UDP -LocalPort 51820 -Action Allow
 ```
 
-### Allow VPN → LAN:
+Allow VPN → LAN:
 
 ```
 New-NetFirewallRule -DisplayName "WG LAN Access" -Direction Inbound -Action Allow -InterfaceAlias "wg-server"
 ```
 
-### Allow LAN → VPN replies:
+Allow LAN → VPN replies (optional):
 
 ```
 New-NetFirewallRule -DisplayName "LAN to WG" -Direction Outbound -Action Allow -InterfaceAlias "ethernet name"
 ```
 
----
-
-# Step 8 — Create Client Configuration
+============================================================
+Step 8 — Create Client Configuration
+============================================================
 
 Example (Android/iPhone):
 
@@ -221,12 +221,12 @@ PersistentKeepalive = 25
 
 Notes:
 
-- `0.0.0.0/0` gives full internet + LAN access  
-- You may optionally add `192.168.x.0/24`, but it is redundant  
+- 0.0.0.0/0 gives full internet + LAN access  
+- Adding 192.168.x.0/24 is optional and redundant  
 
----
-
-# Step 9 — Test Connectivity
+============================================================
+Step 9 — Test Connectivity
+============================================================
 
 From the client:
 
@@ -244,9 +244,9 @@ Expected results:
 - Public IP matches your home WAN  
 - Internet works normally  
 
----
-
-# Summary
+============================================================
+Summary
+============================================================
 
 This updated guide:
 
@@ -255,8 +255,206 @@ This updated guide:
 - Removes PostUp/PostDown hacks  
 - Uses Windows NAT (stable, supported, clean)  
 - Ensures full LAN access for VPN clients  
+- Keeps the Windows host’s internet stable  
 - Matches your actual working setup exactly  
----
+
+# Windows WireGuard Server Setup (Full Tunnel, Stable, No ICS)
+
+This guide describes how to run a reliable WireGuard VPN server on Windows that:
+
+- Provides full internet access to VPN clients
+- Allows VPN clients to reach all LAN devices
+- Survives reboots
+- Avoids ICS, IPv6 hacks, and brittle PostUp scripts
+- Uses Windows’ built‑in NAT for clean routing
+- Keeps the Windows host’s internet stable
+
+============================================================
+Prerequisites
+============================================================
+
+- Windows 10 or 11
+- Administrator access
+- WireGuard installed: https://www.wireguard.com/install
+- Router port‑forwarding for UDP 51820
+- Static IP or Dynamic DNS (DuckDNS, No‑IP, Cloudflare, etc.)
+
+============================================================
+Port Forwarding
+============================================================
+
+Forward UDP 51820 to your Windows host:
+
+Protocol: UDP  
+External Port: 51820  
+Internal IP: Your Windows server (e.g., 192.168.x.x)  
+Internal Port: 51820  
+
+If your WAN IP changes, use a dynamic DNS hostname in your client config.
+
+============================================================
+Step 1 — Install WireGuard
+============================================================
+
+1. Install WireGuard for Windows  
+2. Open the GUI  
+3. Add → “Add empty tunnel”  
+4. Save as **wg-server.conf**
+
+============================================================
+Step 2 — Create Server Configuration
+============================================================
+
+```
+[Interface]
+PrivateKey = <server private key>
+Address = 10.9.0.1/24
+ListenPort = 51820
+DNS = 192.168.x.x
+
+# Add one [Peer] per client
+[Peer]
+PublicKey = <client public key>
+AllowedIPs = 10.9.0.2/32
+```
+
+Notes:
+
+- Server does NOT need AllowedIPs = 0.0.0.0/0  
+- Server does NOT need PostUp/PostDown rules  
+- Server does NOT need IPv6 disabled  
+
+============================================================
+Step 3 — Register the Tunnel as a Service
+============================================================
+
+```
+"C:\Program Files\WireGuard\wireguard.exe" /installtunnelservice "C:\Program Files\WireGuard\Data\Configurations\wg-server.conf.dpapi"
+```
+
+Verify in **services.msc**:
+
+- WireGuard Tunnel: wg-server  
+- Startup type: Automatic  
+
+============================================================
+Step 4 — Enable IP Forwarding
+============================================================
+
+```
+Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters" -Name IPEnableRouter -Value 1
+```
+
+Reboot required.
+
+============================================================
+Step 5 — Create NAT for VPN Subnet (Full Tunnel Required)
+============================================================
+
+This NAT rule allows VPN clients to use your Windows PC’s internet connection.
+
+```
+New-NetNat -Name "WG-NAT" -InternalIPInterfaceAddressPrefix 10.9.0.0/24
+```
+
+Notes:
+
+- NAT applies ONLY to 10.9.0.x  
+- Does NOT affect the Windows host’s own internet  
+- Safe to leave active even when WireGuard is stopped  
+
+============================================================
+Step 6 — Enable Forwarding on Interfaces
+============================================================
+
+Replace `"ethernet name"` with the exact name shown in `Get-NetAdapter`.
+
+```
+Set-NetIPInterface -InterfaceAlias "wg-server" -Forwarding Enabled
+Set-NetIPInterface -InterfaceAlias "ethernet name" -Forwarding Enabled
+```
+
+============================================================
+Step 7 — Add Firewall Rules
+============================================================
+
+Allow inbound WireGuard:
+
+```
+New-NetFirewallRule -DisplayName "WireGuard UDP 51820" -Direction Inbound -Protocol UDP -LocalPort 51820 -Action Allow
+```
+
+Allow VPN → LAN:
+
+```
+New-NetFirewallRule -DisplayName "WG LAN Access" -Direction Inbound -Action Allow -InterfaceAlias "wg-server"
+```
+
+Allow LAN → VPN replies (optional):
+
+```
+New-NetFirewallRule -DisplayName "LAN to WG" -Direction Outbound -Action Allow -InterfaceAlias "ethernet name"
+```
+
+============================================================
+Step 8 — Create Client Configuration
+============================================================
+
+Example (Android/iPhone):
+
+```
+[Interface]
+PrivateKey = <client private key>
+Address = 10.9.0.2/32
+DNS = 192.168.x.x
+MTU = 1280
+
+[Peer]
+PublicKey = <server public key>
+Endpoint = vpn.example.com:51820
+AllowedIPs = 0.0.0.0/0
+PersistentKeepalive = 25
+```
+
+Notes:
+
+- 0.0.0.0/0 gives full internet + LAN access  
+- Adding 192.168.x.0/24 is optional and redundant  
+
+============================================================
+Step 9 — Test Connectivity
+============================================================
+
+From the client:
+
+```
+ping 192.168.2.1
+ping 192.168.2.12
+nslookup google.com 192.168.2.12
+curl https://icanhazip.com
+```
+
+Expected results:
+
+- LAN devices respond  
+- DNS resolves via Pi‑hole  
+- Public IP matches your home WAN  
+- Internet works normally  
+
+============================================================
+Summary
+============================================================
+
+This updated guide:
+
+- Removes ICS (unreliable, breaks after reboots)  
+- Removes IPv6 disabling (unnecessary, harmful)  
+- Removes PostUp/PostDown hacks  
+- Uses Windows NAT (stable, supported, clean)  
+- Ensures full LAN access for VPN clients  
+- Keeps the Windows host’s internet stable  
+- Matches your actual working setup exactly  
+
 
 ## Optional: Monitor Tunnel
 ```bash
