@@ -1,164 +1,223 @@
-# Profilarr Setup Guide
+# Profilarr v2 Setup Guide (Updated for 2026)
 
 ## Introduction
-Profilarr is a companion application to Sonarr and Radarr, designed to manage and customize media profiles for movies and TV shows.
+Profilarr is a companion application for **Radarr** and **Sonarr**, designed to manage **Custom Formats**, **Quality Profiles**, and release scoring. Profilarr v2 introduces a new architecture with a dedicated **Parser** service for accurate release parsing and scoring.
 
-Got it! Here’s how you can format the Profilarr description for your wiki in Markdown:
-# Profilarr
+Profilarr v2 ensures your media downloads match your preferred quality, codec, HDR, streaming‑service source, and fallback rules.
 
-**Profilarr** is a companion application for **Sonarr** and **Radarr**, designed to manage and customize media profiles for movies and TV shows.
+---
 
 ## Features
 
-- **Automated Quality Profile Management**  
-  Ensures downloads match preferred settings, such as resolution, codec, bitrate, format, and HDR options.
+### Automated Quality Profile Management
+Ensures downloads match preferred settings such as resolution, codec, HDR, audio, streaming source, and fallback behavior.
 
-- **Custom Formats & Tagging**  
-  Allows fine-tuned customization for specific media types, including service-based preferences like _Amazon Prime, Apple TV+, HBO Max, Disney+,_ and more.
+### Custom Formats & Tagging
+Fine‑tuned scoring for:
+- Streaming services (Netflix, Prime, Apple TV+, Disney+, Max, Hulu, Paramount+, Peacock)
+- HDR formats (HDR10, HDR10+, Dolby Vision)
+- Audio formats (Atmos, DTS‑HD MA, TrueHD)
+- Codecs (x264, x265, HEVC)
+- Repack tiers
+- Scene releases
+- Blu‑ray sources
 
-- **Seamless Integration with Sonarr & Radarr**  
-  Syncs with both platforms to maintain consistent media profiles and automate upgrades when better versions are available.
+### Seamless Integration with Radarr & Sonarr
+Syncs profiles and CFs directly. Supports push/pull sync modes and automatically updates Arr apps when profiles change.
 
-## Usage
-
-Profilarr is ideal for users who:
-- Want **better control** over media quality and format preferences.
-- Prefer **H.265 (HEVC) and E-AC3 audio** for playback efficiency.
-- Need **Usenet prioritization** to avoid excess torrenting.
-- Require **custom rules** for different streaming services.
-
-
-This Markdown format keeps your wiki clean and structured. Let me know if you want to tweak anything! 🚀😊
-
+---
 
 ## Prerequisites
-- Docker installed
-- Profilarr container running in your Docker stack
+- Docker installed  
+- Profilarr v2 + Profilarr Parser containers running  
+- Radarr/Sonarr reachable from Profilarr  
+- `.env` containing:
+  - `PROFILARR_API_KEY`
+  - `TZ`, `PUID`, `PGID`
+  - Domain/hostname variables
 
-## Configuration Steps
+---
 
-### Step 1: Accessing the Profilarr UI
-1. Open your browser and navigate to `http://<your-ip-address>:6868`.  
-2. Create your `username` and `password` and choose `Complete Setup`
+## Docker Compose (Profilarr v2 Architecture)
 
-![Profilarr setup](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/profilarr_setup.png)  
+### Main Profilarr Service
+```
+  profilarr:
+    container_name: profilarr.${HOST_NAME}
+    hostname: profilarr.${HOST_NAME}.lan
+    image: ghcr.io/dictionarry-hub/profilarr:latest
+    environment:
+      TZ: ${TZ}
+      PUID: ${PUID}
+      PGID: ${PGID}
+      AUTH: off
+      ORIGIN: https://profilarr.${DOMAINNAME}
+    networks:
+      - mediaserver
+    ports:
+      - ${PROFILARR_PORT}:6868
+    volumes:
+      # Uncomment if you want Profilarr to interact with Docker directly
+      # - /var/run/docker.sock:/var/run/docker.sock
+      - ${DOCKERDIR}/profilarr/config:/config
+      - ${DOCKERDIR}/logs/profilarr:/var/log
+    restart: always
+    security_opt:
+      - no-new-privileges:true
+    labels:
+      ## Watchtower enabled?
+      - "com.centurylinklabs.watchtower.enable=true"
+      ## Homepage Labels
+      - "homepage.group=Media"
+      - "homepage.name=profilarr"
+      - "homepage.icon=profilarr.png"
+      - "homepage.href=https://profilarr.${DOMAINNAME}/"
+      - "homepage.description=custom format / quality profile management tool"
+      ## Homepage Widget
+      - "homepage.widget.type="
+      - "homepage.widget.url=http://profilarr.${HOST_NAME}:6868"
+      - "homepage.widget.key=${PROFILARR_API_KEY}"
+```
 
-### Step 2: Database
-1. Select the `Link Repository` and enter `https://github.com/Dictionarry-Hub/database`
-2. Click `Link`
+## Step 1: Access the Profilarr UI
+Navigate to:
 
-![Profilarr database](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/profilarr_database.png)
-![Profilarr database1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/profilarr_database1.png)
+```
+http://<your-ip>:6868
+```
 
-### Step 2: General
-1. Copy the API key from the `General` Tab and place it into your .env
-```plaintext  
-.env  
-PROFILARR_API_KEY=TheKeyYouJustCopied  
-```  
-### Step 3: External Apps
-1. Navigate to **External Apps** from the top menu.  
-2. Choose `+ Add New App`
-   - Name: `Sonarr`
-   - Type: `Sonarr`
-   - Arr Server: `http://sonarr.example:8989/`
-   - Api Key: <api key from sonarr>
-   - Sync Method: `On Pull`
-3. Select Data to Sync, these are very user specific with your wants and needs. Here are the ones i choose
+If you turned auth on Create your username and password.  
+Choose **Complete Setup**.
 
-   Quality Profiles:
-   - 1080p Balanced
-   - 1080p Quality (HDR)
+---
 
-   Custom Formats:
-   - 1080p
-   - 1080p Balanced Tier 1
-   - 1080p Balanced Tier 2
-   - 1080p Quality Tier 1
-   - 1080p Quality Tier 2
-   - Amazon Prime [1080p]
-   - Apple TV+
-   - Apple TV+ [1080p]
-   - Atmos
-   - Atmos (missing)
-   - Blu-ray
-   - DTS-HD MA
-   - Disney+
-   - Disney+ [1080p]
-   - Dolby Digital +
-   - Dolby Vision
-   - HBO Max
-   - HBO Max [1080p]
-   - HDR10
-   - HDR10 (Missing)
-   - HDR10 (Missing) (1080p)
-   - HDR10+
-   - Hulu
-   - Hulu [1080p]
-   - Max
-   - Max [1080p]
-   - Netflix
-   - Netflix [1080p]
-   - Paramount+
-   - Paramount+ [1080p]
-   - Peacock
-   - Peacock [1080p]
-   - Repack1
-   - Repack2
-   - Repack3
-   - Roku
-   - Roku [1080p]
-   - Scene
-   - Special Edition
-   - TrueHD
-   - TrueHD (Missing)
-   - h265
-   - h265 (Missing)
-   - iTunes
-   - iTunes [1080p]
-   - x264
-   - x265
-   - x265 (1080p)
-   - x265 (Missing)
+## Step 2: go to Arrs on the left menu
 
-4. Choose `Test Connection, Confirm test`, and if successful `+ Add`, and `Confirm Add`
-5. Select `Start Sync`. If successful the Sync Progress should go to 100%
+### Add Instance, Sonarr
+- **Name:** Sonarr  
+- **Type:** Sonarr  
+- **URL:** http://sonarr:8989  
+- **API Key:** (from Sonarr)  
+- **Test connection** if successful, choose **Save**
+
+### Add Instance, Radarr
+- **Name:** Radarr
+- **Type:** Radarr  
+- **URL:** http:/Radarr:Radarr7878
+- **API Key:** (from Radarr)  
+- **Test connection** if successful, choose **Save**
 
 ![Profilarr External](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/profilarr_external.png)
-![Profilarr External2](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/profilarr_external2.png)
-![Profilarr External1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/profilarr_external1.png)
+![Profilarr External](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/profilarr_external1.png)
 
-6. Add Radarr as an External Apps as well
-   - Arr Server: http://radarr.example:7878
-   - Use the same options but adding the following
-     - 1080p Golden Popcorn
-     - B&W
-     - Lossless Audio (1080p)
-     - Movies Anywhere
-     - Movies Anywhere [1080p]
+---
 
-### Notes  
-- Ensure all paths and environment variables are updated in the `profilarr.yaml` file.  
-- Regularly backup your `config` directory to save your settings.  
+## Step 3: Configure Profilarr Sync (Media Management → Delay Profiles → Quality Profiles)
 
-### Backup and Restore Procedures  
+Profilarr v2 requires a specific setup order. You must configure and save each section from top to bottom before Quality Profiles can sync.
 
-**Regular Backups:**  
-- Perform weekly backups of your `config.yaml` and `profilarr.db` files to safeguard your settings.  
+This section explains exactly what to select, what to save, and what NOT to sync.
 
-**Restoration Process:**  
-1. **Start a New Container**:  
-   - Create and start a new Profilarr container.  
-   - Once started, stop the container to prepare for restoring configuration files.  
+### 3.1 Media Management (Initialization Only)
 
-2. **Copy Configuration Files**:  
-   - Use the following command to copy config files from the old container:  
-     ```sh  
-     sudo cp /share/PathToOldContainer/profilarr/config/config.yaml /share/PathtoNewFolder/GillisDockerDepot/appdata/profilarr/config/config.yaml  
-     sudo cp /share/PathToOldContainer/profilarr/config/profilarr.db /share/PathtoNewFolder/GillisDockerDepot/appdata/profilarr/config/profilarr.db  
-     ``` 
+Profilarr v2 requires Media Management to be saved before Quality Profiles can sync. You do not sync Media Management — you only initialize it.
 
-### Troubleshooting  
-- **Common Issues**: List frequent issues and solutions.  
-- **Logs**: Check Profilarr logs for error messages.  
-- **Support**: [Link to the Profilarr community and support resources.](https://trash-guides.info/Profilarr/)  
+1. Go to Media Management
+2. Select the default Dictionarry configs for:
+   - Naming
+   - Quality Definitions
+   - Media Settings
+3. Set Trigger = Manual
+4. Click Save
+5. Do NOT click Sync if you wish to keep your Sonarr / Radarr media management settings
+
+Note: Selecting configs only initializes the section. Leaving Trigger = Manual ensures Profilarr never overwrites your naming or media settings.
+
+### 3.2 Delay Profiles
+
+Delay Profiles protect you from early uploads, fake releases, and low‑quality sources. These change occasionally, so scheduled sync is ideal.
+
+1. Go to Delay Profiles
+2. Select the Dictionarry delay profiles
+3. Set Trigger = Schedule
+4. Use a daily cron schedule:
+   0 0 * * *
+5. Click Save
+6. Click Sync
+
+### 3.3 Quality Profiles
+
+This is where you choose the actual profiles Radarr and Sonarr will use.
+
+Recommended profiles:
+- 1080p Balanced
+- 2160p Balanced
+- 720p Quality (fallback for older shows)
+
+Profilarr v2 automatically syncs the Custom Formats required by these profiles. You do NOT need to sync CFs separately.
+
+1. Go to Quality Profiles
+2. Select:
+   - 1080p Balanced
+   - 2160p Balanced
+   - 720p Quality
+3. Set Trigger = Schedule
+4. Use a daily cron schedule:
+   0 0 * * *
+5. Click Save
+6. Click Sync
+
+![Profilarr External](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/profilarr_external2.png)
+
+---
+
+## Step 4: Apply Profiles in Radarr/Sonarr
+Profilarr v2 uses **new CF IDs** and **new quality tier IDs**.
+
+You MUST reassign profiles:
+
+### Radarr
+**Settings → Quality → Assign Profilarr v2 profiles**
+
+### Sonarr
+**Settings → Quality → Assign Profilarr v2 profiles**
+
+---
+
+## Backup & Restore
+
+### Regular Backups
+Backup:
+- `config.yaml`
+- `profilarr.db`
+
+Weekly backups recommended.
+
+### Restore Procedure
+1. Start a new Profilarr container  
+2. Stop it  
+3. Copy your old config files into the new container’s config directory  
+4. Start the container again  
+
+---
+
+## Troubleshooting
+
+### Common Issues
+- Missing parser container → CFs won’t load  
+- Old v1 profiles → incorrect scoring  
+- Cache issues → UI stuck in light mode  
+- Incorrect Arr URLs → sync fails  
+
+### Logs
+Check logs in:
+
+```
+/var/log/profilarr
+```
+
+### Support
+- Profilarr Discord  
+- GitHub Issues  
+- Dictionarry documentation
+
