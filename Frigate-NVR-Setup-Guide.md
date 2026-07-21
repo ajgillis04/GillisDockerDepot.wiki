@@ -4,44 +4,122 @@
 
 Frigate is an open-source NVR built around real-time AI object detection. It utilizes local hardware acceleration (e.g., Intel QuickSync VA-API) and GPU detectors (such as OpenVINO or Coral TPU) to analyze camera feeds with minimal CPU overhead, integrating seamlessly with Home Assistant via MQTT.
 
+This service is deployed as a modular component within the Docker setup using Docker Compose `include` directives.
+
 ## Prerequisites
 
-* Docker & Docker Compose running on your server
+* Docker & Docker Compose v2.20+ (supports `include` syntax)
 * Hardware acceleration device passed through to Docker (e.g., `/dev/dri` for Intel iGPU)
-* MQTT Broker (Mosquitto) running on your local network
+* MQTT Broker (Mosquitto) service running on your network
 * IP Cameras or NVR RTSP streams reachable on your local network
+* A configured `.env` file in your repository root
+
+---
+
+## Directory & File Structure
+
+This guide follows the **GillisDockerDepot** multi-server layout. Template files live under `compose/templates/` and are copied into server-specific compose directories before being pulled into the master compose file.
+
+```text
+GillisDockerDepot/
+├── .env                                      # Environment variables (copied from example)
+├── docker-compose-<YOUR_SERVER_NAME>.yaml   # Master compose file (e.g., docker-compose-server1.yaml)
+├── compose/
+│   ├── templates/
+│   │   └── frigate.yaml                      # Service template source
+│   └── <YOUR_SERVER_NAME>/
+│       └── frigate.yaml                      # Active service file (e.g., compose/server1/frigate.yaml)
+└── appdata/
+    └── frigate/
+        └── config/
+            └── config.yml                    # Core Frigate application configuration
+```
+
+---
+
+## Pre-Setup: Environment Variables (`.env`)
+
+Before deploying Frigate (or any other stack component), ensure your root `.env` file is created and updated.
+
+If you haven't set up `.env` yet, copy the example environment file:
+
+```bash
+cp env.example .env   # Or create .env in your repository root
+```
+
+Ensure the following variables match your node setup:
+
+```bash
+# *********************** SYSTEM & PATHS *************************
+# Server identification
+HOST_NAME=<Your Servername Here>     # Hostname for container naming (e.g., GillisNAS, Brainiac, etc.)
+HOST_SUFFIX=                         # Append string for dev/test environments if needed
+
+# User & Group Permissions
+PUID=1000
+PGID=100
+TZ=America/Toronto
+
+# Base Paths
+BASE_DIR=/share/Docker/GillisDockerDepot
+COMPOSE_DIR=${BASE_DIR}/compose/server1    # Points to active server compose directory
+DOCKERDIR=${BASE_DIR}/appdata              # Appdata path mapped inside frigate.yaml (${DOCKERDIR}/frigate)
+SECRETSDIR=${BASE_DIR}/secrets
+
+# Ports & Networks
+SERVER_IP=<Your Server IP here>
+FRIGATE_WEB_PORT=5000
+FRIGATE_RTMP_PORT=1935
+```
 
 ---
 
 ## Configuration Steps
 
-### Step 1: Docker Compose Setup
+### Step 1: Copy Template & Configure Service (`frigate.yaml`)
 
-Deploy Frigate using Docker Compose. Ensure you allocate shared memory (`shm_size: "2048m"`), pass through your hardware rendering device (`/dev/dri`), and pass the `OPENVINO_AUTO_HARDWARE_ACCEL_DEVICE` environment variable if using OpenVINO GPU detection.
+Copy the base Frigate template into your specific target server's compose folder:
 
-Save as `docker-compose.yml`:
+```bash
+cp compose/templates/frigate.yaml compose/<YOUR_SERVER_NAME>/frigate.yaml
+```
+
+> **Note:** Replace `<YOUR_SERVER_NAME>` with your specific target server directory (e.g., `server1`, `server2`, `server8`, `media-node`).
+
+Next, review and customize `compose/<YOUR_SERVER_NAME>/frigate.yaml`. Ensure shared memory (`shm_size: "2048m"`) is allocated, your hardware rendering device (`/dev/dri`) is passed through, and environment variables align with your `.env`:
 
 ```yaml
+# ------------------------------------------------------------------------------ 
+# Frigate - NVR with AI Object Detection
+# ------------------------------------------------------------------------------ 
+# Provides real-time object detection, recording, and MQTT events for HA.
+# Uses RTSP streams from DVR/IP Cameras, publishes detections via MQTT.
+# ------------------------------------------------------------------------------ 
+
 services:
   frigate:
-    container_name: frigate
-    hostname: frigate.local
+    container_name: frigate.${HOST_NAME}
+    hostname: frigate.${HOST_NAME}.lan
     image: ghcr.io/blakeblackshear/frigate:stable
     privileged: true
-    shm_size: "2048m"   # Crucial shared memory allocation for FFmpeg multi-stream processing
+    shm_size: "2048m"   # Crucial shared memory allocation for multi-stream FFmpeg processing
     devices:
       - /dev/dri:/dev/dri
     environment:
-      PUID: 1000
-      PGID: 1000
-      TZ: America/New_York
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+      DOMAINNAME: ${DOMAINNAME}
+      HOST_NAME: frigate.${HOST_NAME}.lan
       OPENVINO_AUTO_HARDWARE_ACCEL_DEVICE: "AUTO"
+    networks:
+      - mediaserver
     ports:
-      - "5000:5000"     # Web UI
-      - "1935:1935"     # RTMP Feeds
+      - "${FRIGATE_WEB_PORT}:5000"
+      - "${FRIGATE_RTMP_PORT}:1935"
     volumes:
-      - /path/to/appdata/frigate/config:/config
-      - /path/to/appdata/frigate/media:/media/frigate
+      - ${DOCKERDIR}/frigate/config:/config
+      - ${DOCKERDIR}/frigate/media:/media/frigate
       - /etc/localtime:/etc/localtime:ro
     restart: unless-stopped
     logging:
@@ -49,14 +127,32 @@ services:
       options:
         max-size: "50m"
         max-file: "3"
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+      - "homepage.group=Infrastructure"
+      - "homepage.name=Frigate"
+      - "homepage.icon=camera.png"
+      - "homepage.href=https://frigate.${DOMAINNAME}/"
+      - "homepage.description=AI-powered NVR and object detection"
 ```
 
 ---
 
-### Step 2: Global Configuration (`config.yml`)
+### Step 2: Include in Server Master Compose (`docker-compose-<YOUR_SERVER_NAME>.yaml`)
 
-Place your primary configuration file inside your appdata config directory:
-`<your-appdata-path>/frigate/config/config.yml`
+In your master server compose file (e.g., `docker-compose-server1.yaml`), include the service YAML using the `${COMPOSE_DIR}` path variable or a relative path:
+
+```yaml
+include:
+  - ${COMPOSE_DIR}/frigate.yaml
+```
+
+---
+
+### Step 3: Application Configuration (`config.yml`)
+
+Place your primary application configuration file in your appdata directory:
+`${DOCKERDIR}/frigate/config/config.yml`
 
 This setup uses global Intel VA-API hardware decoding, OpenVINO GPU detection, native high-res detection (`subtype=0`), and built-in AI features like **Face Recognition** and **Semantic Search**.
 
@@ -325,14 +421,21 @@ camera_groups:
 
 ---
 
-### Step 3: Accessing the Frigate UI
+### Step 4: Deploying & Running the Service
 
-Open your browser and navigate to:
-`http://<your-server-ip>:5000`
+Deploy the Frigate container using project name scoping (`-p mediaserver`) with your master server compose file:
+
+```bash
+# Bring up the entire stack
+docker compose -p mediaserver -f docker-compose-<YOUR_SERVER_NAME>.yaml up -d
+
+# Or bring up ONLY the Frigate service
+docker compose -p mediaserver -f docker-compose-<YOUR_SERVER_NAME>.yaml up -d frigate
+```
 
 ---
 
-### Step 4: Home Assistant Cooldown Automation Example
+### Step 5: Home Assistant Cooldown Automation Example
 
 To avoid getting spammed with repeated MQTT notifications while a person is moving inside a zone, set up a Home Assistant automation using `mode: single` with a `- delay:` step at the end of the action block:
 
@@ -374,7 +477,7 @@ To avoid getting spammed with repeated MQTT notifications while a person is movi
 ## Technical Notes
 
 * **Resolution Matching:** Always ensure `detect:` `width` and `height` match the input stream assigned to the `detect` role. Mismatched resolutions force CPU rescaling before object detection runs.
-* **Shared Memory (`shm_size`):** Allocate at least `2048m` in Docker Compose for 4K streams. Default Docker shared memory (`64m`) will cause FFmpeg crashes on high-res streams.
+* **Shared Memory (`shm_size`):** Allocate at least `2048m` in Docker Compose for multi-channel 4K streams. Default Docker shared memory (`64m`) will cause FFmpeg crashes on high-res streams.
 * **Single High-Res Stream Strategy:** Feeding primary high-res streams (`subtype=0`) to both `detect` and `record` eliminates stream-sync delays and drastically improves face recognition/semantic search accuracy.
 
 ---
@@ -383,17 +486,21 @@ To avoid getting spammed with repeated MQTT notifications while a person is movi
 
 ### Regular Backups
 Back up your configuration files weekly:
-`<your-appdata-path>/frigate/config/config.yml`
+`${DOCKERDIR}/frigate/config/config.yml`
 
 ### Restoration Process
-1. **Deploy New Container:** Spin up the Frigate container using the `docker-compose.yml` above and stop it immediately.
+1. **Include Service:** Add `${COMPOSE_DIR}/frigate.yaml` to your server's master compose file (`docker-compose-<YOUR_SERVER_NAME>.yaml`).
 2. **Restore Config:** Copy your backed-up `config.yml` into place:
 
 ```bash
-sudo cp /path/to/backup/config.yml /path/to/appdata/frigate/config/config.yml
+sudo cp /path/to/backup/config.yml ${DOCKERDIR}/frigate/config/config.yml
 ```
 
-3. **Start Container:** Launch Frigate and verify GPU detection in the **System Settings** page.
+3. **Start Service:** Bring up the container stack and verify GPU detection in the **System Settings** page:
+
+```bash
+docker compose -p mediaserver -f docker-compose-<YOUR_SERVER_NAME>.yaml up -d frigate
+```
 
 ---
 
