@@ -1,97 +1,76 @@
-# Overseerr Setup Guide
+# Overseerr Setup Guide (Legacy / End of Life)
+
+> ⚠️ **NOTICE: Overseerr is Deprecated & Unmaintained**
+> The Overseerr and Jellyseerr development teams have officially merged to form **[Seerr](Seerr-Setup-Guide)**. Overseerr is no longer actively developed or supported. 
+>
+> **We strongly recommend deploying or migrating to [[Seerr Setup Guide]] instead.** Seerr is a drop-in replacement that uses the same UI, automatic migration of your appdata, and natively supports Plex, Jellyfin, and Emby.
+
+---
 
 ## Introduction
-Overseerr is a request management and media discovery tool that works with your existing Plex server. It allows users to request movies and TV shows, which are then automatically downloaded and added to your library.
+Overseerr is a legacy request management and media discovery tool for Plex. It allows users to request movies and TV shows, which are then automatically downloaded via Sonarr and Radarr.
 
 ## Prerequisites
 - Docker installed
 - Overseerr container running in your Docker stack
 
 ## Recommended Pre-Setup
-Before setting up Overseer, consider deploying the following containers first to simplify integration and avoid jumping between configuration steps:
+Before configuring Overseerr, deploy these dependencies to simplify integration:
 
-- **[Plex](Plex-Setup-Guide)**
-- **[Radarr](Radarr-Setup-Guide)**
-- **[Sonarr](Sonarr-Setup-Guide)**
-- **[Tautulli](Tautulli-Setup-Guide)**
+- **[[Plex Media Server Setup Guide]]**
+- **[[Radarr Setup Guide]]**
+- **[[Sonarr Setup Guide]]**
+- **[[Tautulli Setup Guide]]**
+
+---
 
 ## Configuration Steps
 
 ### Step 1: Accessing the Overseerr UI
 1. Open your browser and navigate to `http://<your-ip-address>:5055`.
-2. Login with your plex credentials
+2. Sign in with your Plex credentials.
 
-![Overseer Plex ](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/overseer_plex.png)
+![Overseer Plex](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/overseer_plex.png)
 
 ### Step 2: Initial Setup Wizard
-1. Follow the initial setup wizard to configure plex connection
-2. Go to the Server section and see if overseer automatically picked up your plex server. It should if they are on the same host. If not type the hostname or IP in manually on `Hostname or IP Address*`
-3. Choose Save Changes
-4. Under Plex Libraries you should now see the Plex Libraries click the slider to turn them. If they are not there you might need to select `Sync Libraries`
-5. Select `Start scan`
-6. Click `Continue`
+1. Follow the setup wizard to connect your Plex server.
+2. Overseerr should auto-detect your server if on the same host. If not, enter the IP manually under **Hostname or IP Address**.
+3. Select **Save Changes**.
+4. Enable your desired Plex Libraries. If missing, click **Sync Libraries**.
+5. Click **Start scan** then **Continue**.
 
-![Overseer Plex2 ](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/overseer_plex2.png)
+![Overseer Plex2](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/overseer_plex2.png)
 
 ### Step 3: Configuring Services
-## Radarr ##
-1. Add a Radarr Server selecting the `+ Add Radarr Server`
-2. Enable `Default Server`
-3. Enter the Server Name (e.g. Radarr)
-4. Fill in the Hostname or IP Address (e.g. radarr.example)
-5. Paste in the API Key from your .env or Radarr's general settings
-6. Select `Test`
-6. If the test was successful you can now choose the Quality Profile from Radarr. 
-7. Set your Root Folder
-8. I set Minimum Availability to `Released` to ensure the movie is only downloaded once it leaves theaters.
-9. Select `Enable Scan`
-10. Add Server
+
+#### Radarr Integration
+1. Select **+ Add Radarr Server**.
+2. Check **Default Server**.
+3. Enter Server Name (e.g., `Radarr`).
+4. Enter Hostname/IP (e.g., `radarr` or container host).
+5. Paste your Radarr API Key.
+6. Click **Test**, then select Quality Profile and Root Folder.
+7. Set Minimum Availability to **Released**.
+8. Check **Enable Scan** and click **Add Server**.
 
 ![Overseer Services](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/overseer_services.png)
 ![Overseer Radarr](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/overseer_radarr.png)
 
-## Sonarr ##
-1. Add a Sonarr Server selecting the `+ Add Sonarr Server`
-2. Enable `Default Server`
-3. Enter the Server Name (e.g. Sonarr)
-4. Fill in the Hostname or IP Address (e.g. sonarr.example)
-5. Paste in the API Key from your .env or Sonarr's general settings
-6. Select `Test`
-6. If the test was successful you can now choose the Quality Profile from Sonarr. 
-7. Set your Root Folder
-8. You must set the Language Profile to `Deprecated`. My guess this option will be removed soon.
-9. I choose `Anime` for me Anime Series Type as they are usually in absolute numbering.
-10. Set the Anime Quality Profile to your default from Sonarr. 
-11. Choose your Anime Root Folder
-12. Select `Enable Scan`
-13. Add Server
-14. Finish Setup
+#### Sonarr Integration
+1. Select **+ Add Sonarr Server**.
+2. Check **Default Server**.
+3. Enter Hostname/IP and API Key, then click **Test**.
+4. Select Quality Profile and Root Folder.
+5. Set Language Profile (note: language profiles are deprecated in modern ARR stacks).
+6. Configure optional Anime settings.
+7. Check **Enable Scan**, then **Add Server**.
 
 ![Overseer Sonarr](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/overseer_sonarr.png)
 
-### Step 4: Settings
-1. Go to the `Settings` tab.
-2. Copy the API key to your .env. This will be used later for Homepage
-3. Go to the users blade and enable `Auto-Approve Movies` & `Auto-Approve Series`
-4. Also enable `Auto-Request Movies` & `Auto-Request Series`
-4. Click `Save Changes`.
+### Step 4: User & System Settings
+1. Navigate to **Settings** and copy your API key (useful for **Homepage** integration).
+2. Under **Users**, enable auto-approval and auto-request policies as needed.
+3. Under **Settings -> Plex -> Tautulli Settings**, enter your Tautulli Hostname and API Key.
 
 ![Overseer Settings](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/overseer_settings.png)
-
-### Step 5: Tautulli Settings
-1. Go to the `Settings` tab.
-2. Go to the `Plex` blade and scroll to the bottom to find `Tautulli Settings`
-3. Enter your Hostname or IP Address
-4. Paste in your API Key
-5. `Save Changes`
-
 ![Overseer Tautulli](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/overseer_tautulli.png)
-
-### Notes
-- Ensure all paths and environment variables are updated in the `overseerr.yaml` file.
-- Regularly backup your `config` directory to save your settings.
-
-### Troubleshooting
-- **Common Issues**: List common issues and solutions.
-- **Logs**: Check Overseerr logs for error messages.
-- **Support**: Link to the Overseerr community and support resources.
