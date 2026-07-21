@@ -1,27 +1,56 @@
+# Maintainerr Setup Guide
+
 ## Introduction
-Maintainerr is an automated media cleanup tool that integrates with Plex, Sonarr, Radarr, and Overseerr. It uses rule-based logic to identify stale or unwatched content and supports dry-run auditing, tagging, and safe deletion workflows.
+Maintainerr is an automated media cleanup tool that integrates with Plex, Sonarr, Radarr, and Seerr/Overseerr. It uses rule-based logic to identify stale or unwatched content and supports dry-run auditing, tagging, and safe deletion workflows.
 
-## Prerequisites
-- Docker installed
-- API keys for Plex, Sonarr, Radarr, and Overseerr (if applicable)
+---
 
-## Configuration Steps
+## Step 1: Initial Container Deployment
 
-### Step 1: Container Setup (`maintainerr.yaml`)
-Ensure your container is configured with correct user permissions and settings:
+1. Copy the `maintainerr.yaml` template into your active server compose directory:
+
+```bash
+cp compose/templates/maintainerr.yaml compose/server1/maintainerr.yaml
+```
+
+2. Ensure your root `.env` includes your designated port setting:
+
+```text
+MAINTAINERR_PORT=6246
+```
+
+3. Create host storage directories and set proper non-root ownership permissions (`1000:100` or your host user UID:GID):
+
+```bash
+sudo mkdir -p ${DOCKERDIR}/maintainerr/data ${DOCKERDIR}/logs/maintainerr
+sudo chown -R 1000:100 ${DOCKERDIR}/maintainerr ${DOCKERDIR}/logs/maintainerr
+```
+
+4. Launch the container:
+
+```bash
+docker compose -p mediaserver -f docker-compose-server1.yaml up -d maintainerr
+```
+
+> ⚠️ **Important Permission Notice:** Set `PUID` and `PGID` to match a valid user/group on the host. Run `id <your-user>` to confirm, and `chown -R` the mounted volumes accordingly. Maintainerr v2+ does not run as root and will crash-loop without proper volume permissions.
+
+---
+
+## Step 2: Service Definition (`maintainerr.yaml`)
 
 ```yaml
+# Maintainerr - Automated media cleanup and maintenance
 services:
   maintainerr:
     container_name: maintainerr.${HOST_NAME}
-    hostname: maintainerr.${HOST_NAME}.local
+    hostname: maintainerr.${HOST_NAME}.lan
     image: ghcr.io/jorenn92/maintainerr:latest
     environment:
       PUID: ${PUID}
       PGID: ${PGID}
       TZ: ${TZ}
       DOMAINNAME: ${DOMAINNAME}
-      HOST_NAME: ${HOST_NAME}
+      HOST_NAME: ${HOST_NAME}.lan
     networks:
       - mediaserver
     ports:
@@ -41,113 +70,94 @@ services:
       - "homepage.description=Automated media cleanup and maintenance"
 ```
 
-⚠️ **Important**: Set `PUID` and `PGID` to match a valid user/group on the host. Run `id <your-user>` to confirm, and `chown -R` the mounted volumes accordingly.
+---
 
-### Step 2: Start the Container
-Use the following command to start Maintainerr:
-
-```
-docker compose -p mediaserver -f docker-compose-server1.yaml up --detach
-```
-
-### Step 3: Accessing the Maintainerr UI
+## Step 3: Accessing the UI
 1. Open your browser and navigate to `http://<your-ip-address>:6246`.
-2. Log in with your Maintainerr credentials (if enabled).
-3. Navigate to the **Settings** tab to begin setup.
----
-
-### Step 4: Initial Integration Setup
-Maintainerr supports direct integration with your media stack. This step ensures all services are connected and authenticated.
+2. Authenticate with your credentials if enabled.
+3. Navigate to **Settings** to begin integration setup.
 
 ---
 
-#### 📺 Plex Integration
-1. Go to the **Settings → Plex** tab.
-2. Enter your Plex server IP and port (default: `32400`).
-3. Paste your Plex token (found via `Settings → Account → Show Advanced`).
-4. Click **Test Connection** to verify.
-5. Click **Save**.
+## Step 4: Integrations Setup
+
+Maintainerr supports direct integration with your media stack. Ensure all services are connected and authenticated.
+
+### 📺 Plex Integration
+1. Go to **Settings -> Plex**.
+2. Enter your Plex server IP/hostname and port (`32400`).
+3. Paste your Plex token (found via `Settings -> Account -> Show Advanced`).
+4. Click **Test Connection** then **Save**.
 
 ![Maintainerr Plex Setup](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/maintainerr_plex.png)
 
 ---
 
-#### 🎬 Radarr Integration
-1. Go to **Settings → Radarr**.
-2. Enter your Radarr IP, port, and API key.
-3. Click **Test Connection**.
-4. Click **Save**.
+### 🎬 Radarr Integration
+1. Go to **Settings -> Radarr**.
+2. Enter your Radarr host, port (`7878`), and API key.
+3. Click **Test Connection** then **Save**.
 
 ![Maintainerr Radarr Setup](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/maintainerr_radarrsetup.png)
 
 ---
 
-#### 📺 Sonarr Integration
-1. Go to **Settings → Sonarr**.
-2. Enter your Sonarr IP, port, and API key.
-3. Click **Test Connection**.
-4. Click **Save**.
+### 📺 Sonarr Integration
+1. Go to **Settings -> Sonarr**.
+2. Enter your Sonarr host, port (`8989`), and API key.
+3. Click **Test Connection** then **Save**.
 
 ![Maintainerr Sonarr Setup](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/maintaineer_sonarrsetup.png)
 
 ---
 
-#### 📥 Overseerr Integration
-1. Go to **Settings → Overseerr**.
-2. Enter your Overseerr IP, port, and API key.
-3. Click **Test Connection**.
-4. Click **Save**.
+### 📥 Overseerr / Seerr Integration
+1. Go to **Settings -> Overseerr**.
+2. Enter your Seerr/Overseerr host, port (`5055`), and API key.
+3. Click **Test Connection** then **Save**.
 
 ![Maintainerr Overseerr Setup](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/maintaineer_overseerrsetup.png)
 
 ---
 
-#### 📊 Tautulli Integration (Optional)
-1. Go to **Settings → Tautulli**.
-2. Enter your Tautulli IP, port, and API key.
-3. Click **Test Connection**.
-4. Click **Save**.
+### 📊 Tautulli Integration (Optional)
+1. Go to **Settings -> Tautulli**.
+2. Enter your Tautulli host, port (`8181`), and API key.
+3. Click **Test Connection** then **Save**.
 
 ![Maintainerr Tautulli Setup](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/maintaineer_tautullisetup.png)
 
 ---
 
-#### 🔔 Notifications
-1. Go to **Settings → Notifications**.
-2. Choose your preferred method (e.g., Discord, Telegram, Gotify).
-3. Enter the webhook or token.
-4. Customize message templates if needed.
-5. Click **Test Notification**.
-6. Click **Save**.
+### 🔔 Notifications
+1. Go to **Settings -> Notifications**.
+2. Choose your preferred service (e.g., Discord, Telegram, Gotify).
+3. Enter webhook or token details.
+4. Click **Test Notification** then **Save**.
 
 ![Maintainerr Notifications](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/maintaineer_notifications.png)
 
 ---
 
-### Step 5: Rule Configuration
-Go to the **Rules** on the left side menu
+## Step 5: Rule & Tag Configuration
 
-#### Movies Ruleset
-- Uses `Plex.viewCount`, `Radarr.dateAdded`, and `Radarr.tags` to identify stale or unwatched movies.
-- Supports fallback logic if Radarr metadata is missing.
-- Example: delete if not tagged `save`, never watched, and added >2 years ago.
+Navigate to **Rules** in the left menu.
 
-#### TV Shows Ruleset
-- Uses `Sonarr.status`, `Plex.sw_allEpisodesSeenBy`, `Plex.sw_lastWatched`, and `Overseerr.isRequested`.
-- Example: delete if request fulfilled, show ended, fully watched, and last watched >182 days ago.
+### Tags Setup in Radarr / Sonarr
+You can add tags in Radarr or Sonarr to ensure media is protected or included in rules:
+* Use `list-import` for items imported from lists (add to your **Import List** settings).
+* Use `save` to protect specific items from deletion.
 
-#### Tags
-You can add tags in Radarr / Sonarr to ensure media is protected or included.
-- Use `list-import` for items imported from lists (I added list-import on each **Import List**).
-- Use `save` to protect items from deletion.
+![Sonarr Save Tag](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_save.png)
+![Radarr List Import Tag](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_listimport.png)
 
-![maintaineer tv rules](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/radarr_listimport.png)
-![maintaineer movies rules](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_save.png)
+---
 
-#### RULES
-![maintaineer tv rules](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/maintaineer_tvrules.png)
-TV Rules
-```
+### Rule Definition: TV Shows Ruleset
+
+![Maintainerr TV Rules](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/maintaineer_tvrules.png)
+
+```yaml
 mediaType: SHOWS
 rules:
   - "0":
@@ -204,10 +214,13 @@ rules:
           value: "182"
 ```
 
+---
 
-![maintaineer movies rules](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/maintaineer_moviesrules.png)
-Movies Rules
-```
+### Rule Definition: Movies Ruleset
+
+![Maintainerr Movies Rules](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/maintaineer_moviesrules.png)
+
+```yaml
 mediaType: MOVIES
 rules:
   - "0":
@@ -307,36 +320,40 @@ rules:
         customValue:
           type: text
           value: save
-
 ```
-### Step 6: Scheduling Jobs
 
-Use cron expressions to control when Maintainerr runs:
+---
 
-| Job Type           | Cron Expression  | Description                      |
-|--------------------|------------------|----------------------------------|
-| Rule Handler       | `0 3 * * *`      | Identifies media for deletion    |
-| Collection Handler | `0 4 * * *`      | Deletes stale/unwatched movies   |
+## Step 6: Job Scheduling
 
-🕒 All jobs run overnight to avoid peak usage hours.
+Use cron expressions in Maintainerr settings to control execution times:
 
-### Step 7: Backup and Restore Procedures
+| Job Type | Cron Expression | Description |
+|---|---|---|
+| Rule Handler | `0 3 * * *` | Identifies media matching rules overnight |
+| Collection Handler | `0 4 * * *` | Processes collections & safe deletions |
 
-**Regular Backups:**
-- Backup `/opt/data` and `/var/log` volumes weekly.
-- Include `maintainerr.db` and `config.yaml` if present.
+---
 
-**Restoration Process:**
-1. Start a new container with the same volume mounts.
-2. Copy backup files into the new container’s data directory:
-   &&&
-   sudo cp /share/PathToOldContainer/maintainerr/data/config.yaml /share/PathToNewContainer/maintainerr/data/config.yaml  
-   sudo cp /share/PathToOldContainer/maintainerr/data/maintainerr.db /share/PathToNewContainer/maintainerr/data/maintainerr.db
-   &&&
+## Step 7: Backup and Restore Procedures
+
+### Regular Backups
+* Back up `${DOCKERDIR}/maintainerr/data` and `${DOCKERDIR}/logs/maintainerr` periodically.
+* Ensure `maintainerr.db` and `config.yaml` are included.
+
+### Restoration Process
+1. Deploy a new container using `maintainerr.yaml`.
+2. Copy backup files into the data folder:
+   ```bash
+   sudo cp /path/to/backup/config.yaml ${DOCKERDIR}/maintainerr/data/config.yaml  
+   sudo cp /path/to/backup/maintainerr.db ${DOCKERDIR}/maintainerr/data/maintainerr.db
+   ```
 3. Restart the container and verify rule integrity.
 
-### Step 8: Troubleshooting
-- **Dry-run first**: Always test rules before enabling deletion.
-- **Logs**: Check `/var/log` for rule matches and errors.
-- **Permissions**: Ensure UID/GID match host user or container will crash-loop.
-- **Support**: [Maintainerr GitHub](https://github.com/Jorenn92/maintainerr)
+---
+
+## Step 8: Management & Troubleshooting
+
+* **Dry-run first:** Test rules in Maintainerr before enabling live deletion.
+* **Logs:** Check `${DOCKERDIR}/logs/maintainerr` for rule execution and errors.
+* **Permissions:** Double-check UID/GID permissions if the container crashes on startup.
