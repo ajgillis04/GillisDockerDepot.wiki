@@ -1,96 +1,95 @@
-= Docker Home Wiki =  
+# Docker Home Wiki
 
 ## Introduction  
-Welcome to the **GillisDockerDepot Wiki**! This guide provides detailed instructions on installing Docker, configuring services, and managing containers on different platforms. Whether you're running on **QNAP, Windows, or Linux**, this wiki will help you set up and optimize your services.
+Welcome to the **GillisDockerDepot Wiki**! This repository provides a modular, multi-server framework for deploying and managing Docker services across your infrastructure.
+
+Whether deploying on **Linux, QNAP, or Windows (WSL 2)**, this wiki provides environment setup instructions, repository structure details, and service configuration guides.
 
 ---
 
 ## Navigation  
-- [Docker Setup](#docker-setup)  
-- [Service Configuration Guides](#service-configuration-guides)  
-- [Useful Commands](#useful-commands)  
+* [Repository Architecture](#repository-architecture)
+* [Docker Environment Setup](#docker-environment-setup)  
+* [Service Configuration Guides](#service-configuration-guides)  
+* [Essential Management Commands](#essential-management-commands)  
 
 ---
 
-## Docker Setup  
+## Repository Architecture
 
-### [QNAP Setup](#docker-setup-on-qnap)  
-QNAP users should begin here to install **Container Station** and set up their services.  
+GillisDockerDepot uses a **modular template model** to cleanly organize active services across multiple hosts (`server1`, `server2`, etc.).
 
-### Step 1: Install Container Station  
-1. **Open the QNAP App Center**.  
-2. **Search for Container Station**.  
-3. Install Container Station on your QNAP NAS.  
+```
+GillisDockerDepot/
+├── appdata/                         # Application data storage
+├── compose/                         # Modular service definitions
+│   ├── server1/                     # Active services running on Server 1
+│   ├── server2/                     # Active services running on Server 2
+│   └── templates/                   # Base reference templates (e.g., chrome.yaml, frigate.yaml)
+├── scripts/                         # Shared app configs & setup examples (e.g., frigate_config_example.yml)
+├── secrets/                         # Sensitive file mounts and credentials
+├── shared/                          # Shared mounts across services
+├── wiki/                            # Wiki documentation & screenshots
+├── .env                             # Centralized port mapping, secrets, and path definitions
+└── docker-compose-server1.yaml      # Master stack compose file for Server 1
+```
 
-### Step 2: Configure Docker Compose  
-1. **Upload Docker Compose File**: Upload your `docker-compose-server<num>.yaml` file to your QNAP NAS.  
-2. **Run Docker Compose**: Use Container Station to run your Docker Compose file and manage your containers.  
+### How to Deploy a New Service:
+1. Locate the target template in `compose/templates/` (e.g., `compose/templates/chrome.yaml`).
+2. Copy the template into your specific active server directory:
+   ```bash
+   cp compose/templates/chrome.yaml compose/server1/chrome.yaml
+   ```
+3. Adjust environment variables, volume paths, or ports in `compose/server1/chrome.yaml` and `.env` as needed.
+4. Launch or update the service on that host:
+   ```bash
+   docker compose -p mediaserver -f docker-compose-server1.yaml up -d chrome
+   ```
 
-### [Windows Setup](#docker-setup-on-windows)  
-Guidance on installing **WSL 2**, configuring **Docker Desktop**, and handling **network-mounted drives**.  
+---
 
-## Docker Setup on Windows  
+## Docker Environment Setup  
 
-### Step 1: Install WSL 2 and a Linux Distribution  
-1. **Open PowerShell with Administrative Privileges**: Right-click on the Start menu and select **Windows PowerShell (Admin)**.  
-2. **Install WSL 2**: Run the following command:  
-   ```powershell  
-   wsl --install  
-   wsl --set-default-version 2  
-   ```  
-3. **Set Up Your User**:  
-   - Enter a UNIX username when prompted.  
-   - Enter a password for the UNIX user.  
-   - Re-enter the password to confirm it.  
+### [Linux Setup (Recommended)](#linux-setup)
 
-     ![Docker Setup Windows WSL](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/dockersetup_windows_wsl.png)  
+1. Update package index and install Docker:
+   ```bash
+   sudo apt update
+   sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+   ```
 
-4. **Install Ubuntu**: Run the following command:  
-   ```powershell  
-   wsl --install -d Ubuntu  
-   ```  
+2. Verify installation and user permissions:
+   ```bash
+   docker --version
+   sudo docker run hello-world
+   ```
 
-### Step 2: Install Docker Desktop  
-1. **Download Docker Desktop**: Visit the [Docker website](https://www.docker.com/products/docker-desktop) and download the installer.  
-2. **Run the Installer**: Follow the on-screen instructions to complete the installation.  
+---
 
-     ![Docker Installer](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/dockersetup_windows_dockerdesktop.png)  
+### [QNAP Setup](#qnap-setup)  
 
-### Step 3: Configure Docker Desktop  
-1. **Open Docker Desktop**, accept terms, and enter your email.  
-2. **Enable WSL 2 Backend**:  
-   - Navigate to **Settings** > **General** and enable **Use the WSL 2 based engine**.  
-   ![Enable WSL 2 Backend](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/dockersetup_windows_dockerdesktopswl2.png)  
-3. **Integrate with WSL 2**:  
-   - Go to **Resources** > **WSL Integration** and ensure Ubuntu is selected.  
-   ![WSL Integration](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/dockersetup_windows_WSL_Integration.png)  
+1. **Install Container Station:** Open the QNAP App Center, search for **Container Station**, and complete installation.
+2. **Configure Master Stack:** Upload your `docker-compose-server1.yaml` and `.env` files to your designated repository directory.
+3. **Launch Stack:** Run your docker-compose stack via Container Station UI or SSH terminal.
 
-### [Linux Setup](#docker-setup-on-linux)  
-Steps for installing Docker, verifying the setup, and configuring your services.  
+---
 
-### Step 1: Install Docker  
-1. Update package lists:  
-   ```bash  
-   # Update package lists  
-   sudo apt update  
-   ```  
-2. Install Docker:  
-   ```bash  
-   # Install Docker  
-   sudo apt install docker-ce docker-ce-cli containerd.io  
-   ```  
+### [Windows Setup (WSL 2)](#windows-setup)  
 
-### Step 2: Verify Installation  
-1. Check Docker version:  
-   ```bash  
-   # Verify Docker installation  
-   docker --version  
-   ```  
-2. Run a test container:  
-   ```bash  
-   # Test Docker with Hello World  
-   sudo docker run hello-world  
-   ```  
+1. **Install WSL 2 & Ubuntu:**
+   Open PowerShell as Administrator:
+   ```powershell
+   wsl --install
+   wsl --set-default-version 2
+   wsl --install -d Ubuntu
+   ```
+   ![Docker Setup Windows WSL](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/dockersetup_windows_wsl.png)
+
+2. **Install & Configure Docker Desktop:**
+   * Download and run the [Docker Desktop Installer](https://www.docker.com/products/docker-desktop).
+   * Open **Settings -> General** and enable **Use the WSL 2 based engine**.
+   * Open **Settings -> Resources -> WSL Integration** and enable integration for **Ubuntu**.
+   ![WSL Integration](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/dockersetup_windows_WSL_Integration.png)
 
 [Back to Top](#navigation)  
 
@@ -98,79 +97,87 @@ Steps for installing Docker, verifying the setup, and configuring your services.
 
 ## Service Configuration Guides  
 
-Below are setup guides for all supported services. Click the links to view the full installation instructions for each:
-
 ### **Media & Library Management**  
-- [[Bazarr Setup Guide]]  
-- [[Calibre Setup Guide]]  
-- [[Calibre-Web Setup Guide]]  
-- [[ErsatzTV Setup Guide]]  
-- [[Lidarr Setup Guide]]  
-- [[Lidify Setup Guide]]  
-- [[MusicBrainz Setup Guide]]  
-- [[Nextcloud Setup Guide]]  
-- [[Nextcloud AIO Setup Guide]]  
-- [[Overseerr Setup Guide]]  
-- [[Photoprism Setup Guide]]  
-- [[Plex Media Server Setup Guide]]  
-- [[Picard Setup Guide]]  
-- [[Radarr Setup Guide]]  
-- [[SABnzbd Setup Guide]]  
-- [[Sonarr Setup Guide]]  
-- [[Tautulli Setup Guide]]  
-- [[Tdarr Server Setup Guide]]  
-- [[Tdarr Node Setup Guide]]  
+* [[Bazarr Setup Guide]]  
+* [[Calibre Setup Guide]]  
+* [[Calibre-Web Setup Guide]]  
+* [[ErsatzTV Setup Guide]]  
+* [[Lidarr Setup Guide]]  
+* [[Lidify Setup Guide]]  
+* [[MusicBrainz Setup Guide]]  
+* [[Nextcloud Setup Guide]]  
+* [[Nextcloud AIO Setup Guide]]  
+* [[Overseerr Setup Guide]]  
+* [[Photoprism Setup Guide]]  
+* [[Plex Media Server Setup Guide]]  
+* [[Picard Setup Guide]]  
+* [[Radarr Setup Guide]]  
+* [[SABnzbd Setup Guide]]  
+* [[Sonarr Setup Guide]]  
+* [[Tautulli Setup Guide]]  
+* [[Tdarr Server Setup Guide]]  
+* [[Tdarr Node Setup Guide]]  
 
-### **Networking & Security**  
-- [[Cloudflare DDNS Setup Guide]]  
-- [[Guacamole Setup Guide]]  
-- [[Guacd Setup Guide]]  
-- [[OAuth Setup Guide]]  
-- [[Pi-hole Setup Guide]]  
-- [[Portainer Setup Guide]]  
-- [[Vaultwarden Setup Guide]]  
-- [[WireGuard Setup Guide]]  
-- [[Wizarr Setup Guide]]  
+### **Networking, Security & Access**  
+* [[Chrome Setup Guide]]
+* [[Cloudflare DDNS Setup Guide]]  
+* [[Guacamole Setup Guide]]  
+* [[Guacd Setup Guide]]  
+* [[OAuth Setup Guide]]  
+* [[Pi-hole Setup Guide]]  
+* [[Portainer Setup Guide]]  
+* [[Vaultwarden Setup Guide]]  
+* [[WireGuard Setup Guide]]  
+* [[Wizarr Setup Guide]]  
 
-### **Infrastructure & Automation**  
-- [[BookBounty Setup Guide]]  
-- [[Chowdown Setup Guide]]  
-- [[Dozzle Setup Guide]]  
-- [[MariaDB Setup Guide]]  
-- [[MineOS Setup Guide]]  
-- [[Orbital Sync Setup Guide]]  
-- [[phpMyAdmin Setup Guide]]  
-- [[PHP-Apache Setup Guide]]  
-- [[Pinchflat Setup Guide]]  
-- [[Prowlarr Setup Guide]]  
-- [[Traefik Setup Guide]]  
-- [[Traefik-Certs-Dumper Setup Guide]]  
-- [[Transmission-OpenVPN Setup Guide]]  
-- [[Watchtower Setup Guide]]  
+### **Infrastructure, AI & Automation**  
+* [[BookBounty Setup Guide]]  
+* [[Chowdown Setup Guide]]  
+* [[Dozzle Setup Guide]]  
+* [[Frigate NVR Setup Guide]]
+* [[MariaDB Setup Guide]]  
+* [[MineOS Setup Guide]]  
+* [[Orbital Sync Setup Guide]]  
+* [[phpMyAdmin Setup Guide]]  
+* [[PHP-Apache Setup Guide]]  
+* [[Pinchflat Setup Guide]]  
+* [[Prowlarr Setup Guide]]  
+* [[Traefik Setup Guide]]  
+* [[Traefik-Certs-Dumper Setup Guide]]  
+* [[Transmission-OpenVPN Setup Guide]]  
+* [[Watchtower Setup Guide]]  
 
 [Back to Top](#navigation)  
 
 ---
 
-## Useful Commands  
+## Essential Management Commands  
 
-Here are some essential Docker commands for managing your setup:  
+Use these standardized project commands from your host terminal:
 
-- Check Docker Compose configurations:  
-  ```sh  
-  docker compose -p mediaserver -f docker-compose-server1.yaml config  
-  ```  
+* **Validate Compose Configuration:**
+  ```bash
+  docker compose -p mediaserver -f docker-compose-server1.yaml config
+  ```
 
-- Restart all containers:  
-  ```sh  
-  docker restart $(docker ps -aq)  
-  ```  
+* **Start / Update Specific Service:**
+  ```bash
+  docker compose -p mediaserver -f docker-compose-server1.yaml up -d <service_name>
+  ```
 
-- Clean up unused volumes and networks:  
-  ```sh  
-  docker system prune -a  
-  ```  
+* **Force Recreate Container:**
+  ```bash
+  docker compose -p mediaserver -f docker-compose-server1.yaml up -d --force-recreate <service_name>
+  ```
 
-For more troubleshooting tips, check out each service's individual setup guide.
+* **View Live Container Logs:**
+  ```bash
+  docker compose -p mediaserver -f docker-compose-server1.yaml logs -f <service_name>
+  ```
 
-[Back to Top](#navigation)  
+* **Prune Unused Images & Volumes:**
+  ```bash
+  docker system prune -a --volumes
+  ```
+
+[Back to Top](#navigation)
