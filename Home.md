@@ -205,8 +205,6 @@ Remote access goes through a [[Cloudflared Tunnel Setup]] protected by [[Cloudfl
 * [[Transmission-OpenVPN Setup Guide]] (replaced here by Gluetun + Transmission)
 * [[Wizarr Setup Guide]]
 
-There are also compose templates without a guide yet: Flixor, Kometa, Libation, Matter Server, MotionEye, Netdata, NZBHydra2, Tailscale, Unbound and Uptime Kuma. See `compose/templates/`.
-
 [Back to Top](#navigation)
 
 ---
