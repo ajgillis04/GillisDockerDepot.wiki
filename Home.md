@@ -66,7 +66,7 @@ To stop using a service, comment out its `include:` line rather than deleting th
 | Server | Role in this setup | Main services |
 |---|---|---|
 | server1 | Main NAS: media, files, home automation, websites | Plex, *arr apps, Nextcloud, Home Assistant, Frigate, Vaultwarden, Mealie, Pi-hole (primary), Cloudflare tunnel |
-| server2 | Windows desktop with an NVIDIA GPU (Docker in WSL 2) | Ollama, Open WebUI, ComfyUI, SearXNG, Tdarr node; also the home WireGuard VPN server |
+| server2 | Windows desktop with an NVIDIA GPU (Docker in WSL 2) | Ollama, Open WebUI, ComfyUI, SearXNG, Kometa, Tdarr node; also the home WireGuard VPN server |
 | server3 | Raspberry Pi | Pi-hole (secondary DNS), Nebula-Sync |
 | server4, server7 | Family members' servers | Media stacks similar to server1 |
 | server5 | Remote cabin PC | Its own VPN, Guacamole, Homepage, Cloudflare tunnel |
@@ -124,6 +124,7 @@ Remote access goes through a [[Cloudflared Tunnel Setup]] protected by [[Cloudfl
 
 ### Media, Libraries & Automation
 * [[Bazarr Setup Guide]]
+* [[Kometa Setup Guide]]
 * [[Lidarr Setup Guide]]
 * [[Lidify Setup Guide]]
 * [[Maintainerr Setup Guide]]

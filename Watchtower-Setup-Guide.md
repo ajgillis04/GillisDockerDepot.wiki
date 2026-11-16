@@ -16,6 +16,7 @@ services:
     environment:
       TZ: ${TZ}
       WATCHTOWER_LABEL_ENABLE: true          # only update containers that opt in
+      WATCHTOWER_CLEANUP: true               # delete the old image after each update
       WATCHTOWER_INCLUDE_RESTARTING: true
       WATCHTOWER_SCHEDULE: "0 0 6 1 * *"     # 06:00 on the 1st of every month
       WATCHTOWER_NOTIFICATIONS: shoutrrr
@@ -34,6 +35,9 @@ services:
 ```bash
 docker logs watchtower.<host> | grep "Next scheduled run"
 ```
+
+### Old images pile up without cleanup
+Without `WATCHTOWER_CLEANUP`, every update leaves the previous image behind. Over a few months that can reach tens of gigabytes (`docker system df` shows it under **Reclaimable**). With it on, Watchtower deletes the old image right after updating. For a one-time cleanup of what's already there, `docker image prune` removes untagged old versions; check `docker images` for tagged rollback copies you still want before removing more.
 
 ### Opting containers in and out
 Every service has the label, set to `true` or `false`:
