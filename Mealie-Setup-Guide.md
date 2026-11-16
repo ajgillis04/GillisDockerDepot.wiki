@@ -40,6 +40,12 @@ Open `http://<server-ip>:<MEALIE_PORT>`. The first start opens a setup wizard. I
 * **Categories** for courses (Breakfast, Mains, Sides, Soups & Stews, Desserts & Baking, Drinks…), **tags** for main ingredient, cuisine and occasion, and **tools** (Instant Pot, Slow Cooker, Grill…).
 * **Cookbooks** are saved views (for example "all recipes in the Desserts category") that appear in the sidebar. They're the easiest way for family to browse.
 
+![Mealie cookbook view](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/mealie_cookbook.jpg)
+
+Once ingredients are parsed into amount, unit and food, the **Serves** buttons scale the recipe and ingredients can be sent to a shopping list:
+
+![Mealie recipe view](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/mealie_recipe.jpg)
+
 ## Step 4: Let Family View Recipes Without an Account
 By default everything is private. To let people read recipes without logging in:
 1. **Group settings:** turn off **Private Group**.
