@@ -52,7 +52,7 @@ Ensure the following variables match your node setup:
 ```bash
 # *********************** SYSTEM & PATHS *************************
 # Server identification
-HOST_NAME=<Your Servername Here>     # Hostname for container naming (e.g., GillisNAS, Brainiac, etc.)
+HOST_NAME=<Your Servername Here>     # Hostname for container naming (e.g., nas1, desktop1)
 HOST_SUFFIX=                         # Append string for dev/test environments if needed
 
 # User & Group Permissions

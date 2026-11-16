@@ -63,6 +63,23 @@ BAZARR_API_KEY=TheKeyYouJustCopied
 ![Bazarr Bulkedit](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/bazarr_bulkedit.png)
 ![Bazarr BulkEdit1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/bazarr_bulkedit1.png)
 
+### Forced Subtitles Only (Foreign-Language Scenes)
+A common goal is subtitles **only** for the parts of an English movie or show where someone speaks another language. Those are called **forced** subtitles.
+
+* **Language profile:** English with **Forced** = `True`, set as the default for movies and series.
+* **Most of them are already in your files.** Many releases include a forced English track. Bazarr counts embedded tracks when **Use embedded subtitles** is on, so nothing needs downloading. If you use Tdarr, make sure your flow keeps English subtitle tracks (see [[Tdarr Server Setup Guide]]).
+* **Expect a huge "Wanted" list.** Bazarr can't tell which titles have foreign dialogue, so every title without a forced track counts as missing, often thousands. That's normal: most simply don't have foreign dialogue. Adaptive searching slows the search for each title to about once a week after a few weeks, and searching costs nothing (only downloads count against provider limits).
+* **Turn it on in Plex:** forced tracks only appear automatically if your Plex account's **Settings → Languages → Subtitle mode** is set to **Only forced subtitles** (or **Shown with foreign audio**). It's a per-user setting.
+* **For one-off gaps:** the Plex player's **Subtitles → Search** finds a subtitle on the spot.
+
+### Providers Worth Enabling
+* **OpenSubtitles.com** with an account (without one, downloads are limited to a handful a day).
+* **Addic7ed** with an account, and **Gestdown** (a fast Addic7ed mirror, no account) for TV.
+* **SubDL** (free API key) and **Podnapisi** for movies and TV.
+* Saving an account or API key in a provider's settings doesn't switch it on; check it's in the enabled list.
+
+AI-generated subtitles (Whisper, see [[Subgen Setup Guide]]) transcribe **everything** said, so they make full subtitles rather than forced ones.
+
 ### Notes
 - Ensure all paths and environment variables are updated in the `bazarr.yaml` file.
 - Regularly backup your `config` directory to save your settings.

@@ -1,5 +1,7 @@
 # Calibre-Web Setup Guide
 
+> **Note:** Calibre-Web is no longer part of this repository's main stack. This guide is kept for reference.
+
 ## Introduction
 Calibre-Web is a web-based eBook library management tool that provides a simple and easy way to browse, read, and manage your eBook collection.
 

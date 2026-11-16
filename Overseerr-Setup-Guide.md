@@ -1,5 +1,7 @@
 # Overseerr Setup Guide (Legacy / End of Life)
 
+> **Note:** this repository now uses [[Seerr Setup Guide]]. This guide is kept for reference.
+
 > ⚠️ **NOTICE: Overseerr is Deprecated & Unmaintained**
 > The Overseerr and Jellyseerr development teams have officially merged to form **[Seerr](Seerr-Setup-Guide)**. Overseerr is no longer actively developed or supported. 
 >

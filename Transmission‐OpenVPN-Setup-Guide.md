@@ -1,5 +1,7 @@
 # Transmission-OpenVPN Setup Guide
 
+> **Note:** this repository now runs Transmission behind Gluetun instead; see [[Gluetun and Transmission Setup Guide]] for why and how. This guide is kept for reference.
+
 ## Introduction
 Transmission-OpenVPN combines the Transmission BitTorrent client with OpenVPN, providing a secure way to download torrents through an encrypted VPN tunnel.
 

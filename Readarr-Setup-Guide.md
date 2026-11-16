@@ -1,5 +1,7 @@
 # Readarr Setup Guide
 
+> **Note:** the Readarr project has been retired upstream and no longer gets updates. It's no longer part of this repository's stack. This guide is kept for reference.
+
 ## Introduction
 Readarr is an ebook and audiobook collection manager designed for Usenet and BitTorrent users. Operating as part of the Starr ecosystem, it monitors multiple RSS feeds for new books/audiobooks, integrates with indexers via Prowlarr, and communicates with download clients (such as SABnzbd or Transmission) to automate acquisition, naming, and organization.
 
@@ -70,7 +72,7 @@ services:
       - "homepage.group=Media"
       - "homepage.name=Readarr"
       - "homepage.icon=readarr.png"
-      - "homepage.href=https://readarr.gillisonline.com/"
+      - "homepage.href=https://readarr.example.com/"
       - "homepage.description=Book download manager"
       - "homepage.widget.type=readarr"
       - "homepage.widget.url=http://readarr.${HOST_NAME}:8787"
@@ -81,7 +83,7 @@ services:
 
 ## Step 3: Accessing the UI & Onboarding
 
-1. Open your browser and go to `http://<your-ip-address>:8787` or your reverse proxy URL (`https://readarr.gillisonline.com`).
+1. Open your browser and go to `http://<your-ip-address>:8787` or your reverse proxy URL (`https://readarr.example.com`).
 2. Navigate to **Settings -> General** and set up your authentication method (Form/Basic/Prowlarr SSO).
 3. Retrieve your API Key under **Settings -> General -> Security** and paste it into your root `.env` file for Homepage integration.
 

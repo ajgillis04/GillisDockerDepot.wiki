@@ -1,215 +1,120 @@
 # WireGuard Setup Guide
 
 ## Introduction
-WireGuard is a fast, modern, and secure VPN tunnel that provides ease of use and high performance. It is available for various platforms including Windows, Linux, macOS, iOS, and Android.
+WireGuard is a fast, simple VPN. With it you can reach everything on your home network from anywhere (your NAS, Home Assistant, admin pages) without exposing those services to the internet.
+
+This repository uses WireGuard three ways:
+
+| Setup | Where it runs | Guide |
+|---|---|---|
+| **Home VPN server** on a Windows PC | Windows (WireGuard app as a service) | [Windows server](#windows-server-home-vpn) below |
+| **Home VPN server** in Docker | Linux or NAS (`linuxserver/wireguard`) | [Docker server](#docker-server) below |
+| **Remote site VPN** (for example a cabin) plus site-to-site links | Remote PC in Docker | [[Remote Site VPN Setup Guide]] |
+
+> Addresses below are examples: home LAN `192.168.1.0/24`, router `192.168.1.1`, Pi-hole `192.168.1.5`, VPN clients `10.8.0.0/24`. Pick a VPN range that doesn't overlap any network you'll connect from.
 
 ## Table of Contents
-- [Docker/Linux Setup](#dockerlinux-setup)
-- [Windows Setup](#windows-setup)
+- [Before You Start](#before-you-start)
+- [Windows Server (Home VPN)](#windows-server-home-vpn)
+- [Docker Server](#docker-server)
+- [Client Configurations](#client-configurations)
+- [Adding and Removing Clients](#adding-and-removing-clients)
+- [Running a Second Tunnel on the Same Windows PC](#running-a-second-tunnel-on-the-same-windows-pc)
+- [Troubleshooting](#troubleshooting)
 
-## Docker/Linux Setup
+---
 
-## Prerequisites
-- Docker installed (optional, for containerized setup)
+## Before You Start
+1. **Port forward** UDP `51820` on your router to the machine running the server.
+2. **A name for your home address.** Most home connections change IP now and then. Use a DNS name that stays current, for example `vpn.example.com` kept up to date by [[Cloudflare DDNS Setup Guide]]. It must be **DNS only** (grey cloud) in Cloudflare: Cloudflare's proxy can't carry WireGuard's UDP traffic.
+3. **Pick your client DNS.** Pointing clients at your Pi-hole gives them ad blocking and your local names while away.
 
-## Configuration Steps
+---
 
-### Step 1: Installation
-1. **Docker**: My preferred use case continue to `Step 2`
-2. **Windows**: Download the installer from the official WireGuard website and follow the installation instructions.
-3. **Linux**: Use your package manager to install WireGuard. For example, on Ubuntu:
-   ```bash
-   sudo apt install wireguard
+## Windows Server (Home VPN)
+This runs a reliable full-tunnel server on Windows 10/11 using Windows' built-in NAT. No Internet Connection Sharing, no IPv6 changes, no PostUp scripts.
 
-### Step 2: Setup Docker WireGuard
-1. Open `wireguard.yaml` and update the unique to you settings
-2. ALLOWEDIPS: 0.0.0.0/0,<your networks IP range
-3. PEERDNS: ${PIHOLE_PRI} - This is optional, this will make sure everyone who connects to the VPN will use PIHole
-4. INTERNAL_SUBNET: <Choose an IP range for your VPN clients ie) 192.168.10.0
-5. PEERS: <Give each peer you intend to connect with a name here. You can add more later)
-6. Save `wireguard.yaml`
-7. Re-create the container
+### Step 1: Install and create the tunnel
+1. Install WireGuard from [wireguard.com/install](https://www.wireguard.com/install).
+2. **Add Tunnel → Add empty tunnel**, name it `wg-server`. Windows generates the server key.
+3. Fill in the server configuration:
+   ```ini
+   [Interface]
+   PrivateKey = <generated>
+   Address = 10.8.0.1/24
+   ListenPort = 51820
+
+   # One [Peer] per client
+   [Peer]
+   # Phone
+   PublicKey = <client public key>
+   AllowedIPs = 10.8.0.2/32
    ```
-   docker compose -p mediaserver -f docker-compose-server<num>.yaml up --detach
-   ```
+   The server doesn't need `AllowedIPs = 0.0.0.0/0`, PostUp/PostDown rules, or IPv6 disabled.
 
-![Pi-hole WireguardYAML](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/wireguard_yaml.png)
-
-## Useful Commands
-## Steps to Reset WireGuard Keys
-
-Follow these steps to reset the private and public keys for a WireGuard peer:
-
-1. **Generate New Private Key**:
-   ```bash
-   wg genkey | tee /path/to/new_private_key
-
-2. **Generate New Public Key from Private Key**:
-   - Note, if you get  Permission denied set the permissions to write for the file.
-   ```bash
-   wg pubkey < /path/to/new_private_key > /path/to/new_public_key
-
-3. **Update WireGuard Configuration File**:
-   - Update your WireGuard configuration file (wg0.conf or similar) with the new keys.  
-
-4. **Restart WireGuard Interface**:
-   -  Restart the WireGuard interface to apply the changes.
-   ```bash
-   sudo wg-quick down wg0
-   sudo wg-quick up wg0
-
-5. **Update Peers**:
-   - Inform the affected peer(s) to update their configuration with the new public key.
-
-# Windows WireGuard Server Setup (Full Tunnel, Stable, No ICS)
-
-This guide describes how to run a reliable WireGuard VPN server on Windows that:
-
-- Provides full internet access to VPN clients
-- Allows VPN clients to reach all LAN devices
-- Survives reboots
-- Avoids ICS, IPv6 hacks, and brittle PostUp scripts
-- Uses Windows’ built‑in NAT for clean routing
-- Keeps the Windows host’s internet stable
-
-============================================================
-Prerequisites
-============================================================
-
-- Windows 10 or 11
-- Administrator access
-- WireGuard installed: https://www.wireguard.com/install
-- Router port‑forwarding for UDP 51820
-- Static IP or Dynamic DNS (DuckDNS, No‑IP, Cloudflare, etc.)
-
-============================================================
-Port Forwarding
-============================================================
-
-Forward UDP 51820 to your Windows host:
-
-Protocol: UDP  
-External Port: 51820  
-Internal IP: Your Windows server (e.g., 192.168.x.x)  
-Internal Port: 51820  
-
-If your WAN IP changes, use a dynamic DNS hostname in your client config.
-
-============================================================
-Step 1 — Install WireGuard
-============================================================
-
-1. Install WireGuard for Windows  
-2. Open the GUI  
-3. Add → “Add empty tunnel”  
-4. Save as **wg-server.conf**
-
-============================================================
-Step 2 — Create Server Configuration
-============================================================
-
+### Step 2: Run it as a service
+The tunnel then starts with Windows, before anyone logs in:
+```powershell
+& "C:\Program Files\WireGuard\wireguard.exe" /installtunnelservice "C:\Program Files\WireGuard\Data\Configurations\wg-server.conf.dpapi"
 ```
-[Interface]
-PrivateKey = <server private key>
-Address = 10.9.0.1/24
-ListenPort = 51820
-DNS = 192.168.x.x
+Check `services.msc` for **WireGuard Tunnel: wg-server**, startup type **Automatic**.
 
-# Add one [Peer] per client
-[Peer]
-PublicKey = <client public key>
-AllowedIPs = 10.9.0.2/32
+### Step 3: NAT for the VPN range
+This lets clients use the PC's connection to reach the LAN and the internet:
+```powershell
+New-NetNat -Name "WG-NAT" -InternalIPInterfaceAddressPrefix 10.8.0.0/24
 ```
+It only applies to `10.8.0.x`, doesn't touch the PC's own internet, and is safe to leave in place when WireGuard is stopped. With WinNAT you **don't need** to turn on IP forwarding (`IPEnableRouter`) for clients to reach the LAN.
 
-Notes:
+> **Optional: clients talking to each other.** By default one VPN client can't reach another through the server. If you want that (for example to reach a remote-site PC that is also a client), turn on forwarding for the tunnel: `Set-NetIPInterface -InterfaceAlias "wg-server" -Forwarding Enabled`.
 
-- Server does NOT need AllowedIPs = 0.0.0.0/0  
-- Server does NOT need PostUp/PostDown rules  
-- Server does NOT need IPv6 disabled  
-
-============================================================
-Step 3 — Register the Tunnel as a Service
-============================================================
-
-```
-"C:\Program Files\WireGuard\wireguard.exe" /installtunnelservice "C:\Program Files\WireGuard\Data\Configurations\wg-server.conf.dpapi"
-```
-
-Verify in **services.msc**:
-
-- WireGuard Tunnel: wg-server  
-- Startup type: Automatic  
-
-============================================================
-Step 4 — Enable IP Forwarding
-============================================================
-
-```
-Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters" -Name IPEnableRouter -Value 1
-```
-
-Reboot required.
-
-============================================================
-Step 5 — Create NAT for VPN Subnet (Full Tunnel Required)
-============================================================
-
-This NAT rule allows VPN clients to use your Windows PC’s internet connection.
-
-```
-New-NetNat -Name "WG-NAT" -InternalIPInterfaceAddressPrefix 10.9.0.0/24
-```
-
-Notes:
-
-- NAT applies ONLY to 10.9.0.x  
-- Does NOT affect the Windows host’s own internet  
-- Safe to leave active even when WireGuard is stopped  
-
-============================================================
-Step 6 — Enable Forwarding on Interfaces
-============================================================
-
-Replace `"ethernet name"` with the exact name shown in `Get-NetAdapter`.
-
-```
-Set-NetIPInterface -InterfaceAlias "wg-server" -Forwarding Enabled
-Set-NetIPInterface -InterfaceAlias "ethernet name" -Forwarding Enabled
-```
-
-============================================================
-Step 7 — Add Firewall Rules
-============================================================
-
-Allow inbound WireGuard:
-
-```
+### Step 4: Firewall
+```powershell
 New-NetFirewallRule -DisplayName "WireGuard UDP 51820" -Direction Inbound -Protocol UDP -LocalPort 51820 -Action Allow
-```
-
-Allow VPN → LAN:
-
-```
 New-NetFirewallRule -DisplayName "WG LAN Access" -Direction Inbound -Action Allow -InterfaceAlias "wg-server"
 ```
+Saving changes in the WireGuard app restarts the tunnel, and Windows may set its network profile back to **Public**. Rules made with profile **Any** (the default above) keep working either way.
 
-Allow LAN → VPN replies (optional):
-
+### Step 5: Check it
+```powershell
+& "C:\Program Files\WireGuard\wg.exe" show     # needs an elevated prompt
 ```
-New-NetFirewallRule -DisplayName "LAN to WG" -Direction Outbound -Action Allow -InterfaceAlias "ethernet name"
-```
+Without admin rights, `Get-NetNatSession` and `Get-NetAdapterStatistics -Name wg-server` still show live client traffic.
 
-============================================================
-Step 8 — Create Client Configuration
-============================================================
+---
 
-Example (Android/iPhone):
+## Docker Server
+On Linux or a NAS, `linuxserver/wireguard` builds the server and client configs for you.
 
-```
+1. Copy `compose/templates/wireguard.yaml` into your server folder and set:
+   * `SERVERURL`: your DNS name, for example `vpn.example.com`
+   * `PEERS`: client names, for example `phone,laptop`
+   * `PEERDNS`: your Pi-hole, for example `192.168.1.5`
+   * `INTERNAL_SUBNET`: the VPN range, for example `10.8.0.0`
+   * `ALLOWEDIPS`: `0.0.0.0/0` for everything, or `192.168.1.0/24` for the LAN only
+2. Start it:
+   ```bash
+   docker compose -p mediaserver -f docker-compose-server1.yaml up -d wireguard
+   ```
+3. Client configs and QR codes appear in `appdata/wireguard/config/peer_<name>/`. Show a QR code in the terminal:
+   ```bash
+   docker exec -it wireguard.<host> /app/show-peer phone
+   ```
+
+![WireGuard YAML](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/wireguard_yaml.png)
+
+> **Pin the image tag.** A `linuxserver/wireguard` update in 2025 changed the Alpine/iptables base and stopped some tunnels passing traffic. Pinning a known-good tag avoids surprise breakage; read the [changelog](https://github.com/linuxserver/docker-wireguard) before moving it.
+
+---
+
+## Client Configurations
+
+**Phone or laptop, full tunnel** (all traffic goes home, so you get your Pi-hole and your home IP):
+```ini
 [Interface]
 PrivateKey = <client private key>
-Address = 10.9.0.2/32
-DNS = 192.168.x.x
+Address = 10.8.0.2/32
+DNS = 192.168.1.5
 MTU = 1280
 
 [Peer]
@@ -219,266 +124,50 @@ AllowedIPs = 0.0.0.0/0
 PersistentKeepalive = 25
 ```
 
-Notes:
+**Split tunnel** (only home traffic goes through the VPN; better for streaming over the VPN, since video doesn't detour through home): replace `AllowedIPs` with `192.168.1.0/24, 10.8.0.0/24`.
 
-- 0.0.0.0/0 gives full internet + LAN access  
-- Adding 192.168.x.0/24 is optional and redundant  
+`MTU = 1280` avoids stalls on mobile networks and hotel Wi-Fi. `PersistentKeepalive = 25` keeps the tunnel open through NAT.
 
-============================================================
-Step 9 — Test Connectivity
-============================================================
-
-From the client:
-
-```
-ping 192.168.2.1
-ping 192.168.2.12
-nslookup google.com 192.168.2.12
-curl https://icanhazip.com
-```
-
-Expected results:
-
-- LAN devices respond  
-- DNS resolves via Pi‑hole  
-- Public IP matches your home WAN  
-- Internet works normally  
-
-============================================================
-Summary
-============================================================
-
-This updated guide:
-
-- Removes ICS (unreliable, breaks after reboots)  
-- Removes IPv6 disabling (unnecessary, harmful)  
-- Removes PostUp/PostDown hacks  
-- Uses Windows NAT (stable, supported, clean)  
-- Ensures full LAN access for VPN clients  
-- Keeps the Windows host’s internet stable  
-- Matches your actual working setup exactly  
-
-# Windows WireGuard Server Setup (Full Tunnel, Stable, No ICS)
-
-This guide describes how to run a reliable WireGuard VPN server on Windows that:
-
-- Provides full internet access to VPN clients
-- Allows VPN clients to reach all LAN devices
-- Survives reboots
-- Avoids ICS, IPv6 hacks, and brittle PostUp scripts
-- Uses Windows’ built‑in NAT for clean routing
-- Keeps the Windows host’s internet stable
-
-============================================================
-Prerequisites
-============================================================
-
-- Windows 10 or 11
-- Administrator access
-- WireGuard installed: https://www.wireguard.com/install
-- Router port‑forwarding for UDP 51820
-- Static IP or Dynamic DNS (DuckDNS, No‑IP, Cloudflare, etc.)
-
-============================================================
-Port Forwarding
-============================================================
-
-Forward UDP 51820 to your Windows host:
-
-Protocol: UDP  
-External Port: 51820  
-Internal IP: Your Windows server (e.g., 192.168.x.x)  
-Internal Port: 51820  
-
-If your WAN IP changes, use a dynamic DNS hostname in your client config.
-
-============================================================
-Step 1 — Install WireGuard
-============================================================
-
-1. Install WireGuard for Windows  
-2. Open the GUI  
-3. Add → “Add empty tunnel”  
-4. Save as **wg-server.conf**
-
-============================================================
-Step 2 — Create Server Configuration
-============================================================
-
-```
-[Interface]
-PrivateKey = <server private key>
-Address = 10.9.0.1/24
-ListenPort = 51820
-DNS = 192.168.x.x
-
-# Add one [Peer] per client
-[Peer]
-PublicKey = <client public key>
-AllowedIPs = 10.9.0.2/32
-```
-
-Notes:
-
-- Server does NOT need AllowedIPs = 0.0.0.0/0  
-- Server does NOT need PostUp/PostDown rules  
-- Server does NOT need IPv6 disabled  
-
-============================================================
-Step 3 — Register the Tunnel as a Service
-============================================================
-
-```
-"C:\Program Files\WireGuard\wireguard.exe" /installtunnelservice "C:\Program Files\WireGuard\Data\Configurations\wg-server.conf.dpapi"
-```
-
-Verify in **services.msc**:
-
-- WireGuard Tunnel: wg-server  
-- Startup type: Automatic  
-
-============================================================
-Step 4 — Enable IP Forwarding
-============================================================
-
-```
-Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters" -Name IPEnableRouter -Value 1
-```
-
-Reboot required.
-
-============================================================
-Step 5 — Create NAT for VPN Subnet (Full Tunnel Required)
-============================================================
-
-This NAT rule allows VPN clients to use your Windows PC’s internet connection.
-
-```
-New-NetNat -Name "WG-NAT" -InternalIPInterfaceAddressPrefix 10.9.0.0/24
-```
-
-Notes:
-
-- NAT applies ONLY to 10.9.0.x  
-- Does NOT affect the Windows host’s own internet  
-- Safe to leave active even when WireGuard is stopped  
-
-============================================================
-Step 6 — Enable Forwarding on Interfaces
-============================================================
-
-Replace `"ethernet name"` with the exact name shown in `Get-NetAdapter`.
-
-```
-Set-NetIPInterface -InterfaceAlias "wg-server" -Forwarding Enabled
-Set-NetIPInterface -InterfaceAlias "ethernet name" -Forwarding Enabled
-```
-
-============================================================
-Step 7 — Add Firewall Rules
-============================================================
-
-Allow inbound WireGuard:
-
-```
-New-NetFirewallRule -DisplayName "WireGuard UDP 51820" -Direction Inbound -Protocol UDP -LocalPort 51820 -Action Allow
-```
-
-Allow VPN → LAN:
-
-```
-New-NetFirewallRule -DisplayName "WG LAN Access" -Direction Inbound -Action Allow -InterfaceAlias "wg-server"
-```
-
-Allow LAN → VPN replies (optional):
-
-```
-New-NetFirewallRule -DisplayName "LAN to WG" -Direction Outbound -Action Allow -InterfaceAlias "ethernet name"
-```
-
-============================================================
-Step 8 — Create Client Configuration
-============================================================
-
-Example (Android/iPhone):
-
-```
-[Interface]
-PrivateKey = <client private key>
-Address = 10.9.0.2/32
-DNS = 192.168.x.x
-MTU = 1280
-
-[Peer]
-PublicKey = <server public key>
-Endpoint = vpn.example.com:51820
-AllowedIPs = 0.0.0.0/0
-PersistentKeepalive = 25
-```
-
-Notes:
-
-- 0.0.0.0/0 gives full internet + LAN access  
-- Adding 192.168.x.0/24 is optional and redundant  
-
-============================================================
-Step 9 — Test Connectivity
-============================================================
-
-From the client:
-
-```
-ping 192.168.2.1
-ping 192.168.2.12
-nslookup google.com 192.168.2.12
-curl https://icanhazip.com
-```
-
-Expected results:
-
-- LAN devices respond  
-- DNS resolves via Pi‑hole  
-- Public IP matches your home WAN  
-- Internet works normally  
-
-============================================================
-Summary
-============================================================
-
-This updated guide:
-
-- Removes ICS (unreliable, breaks after reboots)  
-- Removes IPv6 disabling (unnecessary, harmful)  
-- Removes PostUp/PostDown hacks  
-- Uses Windows NAT (stable, supported, clean)  
-- Ensures full LAN access for VPN clients  
-- Keeps the Windows host’s internet stable  
-- Matches your actual working setup exactly  
-
-
-## Optional: Monitor Tunnel
+**Test from the client:**
 ```bash
-.\wg.exe show
-or
-"C:\Program Files\WireGuard\wg.exe" show
-```
-Shows:
-- Latest handshake  
-- RX/TX stats  
-- Peer endpoint and status
+ping 192.168.1.1                  # router
+nslookup example.com 192.168.1.5  # Pi-hole answers
+curl https://icanhazip.com        # full tunnel: shows your home IP
 ```
 
+---
 
-### Troubleshooting
-**Common Issues**:⚠️ July 2025, Note for Docker/Alpine Users
-If you're using the linuxserver/wireguard container image and encountered issues around July 2025 (like WireGuard tunnels not passing traffic), it may be due to changes in Alpine base image or iptables configuration.
-The image tagged 1.0.20250521-r0-ls81 introduced breaking changes — rolling back to 1.0.20210914-r4-ls80 resolved it for many.
-To avoid future breakage, consider pinning your WireGuard image tag explicitly in docker-compose.yaml, and monitor the [GitHub repo](https://github.com/linuxserver/docker-wireguard) for updates or changelogs.
+## Adding and Removing Clients
+1. Generate keys for the client:
+   ```bash
+   wg genkey | tee client.key | wg pubkey > client.pub
+   ```
+   The WireGuard apps can also generate the key pair for you.
+2. Add a `[Peer]` with the client's public key and the **next free address** to the server. Each client needs its own address and key pair; never share one config between two devices.
+3. Write the client config with that same address.
+4. To remove a client, delete its `[Peer]` from the server and delete its key files.
 
-**Logs**: Check container logs (docker logs <container_name>) for error messages related to iptables, interfaces, or peer connections.
+Keep a short list of which address belongs to which device. A config whose `Address` doesn't match the server's `AllowedIPs` for that key still **handshakes**, so it looks connected, but every packet is dropped. If a client "connects but nothing works", compare those two first.
+
+---
+
+## Running a Second Tunnel on the Same Windows PC
+A Windows PC that runs `wg-server` can also be a **client** of another WireGuard server, for example to keep a link open to a remote site. The WireGuard app normally lets only one tunnel be active at a time, so run the second one as its own service:
+```powershell
+& "C:\Program Files\WireGuard\wireguard.exe" /installtunnelservice "C:\path\to\Remote-Site.conf"
 ```
-✘ Wireguard Error manifest unknown
-Error response from daemon: manifest unknown
+Both run side by side. Make sure the client tunnel's `AllowedIPs` only covers the remote site's ranges (for example `10.20.0.0/24, 192.168.50.0/24`), never `0.0.0.0/0` or your home LAN, or it will steal the PC's own traffic. Remove it with:
+```powershell
+& "C:\Program Files\WireGuard\wireguard.exe" /uninstalltunnelservice Remote-Site
 ```
+See [[Remote Site VPN Setup Guide]].
 
-**Support**: Monitor the [GitHub repo](https://github.com/linuxserver/docker-wireguard) for updates or changelogs.
+---
+
+## Troubleshooting
+* **No handshake:** the port isn't forwarded, the DNS name points at an old IP, or the name is proxied (orange cloud) in Cloudflare. Check with `wg show`.
+* **Handshake but no traffic:** address mismatch between client and server (see above), or the NAT/firewall step was skipped.
+* **Works on Wi-Fi, stalls on mobile data:** lower `MTU` to `1280`.
+* **Can't reach LAN names, only IPs:** set `DNS` to your Pi-hole and include your local domain, for example `DNS = 192.168.1.5, lan`.
+* **Streaming stutters over the VPN:** use a split tunnel so the stream doesn't make a round trip through home.
+* **Docker image error `manifest unknown`:** the tag you pinned no longer exists; pick a current one from the linuxserver releases page.

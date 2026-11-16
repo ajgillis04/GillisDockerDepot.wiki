@@ -1,210 +1,248 @@
 # Docker Home Wiki
 
-## Introduction  
-Welcome to the **GillisDockerDepot Wiki**! This repository provides a modular, multi-server framework for deploying and managing Docker services across your infrastructure.
+## Introduction
+Welcome to the **GillisDockerDepot Wiki**. The repository is a modular, multi-server framework for running Docker services across several machines: a NAS, Windows desktops running Docker in WSL 2, a Linux workstation and a Raspberry Pi.
 
-Whether deploying on **Linux, QNAP, or Windows (WSL 2)**, this wiki provides environment setup instructions, repository structure details, and service configuration guides.
+This wiki covers the environment setup, how the repository is laid out, and a setup guide for each service. Guides for services that are no longer in the main stack are kept, because they may still help someone.
+
+> **About the examples:** addresses, domains and names in these guides are placeholders. `192.168.1.x` is a home LAN, `example.com` is your domain, and `server1`, `server2` and so on are your machines. Swap in your own values.
 
 ---
 
-## Navigation  
+## Navigation
 * [Repository Architecture](#repository-architecture)
-* [Docker Environment Setup](#docker-environment-setup)  
-* [Service Configuration Guides](#service-configuration-guides)  
-* [Essential Management Commands](#essential-management-commands)  
+* [How the Servers Fit Together](#how-the-servers-fit-together)
+* [Docker Environment Setup](#docker-environment-setup)
+* [Service Configuration Guides](#service-configuration-guides)
+* [Keeping Things Updated](#keeping-things-updated)
+* [Essential Management Commands](#essential-management-commands)
 
 ---
 
 ## Repository Architecture
 
-GillisDockerDepot uses a **modular template model** to cleanly organize active services across multiple hosts (`server1`, `server2`, etc.).
+GillisDockerDepot uses a **modular template model**. Each service has its own compose file, and each server's master compose file lists (`include:`) the services that run on it.
 
 ```
 GillisDockerDepot/
-├── appdata/                         # Application data storage
-├── compose/                         # Modular service definitions
-│   ├── server1/                     # Active services running on Server 1
-│   ├── server2/                     # Active services running on Server 2
-│   └── templates/                   # Base reference templates (e.g., chrome.yaml, frigate.yaml)
-├── scripts/                         # Shared app configs & setup examples (e.g., frigate_config_example.yml)
-├── secrets/                         # Sensitive file mounts and credentials
-├── shared/                          # Shared mounts across services
-├── wiki/                            # Wiki documentation & screenshots
-├── .env                             # Centralized port mapping, secrets, and path definitions
-└── docker-compose-server1.yaml      # Master stack compose file for Server 1
+├── appdata/                         # Application data (git-ignored)
+├── compose/
+│   ├── server1/ … server8/          # The services each server runs
+│   ├── templates/                   # Reference templates for every service
+│   ├── php/                         # Shared PHP settings mounted into PHP containers
+│   ├── nextcloud/                   # Extra Nextcloud config (HSTS header)
+│   └── chowdown-redirect/           # Small nginx config that redirects an old address
+├── scripts/                         # Helper scripts and example app configs
+├── secrets/                         # Passwords and keys as files (git-ignored)
+├── wiki/                            # Screenshots used by this wiki
+├── .env                             # Ports, paths and per-server values (git-ignored)
+├── .env.example                     # Every variable the compose files use, without values
+└── docker-compose-server1.yaml      # Master compose file for server 1 (one per server)
 ```
 
-### How to Deploy a New Service:
-1. Locate the target template in `compose/templates/` (e.g., `compose/templates/chrome.yaml`).
-2. Copy the template into your specific active server directory:
+### How to Deploy a New Service
+1. Find the template in `compose/templates/` (for example `compose/templates/chrome.yaml`).
+2. Copy it into the server's folder:
    ```bash
    cp compose/templates/chrome.yaml compose/server1/chrome.yaml
    ```
-3. Adjust environment variables, volume paths, or ports in `compose/server1/chrome.yaml` and `.env` as needed.
-4. Launch or update the service on that host:
+3. Adjust ports, paths and environment values in that file and in `.env`.
+4. Add it to the server's master file, under `include:`:
+   ```yaml
+   include:
+     - ${COMPOSE_DIR}/chrome.yaml
+   ```
+5. Start it:
    ```bash
    docker compose -p mediaserver -f docker-compose-server1.yaml up -d chrome
    ```
 
+To stop using a service, comment out its `include:` line rather than deleting the file, and remove the container with `docker rm -f <name>`.
+
 ---
 
-## Docker Environment Setup  
+## How the Servers Fit Together
 
-### [Linux Setup (Recommended)](#linux-setup)
+| Server | Role in this setup | Main services |
+|---|---|---|
+| server1 | Main NAS: media, files, home automation, websites | Plex, *arr apps, Nextcloud, Home Assistant, Frigate, Vaultwarden, Mealie, Pi-hole (primary), Cloudflare tunnel |
+| server2 | Windows desktop with an NVIDIA GPU (Docker in WSL 2) | Ollama, Open WebUI, ComfyUI, SearXNG, Tdarr node; also the home WireGuard VPN server |
+| server3 | Raspberry Pi | Pi-hole (secondary DNS), Nebula-Sync |
+| server4, server7 | Family members' servers | Media stacks similar to server1 |
+| server5 | Remote cabin PC | Its own VPN, Guacamole, Homepage, Cloudflare tunnel |
+| server6 | Laptop | Tdarr node |
+| server8 | Linux workstation | Second Ollama node, Speaches (voice), Tdarr node, Vaultwarden standby |
 
-1. Update package index and install Docker:
+Remote access goes through a [[Cloudflared Tunnel Setup]] protected by [[Cloudflare Access: Zero Trust]], with [[WireGuard Setup Guide]] as the private way in.
+
+[Back to Top](#navigation)
+
+---
+
+## Docker Environment Setup
+
+### Linux Setup (Recommended)
+1. Install Docker:
    ```bash
    sudo apt update
    sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
    ```
-
-2. Verify installation and user permissions:
+2. Check it works, and let your user run Docker without sudo:
    ```bash
    docker --version
-   sudo docker run hello-world
+   sudo usermod -aG docker $USER   # log out and back in afterwards
+   docker run hello-world
    ```
 
----
+### QNAP Setup
+1. **Install Container Station** from the App Center.
+2. **Copy the repository** to a share, for example `/share/Docker/GillisDockerDepot`, with your `.env`.
+3. **Run compose over SSH.** QNAP doesn't put Docker on the default path, so add it first:
+   ```bash
+   export PATH=$PATH:/share/CACHEDEV1_DATA/.qpkg/container-station/bin
+   docker compose -p mediaserver -f docker-compose-server1.yaml up -d
+   ```
 
-### [QNAP Setup](#qnap-setup)  
-
-1. **Install Container Station:** Open the QNAP App Center, search for **Container Station**, and complete installation.
-2. **Configure Master Stack:** Upload your `docker-compose-server1.yaml` and `.env` files to your designated repository directory.
-3. **Launch Stack:** Run your docker-compose stack via Container Station UI or SSH terminal.
-
----
-
-### [Windows Setup (WSL 2)](#windows-setup)  
-
-1. **Install WSL 2 & Ubuntu:**
-   Open PowerShell as Administrator:
+### Windows Setup (WSL 2)
+1. **Install WSL 2 and Ubuntu** (PowerShell as Administrator):
    ```powershell
    wsl --install
    wsl --set-default-version 2
    wsl --install -d Ubuntu
    ```
    ![Docker Setup Windows WSL](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/dockersetup_windows_wsl.png)
-
-2. **Install & Configure Docker Desktop:**
-   * Download and run the [Docker Desktop Installer](https://www.docker.com/products/docker-desktop).
-   * Open **Settings -> General** and enable **Use the WSL 2 based engine**.
-   * Open **Settings -> Resources -> WSL Integration** and enable integration for **Ubuntu**.
+2. **Install Docker Desktop**, enable **Use the WSL 2 based engine**, and turn on WSL integration for Ubuntu. Alternatively, install Docker Engine directly inside Ubuntu.
    ![WSL Integration](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/dockersetup_windows_WSL_Integration.png)
+3. **Keep heavy data inside WSL.** Folders on Windows drives (`/mnt/c`, `/mnt/d`) are slow from WSL. Put model files and databases in Docker volumes, which live on the WSL disk.
+4. **Ports from other machines:** WSL 2 has its own internal address, so other machines on your LAN can't reach its ports directly. A Windows port proxy (`netsh interface portproxy`) forwards them; the WSL address can change after a reboot, so update the rule when it does.
 
-[Back to Top](#navigation)  
+[Back to Top](#navigation)
 
 ---
 
-## Service Configuration Guides  
+## Service Configuration Guides
 
-### **Media, Libraries & Automation**  
-* [[Bazarr Setup Guide]]  
-* [[BookBounty Setup Guide]]  
-* [[Calibre Setup Guide]]  
-* [[Calibre-Web Setup Guide]]  
-* [[ErsatzTV Setup Guide]]  
-* [[Flixor Setup Guide]]
-* [[Kometa Setup Guide]]
-* [[Libation Setup Guide]]
-* [[Lidarr Setup Guide]]  
-* [[Lidify Setup Guide]]  
+### Media, Libraries & Automation
+* [[Bazarr Setup Guide]]
+* [[Lidarr Setup Guide]]
+* [[Lidify Setup Guide]]
 * [[Maintainerr Setup Guide]]
-* [[MusicBrainz Setup Guide]]  
-* [[Nextcloud Setup Guide]]  
-* [[Nextcloud AIO Setup Guide]]  
-* [[NZBHydra2 Setup Guide]]
-* [[Overseerr Setup Guide]]  
-* [[Photoprism Setup Guide]]  
-* [[Plex Media Server Setup Guide]]  
-* [[Picard Setup Guide]]  
+* [[MusicBrainz Setup Guide]]
+* [[Photoprism Setup Guide]]
+* [[Picard Setup Guide]]
+* [[Plex Media Server Setup Guide]]
 * [[Profilarr Setup Guide]]
-* [[Prowlarr Setup Guide]]  
-* [[Radarr Setup Guide]]  
-* [[Readarr Setup Guide]]
+* [[Prowlarr Setup Guide]]
+* [[Radarr Setup Guide]]
 * [[RetroAssembly Setup Guide]]
-* [[SABnzbd Setup Guide]]  
+* [[SABnzbd Setup Guide]]
 * [[Seerr Setup Guide]]
-* [[Sonarr Setup Guide]]  
+* [[Sonarr Setup Guide]]
 * [[Soulseek Setup Guide]]
-* [[SpotifyToPlex Setup Guide]]
-* [[Tautulli Setup Guide]]  
-* [[Tdarr Server Setup Guide]]  
-* [[Tdarr Node Setup Guide]]  
+* [[Spotify-to-Plex Setup Guide]]
+* [[Subgen Setup Guide]]
+* [[Tautulli Setup Guide]]
+* [[Tdarr Server Setup Guide]]
+* [[Tdarr Node Setup Guide]]
+* [[Gluetun and Transmission Setup Guide]]
 
-### **Networking, Access & Remote Tools**  
-* [[Chrome Setup Guide]]
-* [[Cloudflare Access: Zero Trust]]
-* [[Cloudflare DDNS Setup Guide]]  
-* [[Cloudflared Tunnel Setup]]
-* [[Guacamole Setup Guide]]  
-* [[Guacd Setup Guide]]  
-* [[Netdata Setup Guide]]
-* [[OAuth Setup Guide]]  
-* [[Pi-hole Setup Guide]]  
-* [[Portainer Setup Guide]]  
-* [[Syncthing Setup Guide]]
-* [[Tailscale Setup Guide]]
-* [[Unbound Setup Guide]]
-* [[Vaultwarden Setup Guide]]  
-* [[WireGuard Setup Guide]]  
-* [[Wizarr Setup Guide]]  
-
-### **Infrastructure, AI & Smart Home**  
-* [[Chowdown Setup Guide]]  
-* [[Dozzle Setup Guide]]  
+### Files, Home & Everyday Apps
+* [[Mealie Setup Guide]]
+* [[Nextcloud Setup Guide]]
+* [[Vaultwarden Setup Guide]]
+* [[Home Assistant Setup Guide]]
 * [[Frigate NVR Setup Guide]]
 * [[Govee2MQTT Setup Guide]]
-* [[Heimdall Setup Guide]]
-* [[Home Assistant Setup Guide]]
-* [[Homepage Setup Guide]]
-* [[MariaDB Setup Guide]]  
-* [[Matter Server Setup Guide]]
-* [[MineOS Setup Guide]]  
 * [[Mosquitto Setup Guide]]
-* [[MotionEye Setup Guide]]
+* [[Syncthing Setup Guide]]
+
+### Local AI
 * [[Ollama Setup Guide]]
 * [[OpenWebUI Setup Guide (WSL2 Docker)]]
-* [[Orbital Sync Setup Guide]]  
-* [[phpMyAdmin Setup Guide]]  
-* [[PHP-Apache Setup Guide]]  
-* [[Pinchflat Setup Guide]]  
-* [[Traefik Setup Guide]]  
-* [[Traefik-Certs-Dumper Setup Guide]]  
-* [[Transmission-OpenVPN Setup Guide]]  
-* [[Uptime Kuma Setup Guide]]
+* [[ComfyUI Setup Guide]]
+* [[SearXNG Setup Guide]]
+* [[Jupyter Sandbox Setup Guide]]
+* [[LLM Backup Setup Guide]]
+* [[Speaches Setup Guide]]
+
+### Networking, Access & Remote Tools
+* [[Chrome Setup Guide]]
+* [[Cloudflare Access: Zero Trust]]
+* [[Cloudflare DDNS Setup Guide]]
+* [[Cloudflared Tunnel Setup]]
+* [[Guacamole Setup Guide]]
+* [[Guacd Setup Guide]]
+* [[Homepage]]
+* [[Nebula Sync Setup Guide]]
+* [[Pi-hole Setup Guide]]
+* [[Portainer Setup Guide]]
+* [[Remote Site VPN Setup Guide]]
+* [[WireGuard Setup Guide]]
+
+### Infrastructure & Maintenance
+* [[MariaDB Setup Guide]]
+* [[PHP-Apache Setup Guide]]
+* [[phpMyAdmin Setup Guide]]
 * [[Watchtower Setup Guide]]
 
-[Back to Top](#navigation)  
+### Other Guides (not in the current stack, kept for reference)
+* [[BookBounty Setup Guide]]
+* [[Calibre Setup Guide]]
+* [[Calibre-Web Setup Guide]]
+* [[Chowdown Setup Guide]] (replaced here by Mealie)
+* [[Dozzle Setup Guide]]
+* [[ErsatzTV Setup Guide]]
+* [[Heimdall Setup Guide]]
+* [[MineOS Setup Guide]]
+* [[Nextcloud AIO Setup Guide]] (replaced here by the regular Nextcloud setup)
+* [[OAuth Setup Guide]]
+* [[Orbital Sync Setup Guide]] (replaced here by Nebula-Sync)
+* [[Overseerr Setup Guide]] (replaced here by Seerr)
+* [[Pinchflat Setup Guide]]
+* [[Readarr Setup Guide]] (Readarr itself has been retired upstream)
+* [[Traefik Setup Guide]]
+* [[Traefik-Certs-Dumper Setup Guide]]
+* [[Transmission-OpenVPN Setup Guide]] (replaced here by Gluetun + Transmission)
+* [[Wizarr Setup Guide]]
+
+There are also compose templates without a guide yet: Flixor, Kometa, Libation, Matter Server, MotionEye, Netdata, NZBHydra2, Tailscale, Unbound and Uptime Kuma. See `compose/templates/`.
+
+[Back to Top](#navigation)
 
 ---
 
-## Essential Management Commands  
+## Keeping Things Updated
 
-Use these standardized project commands from your host terminal:
+* **[[Watchtower Setup Guide]]** updates most containers once a month (06:00 on the 1st). Each container opts in or out with the label `com.centurylinklabs.watchtower.enable`.
+* Some containers are deliberately **pinned** to a version and updated by hand: databases (MySQL, MariaDB), Gluetun and the apps sharing its network, Nextcloud's major versions, and anything whose upgrade needs a migration step. Their compose files say why.
+* Pull the repository on each server after changes: `git pull --ff-only`. Compose only recreates a container when its own configuration changed.
 
-* **Validate Compose Configuration:**
+[Back to Top](#navigation)
+
+---
+
+## Essential Management Commands
+
+* **Check the compose files are valid:**
   ```bash
-  docker compose -p mediaserver -f docker-compose-server1.yaml config
+  docker compose -p mediaserver -f docker-compose-server1.yaml config -q
   ```
-
-* **Start / Update Specific Service:**
+* **Start or update one service (and nothing else):**
   ```bash
-  docker compose -p mediaserver -f docker-compose-server1.yaml up -d <service_name>
+  docker compose -p mediaserver -f docker-compose-server1.yaml up -d --no-deps <service_name>
   ```
-
-* **Force Recreate Container:**
+* **Force recreate a container:**
   ```bash
-  docker compose -p mediaserver -f docker-compose-server1.yaml up -d --force-recreate <service_name>
+  docker compose -p mediaserver -f docker-compose-server1.yaml up -d --force-recreate --no-deps <service_name>
   ```
-
-* **View Live Container Logs:**
+* **Follow a container's logs:**
   ```bash
-  docker compose -p mediaserver -f docker-compose-server1.yaml logs -f <service_name>
+  docker logs -f <container_name>
   ```
-
-* **Prune Unused Images & Volumes:**
+* **See what would change before an `up`:** compare a running container's `com.docker.compose.config-hash` label with `docker compose ... config --hash="*"`.
+* **Remove unused images** (careful: `--volumes` also deletes unused volumes):
   ```bash
-  docker system prune -a --volumes
+  docker image prune -a
   ```
 
 [Back to Top](#navigation)

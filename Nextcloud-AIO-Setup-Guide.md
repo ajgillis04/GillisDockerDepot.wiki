@@ -1,5 +1,7 @@
 # Nextcloud AIO Setup Guide
 
+> **Note:** this repository now runs the regular Nextcloud image with MariaDB; see [[Nextcloud Setup Guide]]. This guide is kept for reference.
+
 ## Introduction
 Nextcloud AIO (All-In-One) provides a convenient way to deploy and maintain a full Nextcloud installation, including all necessary services, in a single Docker container.
 

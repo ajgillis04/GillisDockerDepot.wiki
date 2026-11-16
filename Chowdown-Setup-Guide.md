@@ -1,5 +1,7 @@
 # Chowdown Setup Guide
 
+> **Note:** this repository now uses [[Mealie Setup Guide]] for recipes, with a small redirect so the old Chowdown address still works. This guide is kept for anyone running Chowdown.
+
 ## Introduction
 Chowdown is a self-hosted recipe manager that helps you store, organize, and access your favorite recipes.
 

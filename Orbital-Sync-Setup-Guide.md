@@ -1,5 +1,7 @@
 # Orbital Sync Setup Guide
 
+> **Note:** Orbital Sync targets Pi-hole v5. For Pi-hole v6 this repository uses [[Nebula Sync Setup Guide]]. This guide is kept for reference.
+
 ## Introduction
 Orbital Sync is a tool designed to sync files and data between multiple servers, ensuring that your data is consistent and up-to-date across all locations.
 

@@ -142,6 +142,11 @@ module.exports.plugin = plugin;
 
 ![Tdarr flow](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/tdarr_flow.png)
 
+### Subtitles: What the Flow Keeps
+The `Migz4CleanSubs` step removes subtitle tracks in languages you don't list and keeps the rest. With it set to English, files keep both the full English track and any **forced** English track, the one that only covers foreign-language scenes. That's exactly what Plex's "Only forced subtitles" setting and Bazarr's forced profile rely on, so don't strip English tracks.
+
+`S_TEXT/WEBVTT` subtitle tracks (common in some web releases) can't be read by every ffmpeg build and fail with `Subtitle codec 0 is not supported`. The `convertWebVttToSrt` step converts them first.
+
 ## Libraries
 Add all media you wish for Tdarr to monitor and convert. Along the top, select "Libraries", and then "Library +".
 

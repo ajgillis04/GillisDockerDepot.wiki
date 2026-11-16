@@ -1,5 +1,7 @@
 # BookBounty Setup Guide
 
+> **Note:** BookBounty depends on Readarr, which has been retired upstream. This guide is kept for reference.
+
 ## Introduction
 BookBounty is a self-hosted book management and search application that helps you organize and search for books in your collection.
 

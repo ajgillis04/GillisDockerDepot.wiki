@@ -217,6 +217,18 @@ Setting up a download client allows Prowlarr, or Sabnzbd to automatically send r
 4. Configure the monitoring options (e.g., quality, folders).
 5. Click `Save`.
 
+### Adopting Existing Movie Folders
+Movies copied into your root folders by hand (or from before Radarr) aren't tracked: Radarr won't upgrade them, and tools like Maintainerr and Bazarr can't see them. **Movies → Library Import** lists these "unmapped" folders for one root folder at a time. For hundreds of folders, the API is faster:
+1. `GET /api/v3/rootfolder` lists each root folder's `unmappedFolders`.
+2. For each folder, `GET /api/v3/movie/lookup?term=<title year>` and accept only an **exact title** match with the year within one year. Folder names are often a year off, but loose title matching pairs folders with the wrong movie (for example "Joe" with "G.I. Joe").
+3. Skip folders with no video file in them; adding one would make Radarr download the movie again.
+4. `POST /api/v3/movie` with the folder as `path`, `addOptions.searchForMovie: false`, and your quality profile. Radarr scans the folder and finds the file.
+
+Check for **duplicates** first: the same movie in two folders (for example `Ben Hur (2016)` and `Ben-Hur (2016)`). Keep the better copy by resolution first (1080p over 720p), then by size.
+
+### Import List Exclusions
+**Settings → Import Lists → List Exclusions** stops import lists from adding a movie again. If a genre keeps coming in (for example horror from a popular-movies list), filter it in the list's own settings (TMDb lists have **Exclude genres**) rather than piling up exclusions, which can also block later requests made through Seerr.
+
 ### Notes
 - Ensure all paths and environment variables are updated in the `.env` file.
 - Regularly backup your `config` directory to save your settings.

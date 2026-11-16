@@ -44,7 +44,7 @@ services:
   maintainerr:
     container_name: maintainerr.${HOST_NAME}
     hostname: maintainerr.${HOST_NAME}.lan
-    image: ghcr.io/jorenn92/maintainerr:latest
+    image: ghcr.io/maintainerr/maintainerr:latest  # moved from ghcr.io/jorenn92 in 2025
     environment:
       PUID: ${PUID}
       PGID: ${PGID}
@@ -140,6 +140,15 @@ Maintainerr supports direct integration with your media stack. Ensure all servic
 ---
 
 ## Step 5: Rule & Tag Configuration
+
+> **Lessons learned (2026):**
+> * **Image moved:** Maintainerr now publishes to `ghcr.io/maintainerr/maintainerr`. The old `ghcr.io/jorenn92/maintainerr` stopped getting updates.
+> * **Pick "Delete" as the Radarr/Sonarr action.** "Unmonitor and delete files" leaves the movie listed in Radarr (and an empty folder on disk) forever. "Delete" removes it from Radarr/Sonarr, and they remove the folder too, so no leftovers build up.
+> * **Think twice about "Add to list exclusions".** Exclusions stop import lists from adding the title again, but they also get in the way when someone requests it later through Seerr. This repository leaves them off.
+> * **Protect anything tagged `save`** in every rule section, including list-import clean-up rules, with "Tags does not contain `save`". Tag your keepers (classics, family favourites) in Radarr/Sonarr.
+> * **Use Radarr's "Date added" for list imports.** Movies added by import lists were never requested in Seerr, so a rule based on the Seerr request date never matches them.
+> * **Folders Radarr doesn't know about are invisible to Maintainerr.** If the log shows many `Could not find Movie with TMDb id` warnings, see "Adopting existing movie folders" in [[Radarr Setup Guide]].
+
 
 Navigate to **Rules** in the left menu.
 

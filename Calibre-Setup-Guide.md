@@ -1,5 +1,7 @@
 # Calibre Setup Guide
 
+> **Note:** Calibre is no longer part of this repository's main stack. This guide is kept for reference.
+
 ## Introduction
 Calibre is an eBook management application that allows you to organize, convert, and transfer your eBooks across various devices.
 
