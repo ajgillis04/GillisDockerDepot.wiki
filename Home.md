@@ -167,7 +167,6 @@ Remote access goes through a [[Cloudflared Tunnel Setup]] protected by [[Cloudfl
 * [[Speaches Setup Guide]]
 
 ### Networking, Access & Remote Tools
-* [[API Relay Setup Guide]]
 * [[Chrome Setup Guide]]
 * [[Cloudflare Access: Zero Trust]]
 * [[Cloudflare DDNS Setup Guide]]
