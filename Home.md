@@ -167,6 +167,7 @@ Remote access goes through a [[Cloudflared Tunnel Setup]] protected by [[Cloudfl
 * [[Speaches Setup Guide]]
 
 ### Networking, Access & Remote Tools
+* [[API Relay Setup Guide]]
 * [[Chrome Setup Guide]]
 * [[Cloudflare Access: Zero Trust]]
 * [[Cloudflare DDNS Setup Guide]]
@@ -184,6 +185,7 @@ Remote access goes through a [[Cloudflared Tunnel Setup]] protected by [[Cloudfl
 * [[MariaDB Setup Guide]]
 * [[PHP-Apache Setup Guide]]
 * [[phpMyAdmin Setup Guide]]
+* [[Repo Updater Setup Guide]]
 * [[Watchtower Setup Guide]]
 
 ### Other Guides (not in the current stack, kept for reference)
@@ -212,9 +214,10 @@ Remote access goes through a [[Cloudflared Tunnel Setup]] protected by [[Cloudfl
 
 ## Keeping Things Updated
 
-* **[[Watchtower Setup Guide]]** updates most containers once a month (06:00 on the 1st). Each container opts in or out with the label `com.centurylinklabs.watchtower.enable`.
+* **Images:** [[Watchtower Setup Guide]] updates most containers once a month (06:00 on the 1st). Each container opts in or out with the label `com.centurylinklabs.watchtower.enable`.
+* **Compose changes:** [[Repo Updater Setup Guide]] runs on every server that receives changes. On the 1st of the month (09:00) it pulls the repository, works out which containers the new commits change, and emails a list with an **Upgrade** button. Its page also has **Pull from GitHub now**, so you don't have to wait after pushing a change. Only the changed containers are recreated, and the ones that could lock you out (the tunnel, Guacamole) are left for you to do by hand.
 * Some containers are deliberately **pinned** to a version and updated by hand: databases (MySQL, MariaDB), Gluetun and the apps sharing its network, Nextcloud's major versions, and anything whose upgrade needs a migration step. Their compose files say why.
-* Pull the repository on each server after changes: `git pull --ff-only`. Compose only recreates a container when its own configuration changed.
+* Make changes on your desktop, push them, and let the servers pull. Don't edit tracked files on a server; the next pull would refuse to run.
 
 [Back to Top](#navigation)
 
@@ -238,7 +241,7 @@ Remote access goes through a [[Cloudflared Tunnel Setup]] protected by [[Cloudfl
   ```bash
   docker logs -f <container_name>
   ```
-* **See what would change before an `up`:** compare a running container's `com.docker.compose.config-hash` label with `docker compose ... config --hash="*"`.
+* **See what would change before an `up`:** compare a running container's `com.docker.compose.config-hash` label with `docker compose ... config --hash="*"`. Treat it as a hint only: containers that Watchtower has updated can show as different, and `up` may then recreate them. Pass `up` only the services you mean to change.
 * **Remove unused images** (careful: `--volumes` also deletes unused volumes):
   ```bash
   docker image prune -a
