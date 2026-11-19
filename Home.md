@@ -124,6 +124,7 @@ Remote access goes through a [[Cloudflared Tunnel Setup]] protected by [[Cloudfl
 
 ### Media, Libraries & Automation
 * [[Bazarr Setup Guide]]
+* [[Cleanuparr Setup Guide]]
 * [[Kometa Setup Guide]]
 * [[Lidarr Setup Guide]]
 * [[Lidify Setup Guide]]

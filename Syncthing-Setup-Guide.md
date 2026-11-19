@@ -104,3 +104,36 @@ docker logs -f syncthing.${HOST_NAME}
 ```
 
 * The interface will show a status indicator at the top if the local discovery port is blocked.
+---
+
+## Step 5: Using It as an Offsite Backup
+
+This setup pairs two NAS boxes at different sites, and each one keeps the other's backup:
+
+* **Sender side:** the weekly container backup script writes to `/share/Backups/<this-server>/...`, which Syncthing shares as a **Send Only** folder.
+* **Receiver side:** the other NAS accepts it as a **Receive Only** folder under `/share/Backups/<other-server>/...` (the `/data/Backups` mount).
+* Keep a local copy too (for example a USB drive) as the first thing you restore from. The Syncthing copy is the offsite one.
+
+Check both ends now and then. The folder state should be **Up to Date** on both, and the receiver's **Local Additions** / **Locally Changed Items** count should be 0.
+
+---
+
+## Step 6: Fixing a Broken or Incomplete Copy
+
+### Folder shows "folder marker missing"
+Syncthing puts an empty `.stfolder` folder at the root of every shared folder. If it's missing (for example after the folder was moved, restored or cleaned), Syncthing stops the folder on purpose, so it can't mistake an unmounted disk for "everything deleted". If the path is correct and the disk is mounted, recreate the marker:
+
+```bash
+mkdir /share/Backups/<other-server>/<folder>/.stfolder
+```
+
+Then click **Rescan** on the folder. The error clears and it catches up.
+
+### Receive Only folder is "Up to Date" but files are missing
+On a Receive Only folder, any file that differs from the sender counts as a local change, and that includes files that were deleted, or never arrived because of an older backup method. Syncthing doesn't fetch those again on its own. The folder can say **Up to Date** with "need 0" while thousands of files are missing.
+
+1. Open the folder on the receiver and check **Locally Changed Items**. Any number above 0 means the copy doesn't match the sender.
+2. If the sender is the correct copy, click **Revert Local Changes**. Syncthing deletes the receiver's own additions and downloads everything that's missing.
+3. Expect a long resync if a lot is missing; the folder shows progress until it's Up to Date again.
+
+> ⚠️ **Revert Local Changes deletes files that only exist on the receiver.** Make sure the sender really is the copy you want before you click it.
