@@ -108,13 +108,13 @@ The Queue Cleaner adds a **strike** each run a download has a problem, and remov
 | Stall rule (no progress) | 18 strikes, reset on progress | 3 hours |
 | Slow rule (under 20 KB/s) | 36 strikes, reset on progress | 6 hours |
 | Downloading metadata | 6 strikes | 1 hour |
-| Failed import | 5 strikes, pattern mode **Exclude** with no patterns (= all) | 50 minutes |
+| Failed import | 5 strikes, pattern mode **Exclude**, pattern `Automatic import is not possible` | 50 minutes |
 | Errored | 3 strikes | 30 minutes |
 | Private torrents | ignored | |
 
 Notes:
 * **Don't make the stall and slow rules tight.** Torrents with only a few seeds are often slow, not dead. A 3-hour stall limit removes the hopeless ones without hurting slow ones.
-* **Failed import with Include and an empty pattern list is rejected.** Use Exclude with no patterns to act on every failed import.
+* **Failed import with Include and an empty pattern list is rejected.** Use Exclude, which acts on every failed import except the patterns you list. Exclude `Automatic import is not possible`: those downloads finished but Sonarr couldn't match the title to a show, so they only need a manual import (Activity → Queue → Manual Import). Deleting them makes Sonarr grab another release with the same naming problem, again and again.
 * **Leave proactive search (Seeker) off** unless you want Cleanuparr searching for missing items on its own; it adds load on your indexers. The replacement search after a removal is separate and stays on.
 * **Seeding cleanup** isn't needed if Transmission already stops seeding at a ratio limit.
 
