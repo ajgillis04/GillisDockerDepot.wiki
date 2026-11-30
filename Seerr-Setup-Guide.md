@@ -141,7 +141,7 @@ Before running the Seerr wizard, ensure these backend containers are operational
 2. Enable **Default Server**.
 3. Fill in Hostname, Port (`8989`), and API Key, then click **Test**.
 4. Choose your default **Quality Profile** and **Root Folder**.
-5. Set up optional Anime profiles or root paths if applicable.
+5. Set the anime options: **Anime Series Type** `Anime`, **Anime Quality Profile** `Anime`, and **Anime Root Folder** (your anime folder). Seerr spots anime from TMDB's `anime` keyword, so anime requests get these settings automatically. See [Sonarr Setup Guide, Step 12](Sonarr-Setup-Guide#step-12-anime-in-english-subbed-now-dub-later) for the English-dub setup.
 6. Enable **Scan** and click **Add Server**.
 
 ![Seerr Sonarr Configuration](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/overseer_sonarr.png)

@@ -85,8 +85,8 @@ sudo chmod -R 770 /path/to/your/Downloads
 
 ![Sonarr qaulity](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_quality.png)
 
-### Step 6: Customer Formats
-1. I leave this defaults
+### Step 6: Custom Formats
+1. I leave these mostly at defaults. For anime that should switch to the English dub when it comes out, see [Step 12](#step-12-anime-in-english-subbed-now-dub-later).
 
 ### Step 7: Indexers
 1. Go to the `Settings` tab.  
@@ -199,6 +199,68 @@ Usenet
 ![Sonarr Connections](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_connections.png)
 ![Sonarr Connections1](https://raw.githubusercontent.com/ajgillis04/GillisDockerDepot/main/wiki/sonarr_connections1.png)
 
+### Step 12: Anime in English (Subbed Now, Dub Later)
+Many anime shows come out in Japanese first, and the English dub follows weeks later. This setup downloads the subbed episode right away, then **replaces it automatically with the English or dual-audio release** when it appears. People who watch with subtitles can start right away, and everyone else waits for the dub without anyone doing anything by hand.
+
+#### How it works
+Sonarr can't see a file's audio tracks before it downloads it, so it decides from the release name and the language the indexer reports. We add a custom format that marks releases with **no sign of English audio**, then give it a big negative score in the Anime profile. Japanese-only releases are still allowed, but any English or dual-audio release scores higher, so Sonarr treats it as an upgrade.
+
+> **⚠️ Hint:** Sonarr's parser reads many dual-audio names (for example `CR WEB-DL DUAL`) as Japanese only. That is why the custom format checks the **release title** as well as the language. A language check on its own will reject real dubs.
+
+#### 12.1 Create the "No English Audio" custom format
+1. Go to `Settings` → `Custom Formats` and click `+`.
+2. **Name:** `No English Audio`
+3. Add a condition of type **Language**:
+   - **Name:** `English`
+   - **Language:** `English`
+   - **Negate:** ✅ Checked
+   - **Required:** ✅ Checked
+4. Add a condition of type **Release Title**:
+   - **Name:** `No English/Dual tag in title`
+   - **Negate:** ✅ Checked
+   - **Required:** ✅ Checked
+   - **Regular Expression:**
+     ```
+     \b(dual([ ._-]?audio)?|multi([ ._-]?audio)?(?!ple|[ ._-]?sub)|eng(lish)?([ ._-]?dub(bed)?)?|dub(bed)?|(JA|ZH)\+EN|EN\+(JA|ZH))\b
+     ```
+5. `Save`.
+
+The format matches only when **both** conditions are true: the release has no English language and its title has no DUAL, Dual Audio, MULTi, Multi-Audio, ENG, English, Dub or JA+EN tag. Tags like `Multi-Sub` or `Multiple Subtitle` mean subtitles only, so they still count as "no English".
+
+#### 12.2 Score it in the Anime profile
+1. Go to `Settings` → `Profiles` and open your **Anime** quality profile.
+2. Make sure **Upgrades Allowed** is checked.
+3. Set these custom format scores:
+
+| Custom Format | Score | Why |
+|---|---|---|
+| `No English Audio` | `-5000` | Japanese-only releases always lose to an English one |
+| `Dubs Only` (if you have it) | `0` | Don't block English-only dub releases |
+| `Anime Raws`, `Anime LQ Groups`, `AV1` | `-10000` | Still rejected outright |
+
+4. Set **Minimum Custom Format Score** to `-6000`. Japanese releases (about -4600 to -5000) are still accepted, while anything scored -10000 stays rejected.
+5. Leave **Upgrade Until Custom Format Score** where it is. A Japanese file never reaches it, so Sonarr keeps looking for the dub.
+6. `Save`.
+
+> **⚠️ Hint:** Want a show to wait for the dub and never download the Japanese version? Copy the profile, set `No English Audio` to `-999999` in the copy, and assign that profile to the show.
+
+#### 12.3 Make sure anime is set up as anime
+Anime series should have **Series Type** `Anime`. Sonarr then uses absolute episode numbers to search and to name files (see the Anime Episode Format in Step 4).
+
+- **Requests through Seerr:** in Seerr, go to `Settings` → `Services` → your Sonarr server and set the **Anime Series Type**, **Anime Quality Profile** (`Anime`) and **Anime Root Folder**. Seerr spots anime from TMDB's `anime` keyword and applies these settings by itself, so nobody has to remember. See the [Seerr Setup Guide](Seerr-Setup-Guide).
+- **Shows added directly in Sonarr, or too new for TMDB to have tagged:** fix them by hand. Edit the series, set **Series Type** to `Anime`, **Quality Profile** to `Anime`, and move it to your anime root folder (Sonarr asks whether to move the files; say yes). A good test for "is this anime" is the `Anime` genre on the series page or TMDB's `anime` keyword. Live-action Japanese shows don't have either.
+
+#### 12.4 Upgrading the episodes you already have
+New dubs are picked up through RSS as they're released. For older Japanese-only episodes:
+1. Go to `Wanted` → `Cutoff Unmet`, filter to the show, and search the episodes you want.
+2. Or open the show and search one season at a time.
+
+> **⚠️ Hint: Sonarr runs only 3 tasks at once.** If you queue many large searches together, they fill all 3 slots, and the jobs that import finished downloads and check RSS wait behind them. Downloads then sit in SABnzbd or Transmission without being imported. Search **one show at a time**, and wait for it to finish before starting the next. Avoid a whole-series search on long shows (One Piece, Bleach) because it also grabs every **missing** monitored episode.
+
+#### 12.5 Checking it works
+- `Interactive Search` on an episode shows each release's custom format score. Japanese-only releases should show `No English Audio` and a score around -5000; dual-audio releases should score 0 or higher.
+- After import, the file name ends with the audio languages (from `{MediaInfo AudioLanguages}` in Step 4), for example `[JA+EN]`.
+
 ### Notes
 - Ensure all paths and environment variables are updated in the `.env` file.
 - Regularly backup your `config` directory to save your settings.
@@ -206,4 +268,5 @@ Usenet
 ### Troubleshooting
 - **Common Issues**: List common issues and solutions.
 - **Logs**: Check Sonarr logs for error messages.
+- **Downloads finished but not imported**: too many searches are probably running at once. Sonarr runs only 3 tasks at a time, so see the hint in [Step 12.4](#124-upgrading-the-episodes-you-already-have).
 - **Support**: Link to the Sonarr community and support resources.
