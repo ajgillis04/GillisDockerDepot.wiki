@@ -67,13 +67,13 @@ Each machine has a job that suits its hardware: the NAS holds the data and runs 
 
 | Server | Hardware | Role | Main services |
 |---|---|---|---|
-| [[Server 1 NAS\|server1]] | QNAP TVS-682, i7-7700, 32 GB, ~49 TB | Main server: media, files, home automation, websites | Plex, *arr apps, Nextcloud, Home Assistant, Frigate, Vaultwarden, Mealie, Pi-hole (primary), Cloudflare tunnel |
-| [[Server 2 AI Desktop\|server2]] | Windows 11, i7-11700K, 32 GB, RTX 3060 12 GB | Main AI and GPU machine | Ollama, llama.cpp, Open WebUI, ComfyUI, SearXNG, Kometa, Tdarr node; also the home WireGuard VPN server |
-| [[Server 3 Raspberry Pi\|server3]] | Raspberry Pi 4, 4 GB | Backup DNS | Pi-hole (secondary DNS), Nebula-Sync |
+| [server1](Server-1-NAS) | QNAP TVS-682, i7-7700, 32 GB, ~49 TB | Main server: media, files, home automation, websites | Plex, *arr apps, Nextcloud, Home Assistant, Frigate, Vaultwarden, Mealie, Pi-hole (primary), Cloudflare tunnel |
+| [server2](Server-2-AI-Desktop) | Windows 11, i7-11700K, 32 GB, RTX 3060 12 GB | Main AI and GPU machine | Ollama, llama.cpp, Open WebUI, ComfyUI, SearXNG, Kometa, Tdarr node; also the home WireGuard VPN server |
+| [server3](Server-3-Raspberry-Pi) | Raspberry Pi 4, 4 GB | Backup DNS | Pi-hole (secondary DNS), Nebula-Sync |
 | server4, server7 | | Family members' servers | Media stacks similar to server1 |
-| [[Server 5 Cottage PC\|server5]] | Lenovo ThinkCentre M93p, i5-4570T, 8 GB | Runs the cottage network | Its own VPN, Pi-hole (DNS and DHCP), Guacamole, Homepage, Cloudflare tunnel |
-| [[Server 6 Laptop\|server6]] | Windows laptop | Spare transcoding | Tdarr node |
-| [[Server 8 Linux Workstation\|server8]] | Ubuntu 26.04, i7-3770K, 32 GB, GTX 1650 4 GB | Helper for server2, second copy of critical data | Second Ollama node, Speaches (voice), Tdarr node, Vaultwarden standby |
+| [server5](Server-5-Cottage-PC) | Lenovo ThinkCentre M93p, i5-4570T, 8 GB | Runs the cottage network | Its own VPN, Pi-hole (DNS and DHCP), Guacamole, Homepage, Cloudflare tunnel |
+| [server6](Server-6-Laptop) | Windows laptop | Spare transcoding | Tdarr node |
+| [server8](Server-8-Linux-Workstation) | Ubuntu 26.04, i7-3770K, 32 GB, GTX 1650 4 GB | Helper for server2, second copy of critical data | Second Ollama node, Speaches (voice), Tdarr node, Vaultwarden standby |
 
 Remote access goes through a [[Cloudflared Tunnel Setup]] protected by [[Cloudflare Access: Zero Trust]], with [[WireGuard Setup Guide]] as the private way in.
 
