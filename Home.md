@@ -71,7 +71,7 @@ Each machine has a job that suits its hardware: the NAS holds the data and runs 
 | [[Server 2 AI Desktop\|server2]] | Windows 11, i7-11700K, 32 GB, RTX 3060 12 GB | Main AI and GPU machine | Ollama, llama.cpp, Open WebUI, ComfyUI, SearXNG, Kometa, Tdarr node; also the home WireGuard VPN server |
 | [[Server 3 Raspberry Pi\|server3]] | Raspberry Pi 4, 4 GB | Backup DNS | Pi-hole (secondary DNS), Nebula-Sync |
 | server4, server7 | | Family members' servers | Media stacks similar to server1 |
-| [[Server 5 Cottage PC\|server5]] | Small Ubuntu PC | Runs the cottage network | Its own VPN, Pi-hole (DNS and DHCP), Guacamole, Homepage, Cloudflare tunnel |
+| [[Server 5 Cottage PC\|server5]] | Lenovo ThinkCentre M93p, i5-4570T, 8 GB | Runs the cottage network | Its own VPN, Pi-hole (DNS and DHCP), Guacamole, Homepage, Cloudflare tunnel |
 | [[Server 6 Laptop\|server6]] | Windows laptop | Spare transcoding | Tdarr node |
 | [[Server 8 Linux Workstation\|server8]] | Ubuntu 26.04, i7-3770K, 32 GB, GTX 1650 4 GB | Helper for server2, second copy of critical data | Second Ollama node, Speaches (voice), Tdarr node, Vaultwarden standby |
 
