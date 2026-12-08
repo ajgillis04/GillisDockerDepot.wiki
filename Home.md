@@ -11,7 +11,7 @@ This wiki covers the environment setup, how the repository is laid out, and a se
 
 ## Navigation
 * [Repository Architecture](#repository-architecture)
-* [How the Servers Fit Together](#how-the-servers-fit-together)
+* [How the Servers Fit Together](#how-the-servers-fit-together) (and [[Network Layout]])
 * [Docker Environment Setup](#docker-environment-setup)
 * [Service Configuration Guides](#service-configuration-guides)
 * [Keeping Things Updated](#keeping-things-updated)
@@ -63,15 +63,17 @@ To stop using a service, comment out its `include:` line rather than deleting th
 
 ## How the Servers Fit Together
 
-| Server | Role in this setup | Main services |
-|---|---|---|
-| server1 | Main NAS: media, files, home automation, websites | Plex, *arr apps, Nextcloud, Home Assistant, Frigate, Vaultwarden, Mealie, Pi-hole (primary), Cloudflare tunnel |
-| server2 | Windows desktop with an NVIDIA GPU (Docker in WSL 2) | Ollama, Open WebUI, ComfyUI, SearXNG, Kometa, Tdarr node; also the home WireGuard VPN server |
-| server3 | Raspberry Pi | Pi-hole (secondary DNS), Nebula-Sync |
-| server4, server7 | Family members' servers | Media stacks similar to server1 |
-| server5 | Remote cabin PC | Its own VPN, Guacamole, Homepage, Cloudflare tunnel |
-| server6 | Laptop | Tdarr node |
-| server8 | Linux workstation | Second Ollama node, Speaches (voice), Tdarr node, Vaultwarden standby |
+Each machine has a job that suits its hardware: the NAS holds the data and runs everything that must always be up, the GPU desktops do the heavy or optional work, and small devices cover DNS and the cottage. Click a server for its hardware and why it runs what it does. How they're connected is on [[Network Layout]].
+
+| Server | Hardware | Role | Main services |
+|---|---|---|---|
+| [[Server 1 NAS\|server1]] | QNAP TVS-682, i7-7700, 32 GB, ~49 TB | Main server: media, files, home automation, websites | Plex, *arr apps, Nextcloud, Home Assistant, Frigate, Vaultwarden, Mealie, Pi-hole (primary), Cloudflare tunnel |
+| [[Server 2 AI Desktop\|server2]] | Windows 11, i7-11700K, 32 GB, RTX 3060 12 GB | Main AI and GPU machine | Ollama, llama.cpp, Open WebUI, ComfyUI, SearXNG, Kometa, Tdarr node; also the home WireGuard VPN server |
+| [[Server 3 Raspberry Pi\|server3]] | Raspberry Pi 4, 4 GB | Backup DNS | Pi-hole (secondary DNS), Nebula-Sync |
+| server4, server7 | | Family members' servers | Media stacks similar to server1 |
+| [[Server 5 Cottage PC\|server5]] | Small Ubuntu PC | Runs the cottage network | Its own VPN, Pi-hole (DNS and DHCP), Guacamole, Homepage, Cloudflare tunnel |
+| [[Server 6 Laptop\|server6]] | Windows laptop | Spare transcoding | Tdarr node |
+| [[Server 8 Linux Workstation\|server8]] | Ubuntu 26.04, i7-3770K, 32 GB, GTX 1650 4 GB | Helper for server2, second copy of critical data | Second Ollama node, Speaches (voice), Tdarr node, Vaultwarden standby |
 
 Remote access goes through a [[Cloudflared Tunnel Setup]] protected by [[Cloudflare Access: Zero Trust]], with [[WireGuard Setup Guide]] as the private way in.
 
