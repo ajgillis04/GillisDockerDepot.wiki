@@ -1,7 +1,7 @@
 # LLM Backup Setup Guide
 
 ## Introduction
-A tiny container that copies [[OpenWebUI Setup Guide (WSL2 Docker)]]'s chats, settings and uploads every night, from the Docker volume where Open WebUI keeps them to a folder on another drive.
+A tiny container that copies [[OpenWebUI Setup Guide (WSL2 Docker)|OpenWebUI-Setup-Guide-(WSL2---Docker)]]'s chats, settings and uploads every night, from the Docker volume where Open WebUI keeps them to a folder on another drive.
 
 Open WebUI's data lives in a Docker volume for speed. On Windows/WSL 2 that volume is inside WSL's virtual disk, which an ordinary file backup of your Windows drives doesn't see. This puts a copy somewhere your normal backups do.
 

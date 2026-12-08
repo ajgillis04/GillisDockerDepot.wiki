@@ -5,7 +5,7 @@
 * **Speech to text** (faster-whisper): `POST /v1/audio/transcriptions`
 * **Text to speech** (Kokoro): `POST /v1/audio/speech`
 
-Here it gives [[OpenWebUI Setup Guide (WSL2 Docker)]] voice input and spoken replies, and it's [[Mealie Setup Guide]]'s audio provider for importing recipes from videos. It runs fine on a modest second machine's CPU.
+Here it gives [[OpenWebUI Setup Guide (WSL2 Docker)|OpenWebUI-Setup-Guide-(WSL2---Docker)]] voice input and spoken replies, and it's [[Mealie Setup Guide]]'s audio provider for importing recipes from videos. It runs fine on a modest second machine's CPU.
 
 ## Compose
 `compose/server8/speaches.yaml`:

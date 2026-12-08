@@ -18,7 +18,7 @@ The main GPU machine. It runs the work that needs a big graphics card. Nothing o
 | Service | What it does | Why here |
 |---|---|---|
 | [[Ollama Setup Guide]], llama.cpp | Run the large chat models | 12 GB of VRAM is enough for mid-size models. The other machines' GPUs are too small. |
-| [[OpenWebUI Setup Guide (WSL2 Docker)]] | The chat interface | Sits next to its models. It sends small background tasks and voice to [[Server 8 Linux Workstation]] so this GPU keeps the chat model loaded. |
+| [[OpenWebUI Setup Guide (WSL2 Docker)|OpenWebUI-Setup-Guide-(WSL2---Docker)]] | The chat interface | Sits next to its models. It sends small background tasks and voice to [[Server 8 Linux Workstation]] so this GPU keeps the chat model loaded. |
 | [[SearXNG Setup Guide]] | Private web search for Open WebUI | Used only by Open WebUI. |
 | [[ComfyUI Setup Guide]] | Image generation and editing | Needs the big GPU. |
 | [[Jupyter Sandbox Setup Guide]] | A sandbox for running code from chats | Kept apart from everything else. |

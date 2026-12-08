@@ -1,7 +1,7 @@
 # SearXNG Setup Guide
 
 ## Introduction
-[SearXNG](https://docs.searxng.org) is a private metasearch engine: it sends your query to several search engines and merges the results, with no account or API key. Here it gives [[OpenWebUI Setup Guide (WSL2 Docker)]] its web search, so the local model can look things up.
+[SearXNG](https://docs.searxng.org) is a private metasearch engine: it sends your query to several search engines and merges the results, with no account or API key. Here it gives [[OpenWebUI Setup Guide (WSL2 Docker)|OpenWebUI-Setup-Guide-(WSL2---Docker)]] its web search, so the local model can look things up.
 
 ## Compose
 `compose/server2/searxng.yaml`:

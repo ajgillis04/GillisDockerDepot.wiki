@@ -162,7 +162,7 @@ Remote access goes through a [[Cloudflared Tunnel Setup]] protected by [[Cloudfl
 
 ### Local AI
 * [[Ollama Setup Guide]]
-* [[OpenWebUI Setup Guide (WSL2 Docker)]]
+* [[OpenWebUI Setup Guide (WSL2 Docker)|OpenWebUI-Setup-Guide-(WSL2---Docker)]]
 * [[ComfyUI Setup Guide]]
 * [[SearXNG Setup Guide]]
 * [[Jupyter Sandbox Setup Guide]]

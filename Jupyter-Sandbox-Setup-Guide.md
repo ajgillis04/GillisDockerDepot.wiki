@@ -1,7 +1,7 @@
 # Jupyter Sandbox Setup Guide
 
 ## Introduction
-A locked-down Jupyter server where [[OpenWebUI Setup Guide (WSL2 Docker)]] runs Python written by the local model, for maths, data work and charts. Because the model writes this code, and web pages it reads could try to steer what it writes, the sandbox is isolated as tightly as possible.
+A locked-down Jupyter server where [[OpenWebUI Setup Guide (WSL2 Docker)|OpenWebUI-Setup-Guide-(WSL2---Docker)]] runs Python written by the local model, for maths, data work and charts. Because the model writes this code, and web pages it reads could try to steer what it writes, the sandbox is isolated as tightly as possible.
 
 ## Compose
 `compose/server2/jupyter-sandbox.yaml`:

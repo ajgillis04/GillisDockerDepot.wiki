@@ -1,7 +1,7 @@
 # ComfyUI Setup Guide
 
 ## Introduction
-[ComfyUI](https://github.com/comfyanonymous/ComfyUI) generates and edits images on your own GPU. Here it's the image back end for [[OpenWebUI Setup Guide (WSL2 Docker)]], so you can ask for a picture in chat, or upload a photo and ask for changes.
+[ComfyUI](https://github.com/comfyanonymous/ComfyUI) generates and edits images on your own GPU. Here it's the image back end for [[OpenWebUI Setup Guide (WSL2 Docker)|OpenWebUI-Setup-Guide-(WSL2---Docker)]], so you can ask for a picture in chat, or upload a photo and ask for changes.
 
 Requires an NVIDIA GPU with the NVIDIA container toolkit (or Docker Desktop's GPU support on Windows/WSL 2).
 
