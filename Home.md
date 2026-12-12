@@ -69,7 +69,7 @@ Each machine has a job that suits its hardware: the NAS holds the data and runs 
 |---|---|---|---|
 | [server1](Server-1-NAS) | QNAP TVS-682, i7-7700, 32 GB, ~49 TB | Main server: media, files, home automation, websites | Plex, *arr apps, Nextcloud, Home Assistant, Frigate, Vaultwarden, Mealie, Pi-hole (primary), Cloudflare tunnel |
 | [server2](Server-2-AI-Desktop) | Windows 11, i7-11700K, 32 GB, RTX 3060 12 GB | Main AI and GPU machine | Ollama, llama.cpp, Open WebUI, ComfyUI, SearXNG, Kometa, Tdarr node; also the home WireGuard VPN server |
-| [server3](Server-3-Raspberry-Pi) | Raspberry Pi 4, 4 GB | Backup DNS | Pi-hole (secondary DNS), Nebula-Sync |
+| [server3](Server-3-Raspberry-Pi) | Raspberry Pi 4, 4 GB | Backup DNS, network installs | Pi-hole (secondary DNS), Nebula-Sync, PXE |
 | server4, server7 | | Family members' servers | Media stacks similar to server1 |
 | [server5](Server-5-Cottage-PC) | Lenovo ThinkCentre M93p, i5-4570T, 8 GB | Runs the cottage network | Its own VPN, Pi-hole (DNS and DHCP), Guacamole, Homepage, Cloudflare tunnel |
 | [server6](Server-6-Laptop) | Windows laptop | Spare transcoding | Tdarr node |
@@ -186,6 +186,7 @@ Remote access goes through a [[Cloudflared Tunnel Setup]] protected by [[Cloudfl
 ### Infrastructure & Maintenance
 * [[MariaDB Setup Guide]]
 * [[PHP-Apache Setup Guide]]
+* [[PXE Network Install]] (Windows 11 over the network)
 * [[phpMyAdmin Setup Guide]]
 * [[Repo Updater Setup Guide]]
 * [[Watchtower Setup Guide]]
